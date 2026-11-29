@@ -6,12 +6,12 @@ An unofficial party planner for *Etrian Odyssey III HD*. Plan five explorers wit
 
 ## Features
 
-- Formation with front and back rows, up to three per row
+- Formation with front and back rows, up to three per row, laid out as in the game
 - Skill trees for all 12 classes plus the common skills. Click a pip to set a level; raising a skill raises its prerequisites, and lowering one drops skills that no longer qualify
 - Hover (or tap) any skill for a card with its per-level values (TP cost, damage, rates and so on, with your current level highlighted), scaling stat, body part, description, notes, requirements, target and damage types
 - SP counter that shows the level you need when a build goes over budget
 - Party overview as compact skill chips, grouped by type (debuffs, healing, attacks, ailments, guards, summons, utility, field, passives) or by member
-- Buff targets: pick which ally or row each buff goes to, and each party card shows the buffs landing on that member
+- Buff slots: each party card has three buff slots, filled from the buffs the party has learned. Each slot shows the buff's effect at the giver's level, and a row or party buff fills a slot on everyone it reaches
 - Coverage chips for damage types, binds, ailments and support roles. Hover one to see who provides it, click it to filter
 - Build codes for sharing a party, a plain-text export, and your party is remembered in your browser
 
@@ -19,6 +19,7 @@ An unofficial party planner for *Etrian Odyssey III HD*. Plan five explorers wit
 
 - Total SP is level + 2, plus a retirement bonus of 4 to 10, plus 5 once a subclass is assigned
 - A subclass gets its whole skill tree at full levels, except the subclass's class skill. Yggdroid can't be taken as a subclass. (Halved subclass levels arrived in later games, not EO3.)
+- Each explorer holds up to three buffs at once. Buffs that last for turns take a slot; guards, Knighthood, Dark Ether and the charge skills act for one turn and don't
 
 ## Notes on the data
 

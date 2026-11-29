@@ -2,35 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Plan a five-member Etrian Odyssey III HD party with subclasses, levels and SP, assign buffs to party members, and see the party's buffs, debuffs, actives and coverage in one place.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EO3 HD Party Builder</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Marcellus+SC&display=swap">
+<meta name="description" content="Plan a five-member Etrian Odyssey III HD party: classes, subclasses, levels and SP, the buffs in each member's three slots, and the party's actives and coverage at a glance.">
+<meta property="og:title" content="EO3 HD Party Builder">
+<meta property="og:description" content="Plan an Etrian Odyssey III HD party: skills, SP, buff slots and coverage.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 6v9c0 7.5 5.1 12.9 12 15 6.9-2.1 12-7.5 12-15V6z' fill='%231A6370'/%3E%3Cpath d='M16 9v14M11 14h10' stroke='%23F3E6C8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-/* Base reset */
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; }
-[hidden] { display: none !important; }
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-
-/* Layout: a sea-chart worksheet. Formation strip on top, member skill editor left, party overview right (stacks on phones). */
 :root {
-  --bg: #E8EEED;
-  --paper: #F7FAF9;
-  --paper-2: #E0E8E6;
-  --ink: #13222F;
-  --muted: #55677A;
-  --line: #C5D1CF;
-  --grid: rgba(19, 34, 47, .055);
+  --bg: #EDF1F1;
+  --paper: #FBFCFC;
+  --paper-2: #E3E9E9;
+  --ink: #14222E;
+  --muted: #5A6B7B;
+  --line: #CFD8D8;
   --brass: #8A5E0E;
-  --brass-soft: #F0E2C2;
+  --brass-soft: #F3E6C8;
   --sea: #1A6370;
-  --sea-ink: #F7FAF9;
+  --sea-ink: #FFFFFF;
   --danger: #B0341D;
   --ok: #2A7645;
-  --shadow: rgba(9, 18, 26, .18);
+  --shadow: rgba(9, 18, 26, .16);
   --chip-bg-l: 93%;
   --chip-fg-l: 37%;
   --chip-c: .06;
@@ -38,68 +31,58 @@ body { margin: 0; }
   --badge-fg-l: 30%;
   --edge-l: 62%;
   --pip-off: #D3DDDB;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-data: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
-  --font-display: 'Marcellus SC', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  --font-body: 'Alegreya Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #09121A; --paper: #0F1B26; --paper-2: #162533; --ink: #DCE5EA; --muted: #8C9FAE; --line: #22364A;
-    --grid: rgba(220, 229, 234, .035); --brass: #D9A84C; --brass-soft: #3A2D13; --sea: #5CB5BB; --sea-ink: #09121A;
-    --danger: #E77A62; --ok: #6DC28B; --shadow: rgba(0, 0, 0, .5); --chip-bg-l: 30%; --chip-fg-l: 87%; --chip-c: .065;
-    --badge-bg-l: 33%; --badge-fg-l: 91%; --edge-l: 66%; --pip-off: #253747; color-scheme: dark;
+  :root {
+    --bg: #0B141C; --paper: #111D28; --paper-2: #182735; --ink: #DCE5EA; --muted: #8FA1B0; --line: #253949;
+    --brass: #D9A84C; --brass-soft: #3A2D13; --sea: #5CB5BB; --sea-ink: #0B141C;
+    --danger: #E77A62; --ok: #6DC28B; --shadow: rgba(0, 0, 0, .5);
+    --chip-bg-l: 30%; --chip-fg-l: 87%; --chip-c: .065; --badge-bg-l: 33%; --badge-fg-l: 91%; --edge-l: 66%; --pip-off: #263848;
+    color-scheme: dark;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #09121A; --paper: #0F1B26; --paper-2: #162533; --ink: #DCE5EA; --muted: #8C9FAE; --line: #22364A;
-  --grid: rgba(220, 229, 234, .035); --brass: #D9A84C; --brass-soft: #3A2D13; --sea: #5CB5BB; --sea-ink: #09121A;
-  --danger: #E77A62; --ok: #6DC28B; --shadow: rgba(0, 0, 0, .5); --chip-bg-l: 30%; --chip-fg-l: 87%; --chip-c: .065;
-  --badge-bg-l: 33%; --badge-fg-l: 91%; --edge-l: 66%; --pip-off: #253747; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body {
-  background-color: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--ink);
-  font: 400 15px/1.45 var(--font-body);
-}
-.wrap {
-  max-width: 1320px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 48px;
-  display: grid; gap: 16px;
-}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.45 var(--font-body); }
+[hidden] { display: none !important; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+a { color: var(--sea); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Header */
-.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
-.eyebrow { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin: 0 0 6px; }
-h1 { font: 400 clamp(26px, 4vw, 34px)/1.1 var(--font-display); margin: 0; letter-spacing: .02em; text-wrap: balance; }
-.lede { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 7px 12px; font-weight: 500; line-height: 1.2; }
+/* Top bar */
+.bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar-in, .wrap { max-width: 1320px; margin: 0 auto; padding-inline: 16px; }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
+.brand { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 5px 11px; font-size: 14px; font-weight: 500; line-height: 1.3; }
 .btn:hover { border-color: var(--sea); }
 .btn.primary { background: var(--sea); color: var(--sea-ink); border-color: var(--sea); }
-.btn.warn { border-color: var(--danger); color: var(--danger); }
+.btn.warn { color: var(--danger); }
+.btn.warn:hover { border-color: var(--danger); }
+.wrap { padding-block: 16px 32px; display: grid; gap: 16px; }
+.stack { display: grid; gap: 16px; min-width: 0; }
 .loadbox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-.loadbox input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; background: var(--bg); font-family: var(--font-data); font-size: 13px; }
+.loadbox input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--bg); font-family: var(--font-data); font-size: 13px; }
 .msg { font-size: 13px; color: var(--muted); }
 .msg.bad { color: var(--danger); }
 .fallback { width: 100%; min-height: 120px; font: 13px/1.4 var(--font-data); border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 8px; }
 
-/* Formation */
+/* Formation: five explorers, up to three per row. A row of two sits between the three, as in the game. */
 .formation { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
-.lane { display: grid; grid-template-columns: 56px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
-.lane-label { font: 400 15px/1 var(--font-display); color: var(--muted); align-self: center; }
+.lane { display: grid; grid-template-columns: 44px repeat(6, minmax(0, 1fr)); gap: 8px; }
+.lane-label { font-size: 13px; font-weight: 600; color: var(--muted); align-self: center; }
+.lane[data-n="2"] .mem:first-of-type { grid-column: 3 / span 2; }
+.lane[data-n="1"] .mem:first-of-type { grid-column: 4 / span 2; }
 .mem {
   --h: 230;
+  grid-column: span 2; container-type: inline-size;
   border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
   padding: 4px; display: grid; gap: 4px; align-content: start; min-width: 0;
 }
@@ -113,48 +96,73 @@ h1 { font: 400 clamp(26px, 4vw, 34px)/1.1 var(--font-display); margin: 0; letter
 .mem-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mem-meta { font-size: 13px; line-height: 1.3; color: var(--muted); }
 .mem-meta .over { color: var(--danger); font-weight: 500; }
-.mem-buffs { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 6px 4px; min-height: 8px; }
-.rb {
-  border-radius: 4px; padding: 1px 7px; font: 500 12px/1.5 var(--font-body); white-space: nowrap; cursor: help;
-  background: oklch(var(--chip-bg-l) var(--chip-c) 172); color: oklch(var(--chip-fg-l) calc(var(--chip-c) * 2) 172);
-}
-.slot-open { border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; padding: 8px; }
-.slot-open:hover:not(:disabled) { border-color: var(--sea); color: var(--ink); }
-.slot-open:disabled { cursor: default; opacity: .7; }
 .badge {
   --h: 230;
   display: inline-grid; place-items: center; min-width: 38px; height: 30px; padding: 0 6px; border-radius: 6px;
-  font: 500 11px/1 var(--font-data); letter-spacing: .06em;
+  font: 600 11px/1 var(--font-data); letter-spacing: .04em;
   background: oklch(var(--badge-bg-l) .07 var(--h)); color: oklch(var(--badge-fg-l) .12 var(--h));
 }
 .badge.empty { background: var(--paper-2); color: var(--muted); }
+
+/* Buff slots under each party card */
+.slots { display: grid; gap: 3px; padding: 0 2px 2px; }
+.slot {
+  --h: 230;
+  display: flex; align-items: stretch; min-width: 0; height: 24px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--paper);
+}
+.slot.filled { border-left: 3px solid oklch(var(--edge-l) .12 var(--h)); }
+.slot.empty { border-style: dashed; background: transparent; color: var(--muted); }
+.slot.over { border-color: var(--danger); }
+.slot:hover { border-color: var(--sea); }
+.slot.filled:hover { border-left-color: oklch(var(--edge-l) .12 var(--h)); }
+.slot:has(.slot-pick:focus-visible) { outline: 2px solid var(--sea); outline-offset: 1px; }
+.slot:has(.slot-pick:disabled) { opacity: .6; }
+.slot:has(.slot-pick:disabled):hover { border-color: var(--line); }
+.slot-main { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 6px; overflow: hidden; }
+.slot-name { flex: 0 1 auto; min-width: 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot.empty .slot-name { font-weight: 400; }
+.slot-fx { flex: 1 1 0; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-pick { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; font-size: 16px; }
+.slot-pick:disabled { cursor: default; }
+.slot-x { flex: none; width: 20px; padding: 0; border: 0; border-left: 1px solid var(--line); border-radius: 0 4px 4px 0; background: transparent; color: var(--muted); font-size: 15px; line-height: 1; }
+.slot-x:hover { color: var(--danger); }
+.slot-note { font-size: 12px; color: var(--danger); padding: 0 4px 2px; }
+@container (min-width: 330px) {
+  .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slot { height: 38px; }
+  .slot-main { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; }
+  .slot-name, .slot-fx { flex: none; }
+}
+@container (max-width: 170px) { .slot-fx { display: none; } }
 
 /* Main work area */
 .work { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
 @media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
 .panel-h { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
-h2 { font: 400 20px/1.2 var(--font-display); margin: 0; letter-spacing: .02em; }
-h3 { font: 700 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: baseline; gap: 8px; }
-h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0; }
+h2 { font-size: 17px; font-weight: 700; margin: 0; }
+h3 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: baseline; gap: 8px; }
+h3 .n { font: 500 12px var(--font-data); letter-spacing: 0; }
 
 /* Editor head */
+.ed-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
 .field { display: grid; gap: 4px; min-width: 0; align-content: start; }
-.field > span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.field input, .field select { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 7px 9px; min-width: 0; width: 100%; }
+.field > span { font-size: 13px; font-weight: 500; color: var(--muted); }
+.field input, .field select { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 6px 9px; min-width: 0; width: 100%; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.seg button { flex: 1 1 0; border: 0; background: var(--bg); padding: 7px 12px; white-space: nowrap; }
+.seg button { flex: 1 1 0; border: 0; background: var(--bg); padding: 6px 12px; white-space: nowrap; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--sea); color: var(--sea-ink); }
 .seg button:disabled { opacity: .5; cursor: not-allowed; }
 
 .spbar { display: grid; gap: 6px; }
 .sp-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-.sp-big { font: 500 22px/1 var(--font-data); font-variant-numeric: tabular-nums; }
+.sp-big { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sp-big.over { color: var(--danger); }
 .sp-sub { font-size: 13px; color: var(--muted); }
-.sp-sub b { color: var(--ink); font-weight: 500; }
+.sp-sub b { color: var(--ink); font-weight: 600; }
 .meter { height: 6px; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--brass); border-radius: 3px; }
 .meter.over i { background: var(--danger); }
@@ -162,7 +170,7 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 16px; }
 .tab { border: 0; background: transparent; padding: 8px 12px 9px; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); font-weight: 500; }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brass); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--sea); }
 .tab:disabled { opacity: .45; cursor: not-allowed; }
 .tab .n { font: 12px var(--font-data); margin-left: 4px; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -179,7 +187,7 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 .sk.flash { animation: flash 1.4s ease-out; }
 @keyframes flash { from { background-color: color-mix(in oklab, var(--sea) 28%, transparent); } }
 .sk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; cursor: help; border-radius: 4px; justify-self: start; }
-.sk-name { font-weight: 700; font-size: 15px; text-decoration: underline dotted color-mix(in oklab, var(--muted) 60%, transparent); text-underline-offset: 3px; }
+.sk-name { font-weight: 600; font-size: 15px; text-decoration: underline dotted color-mix(in oklab, var(--muted) 60%, transparent); text-underline-offset: 3px; }
 .ds { font-size: 12px; color: var(--muted); font-style: italic; }
 .sk-ctrl { display: flex; align-items: center; gap: 10px; }
 .pips { display: flex; gap: 3px; }
@@ -191,32 +199,33 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 .lvtxt small { color: var(--muted); font-size: 11px; }
 .sk-req { grid-column: 1 / -1; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .sk-req .lock { color: var(--danger); }
-.empty-note { padding: 18px 16px; color: var(--muted); }
+.empty-note { padding: 18px 16px; margin: 0; color: var(--muted); }
 
 /* Chips */
 .chip {
   --h: 230;
-  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
-  font: 500 12px/1.4 var(--font-body); letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 4px; white-space: nowrap;
+  font-size: 12px; font-weight: 500; line-height: 1.5;
   background: oklch(var(--chip-bg-l) var(--cc, var(--chip-c)) var(--h));
   color: oklch(var(--chip-fg-l) calc(var(--cc, var(--chip-c)) * 2) var(--h));
 }
 .chip.n { --cc: 0; }
+.chip.part { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 0 6px; }
 
 /* Overview */
-.ov-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px)); overflow: auto; }
+.ov-panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
 @media (max-width: 980px) { .ov-panel { position: static; max-height: none; } }
 .ov-tally { font-size: 13px; color: var(--muted); }
 .ov-tally b { color: var(--ink); font: 500 13px var(--font-data); }
 .viewbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
-.viewbar .seg button { flex: none; padding: 5px 12px; font-size: 14px; }
+.viewbar .seg button { flex: none; padding: 4px 12px; font-size: 14px; }
 .cov { display: grid; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .cov-group { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 6px 10px; align-items: start; }
-.cov-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.cov-label { font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 2px; }
 .cov-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .cv {
   --h: 230;
-  border: 1px solid transparent; border-radius: 4px; padding: 2px 7px; font: 500 12px/1.4 var(--font-body);
+  border: 1px solid transparent; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 500; line-height: 1.5;
   background: oklch(var(--chip-bg-l) var(--chip-c) var(--h)); color: oklch(var(--chip-fg-l) calc(var(--chip-c) * 2) var(--h));
 }
 .cv .c { font: 500 11px var(--font-data); opacity: .75; margin-left: 3px; }
@@ -235,19 +244,14 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 }
 .mini.n { border-left-color: var(--line); }
 .mini:hover { background: var(--paper-2); }
-.mini .ab { font: 500 10px var(--font-data); color: oklch(var(--badge-fg-l) .12 var(--h)); letter-spacing: .04em; }
+.mini .ab { font: 600 10px var(--font-data); color: oklch(var(--badge-fg-l) .12 var(--h)); letter-spacing: .04em; }
 .mini .lv { font: 11px var(--font-data); color: var(--muted); }
-.bp-list { display: grid; gap: 6px; }
-.bp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.bp .arrow { color: var(--muted); font-size: 13px; }
-.bp select { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 2px 6px; font-size: 13px; max-width: 100%; }
-.bp select.unset { border-style: dashed; color: var(--muted); }
-.bp .fixed { font-size: 13px; color: var(--muted); }
 .mem-block { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.mem-block:last-child { border-bottom: 0; }
 .mem-block-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mem-block-h .t { font-weight: 700; }
 .ov-who { font-size: 12px; color: var(--muted); }
-.sub-h { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sub-h { font-size: 12px; font-weight: 600; color: var(--muted); }
 .none { color: var(--muted); font-size: 13px; margin: 0; }
 
 /* Hover card */
@@ -266,22 +270,28 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 .tip .met { color: var(--ok); }
 .tip .unmet { color: var(--danger); }
 .tip-lines { display: grid; gap: 2px; font-size: 12px; }
-.tip-lines b { font-weight: 500; }
+.tip-lines b { font-weight: 600; }
+.tip-fx { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 14px; }
+.tip-fx b { font: 500 13px var(--font-data); font-variant-numeric: tabular-nums; }
 .tip > p, .tip-h, .tip-sub, .tip-chips, .tip-lines { max-width: 420px; }
 .lvt { border-collapse: collapse; font: 11px/1.3 var(--font-data); font-variant-numeric: tabular-nums; }
 .lvt th, .lvt td { padding: 2px 5px; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
 .lvt thead th { background: var(--paper-2); font-weight: 500; }
 .lvt th[scope="row"] { text-align: left; font: 12px/1.25 var(--font-body); white-space: normal; min-width: 90px; max-width: 150px; background: var(--paper); }
-.lvt .cur { background: color-mix(in oklab, var(--brass) 26%, transparent); color: var(--ink); font-weight: 500; }
-.chip.part { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 1px 6px; }
+.lvt .cur { background: color-mix(in oklab, var(--brass) 26%, transparent); color: var(--ink); font-weight: 600; }
 
-footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-width: 90ch; }
-footer p { margin: 0; }
-footer a { color: var(--sea); }
+/* Footer */
+.site-foot { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--muted); display: grid; gap: 8px; }
+.site-foot p { margin: 0; max-width: 100ch; }
+.site-foot summary { cursor: pointer; color: var(--ink); font-weight: 500; width: max-content; }
+.site-foot details[open] summary { margin-bottom: 8px; }
+.site-foot details p + p { margin-top: 6px; }
 
 @media (max-width: 640px) {
-  .lane { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lane { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .lane-label { grid-column: 1 / -1; }
+  .lane[data-n="2"] .mem:first-of-type { grid-column: 2 / span 2; }
+  .lane[data-n="1"] .mem:first-of-type { grid-column: 3 / span 2; }
   .mem-sel { grid-template-columns: minmax(0, 1fr); padding: 3px 4px; }
   .mem-sel .badge { grid-row: auto; justify-self: start; height: 22px; min-width: 34px; }
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -293,13 +303,9 @@ footer a { color: var(--sea); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <p class="eyebrow">Etrian Odyssey III HD</p>
-      <h1>EO3 HD Party Builder</h1>
-      <p class="lede">Plan all five explorers with their subclass, level and SP, choose who gets each buff, then read the whole party's buffs, debuffs and actives in one place.</p>
-    </div>
+<header class="bar">
+  <div class="bar-in">
+    <h1 class="brand">EO3 HD Party Builder</h1>
     <div class="actions">
       <button class="btn primary" id="b-copycode" data-act="copycode" type="button">Copy build code</button>
       <button class="btn" id="b-loadtoggle" data-act="loadtoggle" type="button" aria-expanded="false" aria-controls="loadbox">Load code</button>
@@ -307,29 +313,42 @@ footer a { color: var(--sea); }
       <button class="btn" id="b-example" data-act="example" type="button">Example party</button>
       <button class="btn warn" id="b-clear" data-act="clear" type="button">Clear party</button>
     </div>
-  </header>
-  <div class="loadbox" id="loadbox" hidden>
-    <label class="sr" for="f-code">Build code</label>
-    <input id="f-code" type="text" placeholder="Paste a build code (starts with EO3HD-)" autocomplete="off" spellcheck="false">
-    <button class="btn primary" id="b-load" data-act="load" type="button">Load</button>
-    <span class="msg" id="load-msg" aria-live="polite"></span>
   </div>
-  <div id="copy-fallback" hidden>
-    <label class="msg" for="f-fallback">Copying is blocked here. The text is selected below; press Ctrl+C (or Cmd+C) to copy it.</label>
-    <textarea class="fallback" id="f-fallback" readonly></textarea>
-  </div>
+</header>
+<div class="wrap">
+  <main class="stack">
+    <div class="loadbox" id="loadbox" hidden>
+      <label class="sr" for="f-code">Build code</label>
+      <input id="f-code" type="text" placeholder="Paste a build code (starts with EO3HD-)" autocomplete="off" spellcheck="false">
+      <button class="btn primary" id="b-load" data-act="load" type="button">Load</button>
+      <span class="msg" id="load-msg" aria-live="polite"></span>
+    </div>
+    <div id="copy-fallback" hidden>
+      <label class="msg" for="f-fallback">Copying is blocked here. The text is selected below; press Ctrl+C (or Cmd+C) to copy it.</label>
+      <textarea class="fallback" id="f-fallback" readonly></textarea>
+    </div>
 
-  <section class="formation" id="formation" aria-label="Party formation"></section>
+    <section class="formation" id="formation" aria-label="Party formation"></section>
 
-  <div class="work">
-    <section class="panel" aria-labelledby="ed-title">
-      <div class="panel-h" id="ed-head"></div>
-      <div id="ed-body"></div>
-    </section>
-    <aside class="panel ov-panel" aria-labelledby="ov-title" id="overview"></aside>
-  </div>
+    <div class="work">
+      <section class="panel" aria-labelledby="ed-title">
+        <div class="panel-h" id="ed-head"></div>
+        <div id="ed-body"></div>
+      </section>
+      <aside class="panel ov-panel" aria-labelledby="ov-title" id="overview"></aside>
+    </div>
+  </main>
 
-  <footer id="footer"></footer>
+  <footer class="site-foot">
+    <p>Unofficial fan tool for <i>Etrian Odyssey III HD</i>, not affiliated with Atlus or SEGA. Skill data is adapted from the <a href="https://etrianodyssey.wiki/wiki/EO3/Hoplite/Skills" target="_blank" rel="noopener">Etrian Odyssey Wiki</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code is MIT. <a href="https://github.com/WestonChan/eo3-hd-party-builder" target="_blank" rel="noopener">Source on GitHub</a>.</p>
+    <details>
+      <summary>Rules and data notes</summary>
+      <p><b>Skill points.</b> Total SP is level + 2, plus 4–10 for a retirement bonus and 5 once a subclass is assigned. Subclassing opens after you reach the Deep City. A subclass gets its whole skill tree at full levels except its class skill, and Yggdroid can't be taken as a subclass. Raising a skill raises its prerequisites for you; lowering one drops skills that no longer qualify.</p>
+      <p><b>Buff slots.</b> Each explorer holds up to 3 buffs at once. Fill them under each party card from the buffs your party has learned. A row buff takes a slot on everyone in that row and a party buff on everyone, so removing one takes it off all of them. Guards, Knighthood, Dark Ether and the charge skills act for a single turn, so they don't take a slot. This is a plan; it doesn't track turns.</p>
+      <p><b>Roles.</b> The Buff, Debuff, Attack and other labels, targets, damage types and coverage chips are this site's own reading of each skill, not game data.</p>
+      <p><b>Sources.</b> Skill names, descriptions, notes, per-level values, requirements, max levels, body parts and scaling stats come from the EO3 class skill pages and Common Skills page of the <a href="https://etrianodyssey.wiki/wiki/EO3/Hoplite/Skills" target="_blank" rel="noopener">Etrian Odyssey Wiki at etrianodyssey.wiki</a>, written by its contributors and used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Three requirements those pages list in error follow the <a href="https://etrian.fandom.com/wiki/Classes_(Etrian_Odyssey_III)" target="_blank" rel="noopener">Etrian Odyssey Wiki on Fandom</a> (CC BY-SA). Wiki markup was removed and the data restructured; the adapted skill data is shared under CC BY-SA 4.0 (see <a href="https://github.com/WestonChan/eo3-hd-party-builder/blob/main/data/LICENSE.md" target="_blank" rel="noopener">data/LICENSE.md</a>).</p>
+    </details>
+  </footer>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
@@ -378,6 +397,8 @@ function prep(s, ci) {
   const [k, r, t, e, a, sp] = s.a.split('|');
   s.kind = k; s.roles = r ? r.split(',') : []; s.tgt = t; s.el = e ? e.split(',') : []; s.ail = a ? a.split(',') : []; s.sup = sp ? sp.split(',') : [];
   s.sec = k === 'P' ? 'passive' : k === 'F' ? 'field' : roleSection(s.roles[0]);
+  // A buff that lasts for turns takes one of a member's buff slots; one-turn effects such as charges don't.
+  s.slot = k === 'A' && s.roles.includes('buff') && /\b(two|three|four|five|[2-9]) turns\b/i.test(s.d);
   s.ord = ord++;
   BYID[s.id] = { s, ci };
 }
@@ -463,23 +484,21 @@ function entries() {
   });
   return out;
 }
-// Buffs, plus other actives that land on a chosen ally or ally row.
-function isAssignable(s) { return s.kind === 'A' && (s.sec === 'buff' || (['ally', 'row'].includes(s.tgt) && ['guard', 'util'].includes(s.sec))); }
+/* Buff slots. Each explorer holds up to 3 buffs at once, and only buffs that last for turns take one (s.slot).
+   state.assign maps "giver:skill" to where that buff is cast, as comma-separated tokens:
+   mN for an ally, F or B for a row, and "on" for a self or party buff. */
+const SLOTS = 3;
+const ARMS = ['fire_arms', 'freeze_arms', 'shock_arms']; // an Arms buff overwrites any other Arms buff on that ally
 function assignKey(mi, id) { return mi + ':' + id; }
-function assignValue(mi, s) {
-  const v = state.assign[assignKey(mi, s.id)];
-  if (v !== undefined) return v;
-  return s.tgt === 'row' ? 'F' : '';
-}
+function tokensOf(mi, s) { const v = state.assign[assignKey(mi, s.id)]; return v ? v.split(',') : []; }
+function tokenFor(s, to) { return s.tgt === 'ally' ? 'm' + to : s.tgt === 'row' ? state.members[to].row : 'on'; }
 function targetsOf(e) {
-  const s = e.s, ms = state.members;
-  const live = i => ms[i] && ms[i].c >= 0;
-  if (s.tgt === 'self') return [e.mi];
-  if (s.tgt === 'party') return ms.map((m, i) => i).filter(live);
-  const v = assignValue(e.mi, s);
-  if (s.tgt === 'row') return ms.map((m, i) => i).filter(i => live(i) && ms[i].row === v);
-  if (s.tgt === 'ally' && /^m\d$/.test(v)) { const i = +v.slice(1); return live(i) ? [i] : []; }
-  return [];
+  const s = e.s, ms = state.members, toks = tokensOf(e.mi, s);
+  const live = ms.map((m, i) => i).filter(i => ms[i].c >= 0);
+  if (s.tgt === 'self') return toks.includes('on') && live.includes(e.mi) ? [e.mi] : [];
+  if (s.tgt === 'party') return toks.includes('on') ? live : [];
+  if (s.tgt === 'row') return live.filter(i => toks.includes(ms[i].row));
+  return live.filter(i => toks.includes('m' + i));
 }
 function memberLabel(i) {
   const m = state.members[i];
@@ -488,15 +507,54 @@ function memberLabel(i) {
   return dup ? base + ' #' + (i + 1) : base;
 }
 function targetLabel(e) {
-  const s = e.s;
+  const s = e.s, toks = tokensOf(e.mi, s), t = targetsOf(e);
+  if (!t.length) return 'Not in a buff slot';
   if (s.tgt === 'self') return 'Self';
   if (s.tgt === 'party') return 'Whole party';
-  const v = assignValue(e.mi, s);
-  if (s.tgt === 'row') return v === 'B' ? 'Back row' : 'Front row';
-  const t = targetsOf(e);
-  return t.length ? memberLabel(t[0]) : 'No target chosen';
+  if (s.tgt === 'row') return ['F', 'B'].filter(r => toks.includes(r)).map(r => r === 'F' ? 'Front row' : 'Back row').join(' and ');
+  return t.map(memberLabel).join(', ');
 }
-function received(mi) { return entries().filter(e => isAssignable(e.s) && targetsOf(e).includes(mi)).sort(sortEnt); }
+// The buffs on a member, in the order they went into slots.
+function received(mi) {
+  const order = Object.keys(state.assign);
+  const at = e => order.indexOf(assignKey(e.mi, e.s.id));
+  return entries().filter(e => e.s.slot && targetsOf(e).includes(mi)).sort((a, b) => at(a) - at(b));
+}
+// Learned buffs that could go in this member's slots. The same buff can't be on someone twice.
+function slotOptions(to) {
+  const have = new Set(received(to).map(e => e.s.id));
+  return entries().filter(e => e.s.slot && (e.s.tgt !== 'self' || e.mi === to) && !have.has(e.s.id)).sort(sortEnt);
+}
+function setTokens(key, toks) { if (toks.length) state.assign[key] = toks.join(','); else delete state.assign[key]; }
+function srcSkill(src) { const id = String(src).split(':')[1]; return BYID[id] ? BYID[id].s : null; }
+// Removing takes the buff off everyone that cast reaches: the ally, the whole row, or the whole party.
+function removeBuff(src, to) {
+  const s = srcSkill(src);
+  if (!s) return;
+  const t = tokenFor(s, to);
+  setTokens(src, (state.assign[src] || '').split(',').filter(x => x && x !== t));
+}
+function addBuff(src, to) {
+  const s = srcSkill(src);
+  if (!s || !s.slot) return;
+  if (ARMS.includes(s.id)) received(to).filter(e => ARMS.includes(e.s.id)).forEach(e => removeBuff(assignKey(e.mi, e.s.id), to));
+  const toks = (state.assign[src] || '').split(',').filter(Boolean), t = tokenFor(s, to);
+  if (!toks.includes(t)) setTokens(src, [...toks, t]);
+}
+// A buff's effects at one level: every per-level row except the TP cost, the HP cost and the skill's own action speed.
+function effects(s, lv) {
+  return (s.g || []).filter(([k]) => k !== 'TP cost' && k !== 'Action Speed' && !/^HP Cost/.test(k)).map(([k, v]) => [k, v[Math.max(1, lv) - 1]]);
+}
+// The short form fits a buff slot; the hover card keeps the wiki's full labels.
+function fxText(s, lv) {
+  const fx = effects(s, lv).map(([k, v]) => {
+    k = k.replace(/\bPhysical\b/g, 'Phys.').replace(/\bResistance\b/g, 'Res.');
+    const m = /^(.*) (Increase|Decrease)$/.exec(k);
+    if (!m) return k + ' ' + v;
+    return m[1] + ' ' + (/^[+-]/.test(v) ? '' : m[2] === 'Increase' ? '+' : '−') + v;
+  });
+  return fx.length ? fx.join(', ') : s.sup.map(k => SUP[k]).filter(Boolean).join(', ');
+}
 const sortEnt = (a, b) => SEC[a.s.sec].i - SEC[b.s.sec].i || a.mi - b.mi || a.s.ord - b.s.ord;
 
 /* ---------- state + storage ---------- */
@@ -507,7 +565,7 @@ const EXAMPLE = [
   { c: 'sovereign', s: 'wildling', lv: 60, row: 'B', k: { attack_order: 10, guard_order: 10, fire_arms: 3, freeze_arms: 3, shock_arms: 3, protect_order: 5, prevent_order: 3, royal_veil: 5, royal_lineage: 5, tp_up: 9 }, ks: { primal_drums: 3, beast_roar: 3 } },
   { c: 'zodiac', s: 'arbalist', lv: 60, row: 'B', k: { ether_mastery: 5, binary_fire: 5, binary_ice: 5, binary_thunder: 5, fire_star: 3, ice_star: 3, volt_star: 2, etheric_charge: 3, tp_up: 10 }, ks: { proper_form: 3, pop_flares: 3 } },
 ];
-const EXAMPLE_ASSIGN = { '3:attack_order': 'F', '3:guard_order': 'F', '3:protect_order': 'F', '3:prevent_order': 'B', '3:fire_arms': 'm1', '3:freeze_arms': 'm2', '3:shock_arms': 'm0', '0:bodyguard': 'm4', '0:line_guard': 'F' };
+const EXAMPLE_ASSIGN = { '3:attack_order': 'F', '3:fire_arms': 'm1', '1:berserker_vow': 'on', '3:freeze_arms': 'm2', '3:protect_order': 'B', '3:prevent_order': 'B' };
 function buildExample() {
   return EXAMPLE.map(e => {
     const m = blankMember(e.row);
@@ -529,7 +587,7 @@ function restore() {
 /* ---------- build codes ---------- */
 function encode() {
   const p = state.members.map(m => [m.name, m.c >= 0 ? CL[m.c].id : '', m.s >= 0 ? CL[m.s].id : '', m.lv, m.rt, m.row, m.k, m.ks]);
-  const json = JSON.stringify({ v: 1, p, a: state.assign });
+  const json = JSON.stringify({ v: 2, p, a: state.assign });
   const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return 'EO3HD-' + b64;
 }
@@ -538,7 +596,7 @@ function decode(code) {
     code = String(code).trim().replace(/^EO3HD-/, '');
     const json = decodeURIComponent(escape(atob(code.replace(/-/g, '+').replace(/_/g, '/'))));
     const o = JSON.parse(json);
-    if (!o || o.v !== 1 || !Array.isArray(o.p)) return null;
+    if (!o || ![1, 2].includes(o.v) || !Array.isArray(o.p)) return null;
     const members = o.p.slice(0, 5).map(r => {
       const m = blankMember(r[5] === 'B' ? 'B' : 'F');
       m.name = String(r[0] || '').slice(0, 24);
@@ -559,14 +617,17 @@ function decode(code) {
     while (members.length < 5) members.push(blankMember(members.filter(x => x.row === 'F').length < 3 ? 'F' : 'B'));
     const assign = {};
     if (o.a && typeof o.a === 'object') {
-      for (const [k, v] of Object.entries(o.a)) if (/^[0-4]:[a-z0-9_]+$/.test(k) && /^(m[0-4]|F|B|)$/.test(v)) assign[k] = v;
+      // Version 1 codes also stored guard targets; only buffs that take a slot are kept.
+      for (const [k, v] of Object.entries(o.a)) {
+        const s = srcSkill(k);
+        if (/^[0-4]:[a-z0-9_]+$/.test(k) && s && s.slot && /^(m[0-4]|F|B|on)(,(m[0-4]|F|B|on))*$/.test(v)) assign[k] = v;
+      }
     }
     return { members, assign };
   } catch (e) { return null; }
 }
 function textExport() {
   const lines = ['EO3 HD party', ''];
-  const all = entries();
   ['F', 'B'].forEach(row => state.members.forEach((m, mi) => {
     if (m.row !== row || m.c < 0) return;
     const left = spTotal(m) - spSpent(m);
@@ -577,8 +638,8 @@ function textExport() {
       if (items.length) lines.push('  ' + label + ': ' + items.join(', '));
     };
     list('main', CL[m.c].name); if (m.s >= 0) list('sub', CL[m.s].name + ' (sub)'); list('common', 'Common');
-    const gives = all.filter(e => e.mi === mi && isAssignable(e.s) && e.s.tgt !== 'self').map(e => e.s.n + ' → ' + targetLabel(e));
-    if (gives.length) lines.push('  Gives: ' + gives.join(', '));
+    const buffs = received(mi).map(e => e.s.n + (e.mi === mi ? '' : ' (from ' + memberTitle(e.m) + ')'));
+    if (buffs.length) lines.push('  Buffs: ' + buffs.join(', '));
     lines.push('');
   }));
   return lines.join('\n').trim();
@@ -664,14 +725,19 @@ function tipContent(el) {
     const mi = +d.i, m = state.members[mi], s = BYID[d.id].s;
     if (!m || m.c < 0) return '';
     const lv = mapOf(m, d.w)[d.id] || 0;
-    const lines = isAssignable(s) ? [['On', esc(targetLabel({ mi, s }))]] : [];
+    const lines = s.slot ? [['On', esc(targetLabel({ mi, s }))]] : [];
     return skillTip(s, { m, w: d.w, lv, lines });
   }
-  if (d.tip === 'buffs') {
-    const to = +d.to, list = received(to);
-    return '<div class="tip-h"><b>Buffs on ' + esc(memberTitle(state.members[to])) + '</b></div>' +
-      '<div class="tip-lines">' + list.map(e => '<span>' + esc(e.s.n) + ' <span class="tip-sub">Lv ' + e.lv + ' · from ' + esc(e.mi === to ? 'self' : memberTitle(e.m)) + '</span></span>').join('') + '</div>' +
-      '<p class="tip-sub">Choose targets under "Buffs and who gets them" in the overview.</p>';
+  if (d.tip === 'slot') {
+    const [mi, id] = d.src.split(':'), to = +d.to;
+    const e = entries().find(x => x.mi === +mi && x.s.id === id);
+    if (!e) return '';
+    const fx = effects(e.s, e.lv);
+    const notes = e.s.x ? e.s.x.split('\n').slice(0, 3).map(esc).join('<br>') : '';
+    return '<div class="tip-h"><b>' + esc(e.s.n) + '</b>' + (e.s.ds ? '<span class="ds">' + esc(e.s.ds) + '</span>' : '') + '</div>' +
+      '<div class="tip-sub">Lv ' + e.lv + ' of ' + e.s.m + ' · ' + (e.mi === to ? 'own skill' : 'from ' + esc(memberTitle(e.m))) + ' · ' + esc(targetLabel(e)) + '</div>' +
+      (fx.length ? '<div class="tip-fx">' + fx.map(([k, v]) => '<span>' + esc(k) + '</span><b>' + esc(v) + '</b>').join('') + '</div>' : '') +
+      '<p>' + esc(e.s.d) + '</p>' + (notes ? '<p class="note">' + notes + '</p>' : '');
   }
   if (d.tip === 'cov') {
     const list = entries().filter(e => covers(e, d.t, d.k));
@@ -700,6 +766,34 @@ function hideTip() {
 }
 
 /* ---------- render: formation ---------- */
+function optLabel(e) { const fx = fxText(e.s, e.lv); return e.s.n + (fx ? ': ' + fx : '') + ' (' + memberTitle(e.m) + ', Lv ' + e.lv + ')'; }
+function reach(e, to) { return e.s.tgt === 'row' ? (state.members[to].row === 'F' ? 'the front row' : 'the back row') : e.s.tgt === 'party' ? 'the whole party' : memberTitle(state.members[to]); }
+function slotsHtml(m, i) {
+  const got = received(i), opts = slotOptions(i);
+  if (!got.length && !opts.length) return '';
+  const name = esc(memberTitle(m));
+  const options = cur => '<option value="">' + (cur ? 'Remove from slot' : 'Empty slot') + '</option>' +
+    (cur ? '<option value="' + assignKey(cur.mi, cur.s.id) + '" selected>' + esc(optLabel(cur)) + '</option>' : '') +
+    opts.map(e => '<option value="' + assignKey(e.mi, e.s.id) + '">' + esc(optLabel(e)) + '</option>').join('');
+  let html = '';
+  for (let k = 0; k < Math.max(SLOTS, got.length); k++) {
+    const e = got[k], id = 'slot-' + i + '-' + k;
+    if (e) {
+      const src = assignKey(e.mi, e.s.id), fx = fxText(e.s, e.lv), where = esc(reach(e, i));
+      html += '<div class="slot filled' + (k >= SLOTS ? ' over' : '') + '" style="--h:' + hueOf(e.m) + '">' +
+        '<div class="slot-main" data-tip="slot" data-to="' + i + '" data-src="' + src + '"><span class="slot-name">' + esc(e.s.n) + '</span>' +
+        (fx ? '<span class="slot-fx">' + esc(fx) + '</span>' : '') +
+        '<select class="slot-pick" id="' + id + '" data-act="slot" data-to="' + i + '" data-cur="' + src + '" aria-label="Buff slot ' + (k + 1) + ' on ' + name + ': ' + esc(e.s.n) + '">' + options(e) + '</select></div>' +
+        '<button type="button" class="slot-x" id="x-' + i + '-' + k + '" data-act="unslot" data-to="' + i + '" data-src="' + src + '" title="Remove from ' + where + '" aria-label="Remove ' + esc(e.s.n) + ' from ' + where + '">×</button></div>';
+    } else {
+      const first = k === got.length;
+      html += '<div class="slot empty"><div class="slot-main"><span class="slot-name">' + (first && opts.length ? '+ Add buff' : 'Empty') + '</span>' +
+        '<select class="slot-pick" id="' + id + '" data-act="slot" data-to="' + i + '" data-cur="" aria-label="Buff slot ' + (k + 1) + ' on ' + name + ', empty"' + (opts.length ? '' : ' disabled') + '>' + options(null) + '</select></div></div>';
+    }
+  }
+  return '<div class="slots" role="group" aria-label="Buff slots on ' + name + '">' + html + '</div>' +
+    (got.length > SLOTS ? '<div class="slot-note">Only ' + SLOTS + ' buffs fit at once</div>' : '');
+}
 function renderFormation() {
   const el = document.getElementById('formation');
   el.innerHTML = ['F', 'B'].map(row => {
@@ -709,19 +803,12 @@ function renderFormation() {
       const meta = m.c < 0 ? 'Choose a class' :
         (m.s >= 0 ? CL[m.c].name + ' / ' + CL[m.s].name : CL[m.c].name) + ' · Lv ' + m.lv + ' · ' +
         (left < 0 ? '<span class="over">' + -left + ' SP over</span>' : left + ' SP left');
-      const n = m.c < 0 ? 0 : received(i).length;
-      const buffs = n ? '<span class="rb" tabindex="0" id="rb-' + i + '" data-tip="buffs" data-to="' + i + '">' + n + (n === 1 ? ' buff' : ' buffs') + ' on them</span>' : '';
       return '<div class="mem' + (i === state.sel ? ' sel' : '') + '" style="--h:' + hueOf(m) + '">' +
         '<button type="button" class="mem-sel" id="mem-' + i + '" data-act="sel" data-i="' + i + '" aria-pressed="' + (i === state.sel) + '">' +
         badge(m) + '<span class="mem-name">' + esc(memberTitle(m)) + '</span><span class="mem-meta">' + meta + '</span></button>' +
-        '<div class="mem-buffs" aria-label="Buffs on ' + esc(memberTitle(m)) + '">' + buffs + '</div></div>';
+        (m.c < 0 ? '' : slotsHtml(m, i)) + '</div>';
     });
-    const canMove = cur().row !== row;
-    for (let k = idx.length; k < 3; k++) {
-      cards.push('<button type="button" class="slot-open" id="open-' + row + '-' + k + '" data-act="moverow" data-row="' + row + '"' + (canMove ? '' : ' disabled') + '>' +
-        (canMove ? 'Move ' + esc(memberTitle(cur())) + ' here' : 'Open spot') + '</button>');
-    }
-    return '<div class="lane"><span class="lane-label">' + (row === 'F' ? 'Front' : 'Back') + '</span>' + cards.join('') + '</div>';
+    return '<div class="lane" data-n="' + idx.length + '"><span class="lane-label">' + (row === 'F' ? 'Front' : 'Back') + '</span>' + cards.join('') + '</div>';
   }).join('');
 }
 
@@ -736,7 +823,7 @@ function renderEditorHead() {
   const backFull = state.members.filter(x => x.row === 'B').length >= 3 && m.row !== 'B';
   const dis = m.c < 0 ? ' disabled' : '';
   el.innerHTML =
-    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' + badge(m) + '<h2 id="ed-title">' + esc(memberTitle(m)) + '</h2></div>' +
+    '<div class="ed-title">' + badge(m) + '<h2 id="ed-title">' + esc(memberTitle(m)) + '</h2></div>' +
     '<div class="fields">' +
       '<label class="field"><span>Name</span><input id="f-name" type="text" maxlength="24" placeholder="' + esc(m.c >= 0 ? CL[m.c].name : 'Optional') + '" value="' + esc(m.name) + '" autocomplete="off"></label>' +
       '<label class="field"><span>Class</span><select id="f-class">' + clsOpts + '</select></label>' +
@@ -762,7 +849,7 @@ function renderEditorBody() {
   if (left < 0) note = needLv <= 99 ? 'Reach <b>Lv ' + needLv + '</b> to afford this build.' : 'More SP than Lv 99 gives with this retirement bonus.';
   const spBreak = 'Lv ' + m.lv + ' + 2' + (RET[m.rt][1] ? ' + ' + RET[m.rt][1] + ' retirement' : '') + (m.s >= 0 ? ' + 5 subclass' : '') + ' = ' + total + ' SP';
   const tabs = [['main', CL[m.c].name], ['sub', m.s >= 0 ? CL[m.s].name + ' (sub)' : 'Subclass'], ['common', 'Common']];
-  let html = '<div class="panel-h" style="border-top:0">' +
+  let html = '<div class="panel-h">' +
     '<div class="spbar"><div class="sp-line"><span class="sp-big' + (left < 0 ? ' over' : '') + '">' + (left < 0 ? -left + ' SP over' : left + ' SP left') + '</span>' +
     '<span class="sp-sub"><b>' + spent + '</b> of ' + total + ' used · ' + spBreak + '</span>' + (note ? '<span class="sp-sub">' + note + '</span>' : '') + '</div>' +
     '<div class="meter' + (left < 0 ? ' over' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
@@ -818,24 +905,6 @@ function mini(e, idPrefix) {
   return '<button type="button" class="mini' + (s.sec === 'passive' ? ' n' : '') + '" id="' + idPrefix + '-' + e.mi + '-' + e.w + '-' + s.id + '" data-act="goto" data-tip="ov" data-i="' + e.mi + '" data-w="' + e.w + '" data-id="' + s.id + '" style="--h:' + hueOf(e.m) + ';--sh:' + SEC[s.sec].h + '">' +
     '<span class="ab">' + abbrOf(e.m) + '</span>' + esc(s.n) + '<span class="lv">' + e.lv + '</span></button>';
 }
-function buffPlanItem(e) {
-  const s = e.s, key = assignKey(e.mi, s.id), id = 'as-' + e.mi + '-' + s.id;
-  let target;
-  if (s.tgt === 'self') target = '<span class="fixed">Self</span>';
-  else if (s.tgt === 'party') target = '<span class="fixed">Whole party</span>';
-  else if (s.tgt === 'row') {
-    const v = assignValue(e.mi, s);
-    target = '<select id="' + id + '" data-act="assign" data-key="' + key + '" aria-label="' + esc(s.n) + ' target row">' +
-      '<option value="F"' + (v !== 'B' ? ' selected' : '') + '>Front row</option><option value="B"' + (v === 'B' ? ' selected' : '') + '>Back row</option></select>';
-  } else {
-    const t = targetsOf(e);
-    const v = t.length ? 'm' + t[0] : '';
-    target = '<select id="' + id + '" class="' + (v ? '' : 'unset') + '" data-act="assign" data-key="' + key + '" aria-label="' + esc(s.n) + ' target">' +
-      '<option value=""' + (v ? '' : ' selected') + '>Choose an ally</option>' +
-      state.members.map((m, i) => m.c < 0 ? '' : '<option value="m' + i + '"' + (v === 'm' + i ? ' selected' : '') + '>' + esc(memberLabel(i)) + '</option>').join('') + '</select>';
-  }
-  return '<div class="bp">' + mini(e, 'bp') + '<span class="arrow" aria-hidden="true">→</span>' + target + '</div>';
-}
 function chipSection(k, label, items, empty) {
   return '<section class="ov-sec" aria-labelledby="sec-' + k + '"><h3 id="sec-' + k + '">' + label + '<span class="n">' + items.length + '</span></h3>' +
     (items.length ? '<div class="mini-list">' + items.map(e => mini(e, 'ov')).join('') + '</div>' : '<p class="none">' + empty + '</p>') + '</section>';
@@ -850,7 +919,7 @@ function renderOverview() {
     '<div class="seg" role="group" aria-label="Group the overview">' +
     '<button type="button" id="view-type" data-act="view" data-v="type" aria-pressed="' + (state.view === 'type') + '">By type</button>' +
     '<button type="button" id="view-member" data-act="view" data-v="member" aria-pressed="' + (state.view === 'member') + '">By member</button></div></div>' +
-    '<div class="ov-tally">' + tally + ' · hover any skill for details</div></div>';
+    '<div class="ov-tally">' + tally + '</div></div>';
   html += '<div class="cov" aria-label="Party coverage">' +
     covGroup('Damage', 'el', ELEM, all) + covGroup('Binds', 'ail', { head: 'Head', arm: 'Arm', leg: 'Leg' }, all) +
     covGroup('Ailments', 'ail', Object.fromEntries(Object.entries(AIL).filter(([k]) => !['head', 'arm', 'leg'].includes(k))), all) +
@@ -866,14 +935,8 @@ function renderOverview() {
   if (!all.length) {
     html += '<p class="empty-note">No skills learned yet. Raise a skill in the editor and it shows up here.</p>';
   } else if (state.view === 'type') {
-    const plan = list.filter(e => isAssignable(e.s)).sort(sortEnt);
-    if (plan.length || !state.cov) {
-      html += '<section class="ov-sec" aria-labelledby="sec-plan"><h3 id="sec-plan">Buffs and who gets them<span class="n">' + plan.length + '</span></h3>' +
-        (plan.length ? '<div class="bp-list">' + plan.map(buffPlanItem).join('') + '</div>' : '<p class="none">No buffs learned.</p>') + '</section>';
-    }
     for (const [k, label] of SECTIONS) {
-      if (k === 'buff') continue;
-      const items = list.filter(e => e.s.sec === k && !isAssignable(e.s)).sort(sortEnt);
+      const items = list.filter(e => e.s.sec === k).sort(sortEnt);
       if (k === 'debuff') { if (items.length || !state.cov) html += chipSection(k, 'Debuffs on the enemy', items, 'No enemy debuffs learned.'); continue; }
       if (items.length) html += chipSection(k, label, items, '');
     }
@@ -894,14 +957,6 @@ function renderOverview() {
   el.innerHTML = html;
 }
 
-function renderFooter() {
-  document.getElementById('footer').innerHTML =
-    '<p><b>Rules used.</b> Total SP is level + 2, plus 4–10 for a retirement bonus and 5 once a subclass is assigned. Subclassing opens after you reach the Deep City. A subclass gets its whole skill tree at full levels except its class skill, and Yggdroid can\'t be taken as a subclass. Raising a skill raises its prerequisites for you; lowering one drops skills that no longer qualify.</p>' +
-    '<p><b>Buff targets.</b> Pick who gets each buff in the overview, and each party card shows the buffs landing on that member. Row buffs start on the front row. This is a plan; it doesn\'t model buff slots or durations.</p>' +
-    '<p><b>Roles.</b> The Buff, Debuff, Attack and other labels, targets, damage types and coverage chips are this page\'s own reading of each skill, not game data. Hover a skill for its per-level numbers.</p>' +
-    '<p><b>Sources and license.</b> Skill names, descriptions, notes, per-level values, requirements, max levels, body parts and scaling stats come from the <a href="https://etrianodyssey.wiki/wiki/EO3/Hoplite/Skills" target="_blank" rel="noopener">Etrian Odyssey Wiki at etrianodyssey.wiki</a> (its EO3 class skill pages and Common Skills page), written by its contributors and used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Three requirements that page lists in error follow the <a href="https://etrian.fandom.com/wiki/Classes_(Etrian_Odyssey_III)" target="_blank" rel="noopener">Etrian Odyssey Wiki on Fandom</a> (CC BY-SA). Wiki markup was removed and the data restructured; the adapted skill data is shared under CC BY-SA 4.0 (see <a href="https://github.com/WestonChan/eo3-hd-party-builder/blob/main/data/LICENSE.md" target="_blank" rel="noopener">data/LICENSE.md</a>). The code is MIT. Etrian Odyssey belongs to Atlus and SEGA; this is an unofficial fan tool. <a href="https://github.com/WestonChan/eo3-hd-party-builder" target="_blank" rel="noopener">Source on GitHub</a>.</p>';
-}
-
 /* ---------- render all ---------- */
 function renderAll() {
   hideTip();
@@ -918,7 +973,7 @@ function renderLight() {
 
 /* ---------- events ---------- */
 let clearArmed = null;
-document.addEventListener('pointerdown', ev => { lastPointer = ev.pointerType || 'mouse'; }, true);
+document.addEventListener('pointerdown', ev => { lastPointer = ev.pointerType || 'mouse'; if (ev.target.tagName === 'SELECT') hideTip(); }, true);
 document.addEventListener('pointerover', ev => {
   if (ev.pointerType && ev.pointerType !== 'mouse') return;
   const t = ev.target.closest && ev.target.closest('[data-tip]');
@@ -939,13 +994,13 @@ window.addEventListener('scroll', () => { if (tipFor && lastPointer === 'touch')
 document.addEventListener('click', ev => {
   const tipEl = ev.target.closest('[data-tip]');
   // On touch screens the first tap shows the hover card; a second tap acts.
-  if (tipEl && lastPointer === 'touch' && tipFor !== tipEl) { showTip(tipEl); ev.preventDefault(); return; }
+  if (tipEl && lastPointer === 'touch' && tipFor !== tipEl && ev.target.tagName !== 'SELECT') { showTip(tipEl); ev.preventDefault(); return; }
   if (!tipEl && lastPointer === 'touch') hideTip();
   const b = ev.target.closest('[data-act]');
   if (!b || b.disabled || b.tagName === 'SELECT') return;
   const act = b.dataset.act, m = cur();
   if (act === 'sel') { state.sel = +b.dataset.i; state.status = ''; renderAll(); return; }
-  if (act === 'moverow' || act === 'setrow') {
+  if (act === 'setrow') {
     const row = b.dataset.row;
     if (m.row !== row && state.members.filter(x => x.row === row).length < 3) { m.row = row; renderAll(); }
     return;
@@ -956,6 +1011,11 @@ document.addEventListener('click', ev => {
     const w = b.dataset.w, id = b.dataset.id, L = +b.dataset.l, curLv = mapOf(m, w)[id] || 0;
     state.status = setLevel(m, w, id, L === curLv ? L - 1 : L);
     renderAll(); return;
+  }
+  if (act === 'unslot') {
+    const to = +b.dataset.to;
+    removeBuff(b.dataset.src, to); renderLight();
+    const n = document.getElementById('slot-' + to + '-0'); if (n) n.focus({ preventScroll: true }); return;
   }
   if (act === 'view') { state.view = b.dataset.v; renderOverview(); document.getElementById('view-' + state.view).focus(); return; }
   if (act === 'cov') {
@@ -1000,7 +1060,12 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target, m = cur();
-  if (t.dataset && t.dataset.act === 'assign') { state.assign[t.dataset.key] = t.value; renderLight(); const n = document.getElementById(t.id); if (n) n.focus(); return; }
+  if (t.dataset && t.dataset.act === 'slot') {
+    const to = +t.dataset.to;
+    if (t.dataset.cur) removeBuff(t.dataset.cur, to);
+    if (t.value) addBuff(t.value, to);
+    renderLight(); const n = document.getElementById(t.id); if (n) n.focus({ preventScroll: true }); return;
+  }
   if (t.id === 'f-class') { setClass(m, +t.value); state.tab = 'main'; state.status = ''; renderAll(); }
   else if (t.id === 'f-sub') { setSub(m, +t.value); state.status = ''; renderAll(); }
   else if (t.id === 'f-rt') { m.rt = +t.value; renderAll(); }
@@ -1033,7 +1098,6 @@ async function copyText(text, btn, done) {
 }
 
 restore();
-renderFooter();
 renderAll();
 </script>
 </body>
