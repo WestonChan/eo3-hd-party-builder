@@ -1,0 +1,181 @@
+{{quote|Courageous and strong, they eschew armour to display their trained bodies and fight with swords and hammers.|In-Game Description|Etrian Odyssey III}}
+[[File:Warriors.png|thumb|414x414px]]
+The '''Gladiator''' (known as '''Warrior''' in Japan) is an offensive class from Etrian Odyssey III. They are useful for their high attack and offensive capabilities.
+
+The '''Gladiators''' are similar to the [[Landsknecht]] from prior installments. They can equip '''Medium Armor''' at best, and use '''Swords''' and '''Clubs''' to great effect. They are fairly slow and they can use '''Shields''' but only certain ones such as the [[Armor (Etrian Odyssey III)|Bone Shield]]. They have an assortment of skills that increase their potency whether through increasing attack or lowering the foe's defense. Overall, they are a more stable class, with both high attack and decent defense.
+
+==Profile==
+Gladiators are specialized for dealing out physical damage and being able to take hits well on the front line. They're specialized for two weapons: Swords and Clubs. Swords offer reliable damage sources and Sword skills can strike multiple enemies in one go. Clubs are more inaccurate, but they allow the Gladiator to inflict some ailments or binds. Despite their ability to wear medium armor, Gladiators have a decently high HP and Vitality to make them a good frontliner.
+
+* '''Strengths:''' Reliable source of physical damage; very potent at high levels.
+* '''Weaknesses:''' Low TP restricts ability to use skills. Low Agility reduces their accuracy.
+
+==Stat Progression==
+Does not include any stat bonuses from skills, equipment, Books, or Retirement.
+::''Main article: [[Gladiator/Stats]]''
+{| class="wikitable" style="width: 100%; text-align:center;"
+!Level
+!HP
+!TP
+!STR
+!TEC
+!VIT
+!AGI
+!LUC
+|-
+|1||47||19||10||3||7||4||3
+|-
+|35||265||73||37||17||33||22||21
+|-
+|70||489||129||64||32||59||40||40
+|-
+|99||628||164||81||41||76||51||51
+|}
+
+==Skill Tree==
+{| class="wikitable" style="width: 100%; text-align:center;"
+|-
+! scope="col"|Skill
+! scope="col"|Description
+! scope="col"|Type
+! scope="col"|Requirement
+! scope="col"|Extra
+|-
+!'''Endless Battle'''
+|A skill for gladiators that raises physical attack power.
+|Class Skill
+| -----
+|
+|-
+!'''Sword Mastery'''
+|Prerequisite for sword skills that raises sword damage dealt.
+|Mastery Skill
+| -----
+|
+|-
+!'''Club Mastery'''
+|Prerequisite for club skills that raises club damage dealt.
+|Mastery Skill
+| -----
+|
+|-
+!'''Stun Attack'''
+|May inflict stun damage with a normal attack.
+|Passive Skill
+|White Flame '''Lv3'''
+|
+|-
+!'''Wild Swings'''
+|Attacks skills may cause splash damage to nearby enemies.
+|Passive Skill
+|Sword Mastery '''Lv5'''<br>Club Mastery''' Lv5'''
+|
+|-
+!'''Avenger'''
+|Recover HP whenever an ally is defeated.
+|Passive Skill
+|Berserker Vow '''Lv1'''
+|
+|-
+!'''Break'''
+|Sword: A slashing attack brought down on a single enemy.
+|rowspan="5"|Sword Skill
+|Sword Mastery '''Lv1'''
+|
+|-
+!'''Rush'''
+|Sword: Flank the enemy and slash them apart at random.
+|Sword Mastery '''Lv3'''
+|Max 1 hit per enemy.
+|-
+!'''Bind Cut'''
+|Sword: A strong slash at one enemy, made more effective if it is bound.
+|Sword Mastery '''Lv3'''<br>Break '''Lv5'''
+|
+|-
+!'''Rampage'''
+|Sword: Swing violently behind enemy lines, slashing all enemies.
+|Sword Mastery '''Lv7'''
+|
+|-
+!'''Blade Rave'''
+|Sword: Rapid slashes at random enemies.
+|{{Nowrap|Sword Mastery '''Lv10'''}}<br>Rush '''Lv5'''
+|Lv4, 7, and 10 increase number of hits.
+|-
+!'''Crushing Blow'''
+|Club: A strike attack that smashes enemy brains. May inflict confusion.
+|rowspan="4"|Club Skill
+|Club Mastery '''Lv1'''
+|
+|-
+!'''Arm Breaker'''
+|Club: A strike attack that smashes enemy arms. May inflict arm bind.
+|Club Mastery '''Lv3'''
+|
+|-
+!'''Freezing Blow'''
+|Club: A strike attack that smashes enemies with an ice element.
+|Club Mastery '''Lv3'''<br>Crushing Blow '''Lv5'''
+|-
+!'''Nine Smashes'''
+|Club: A strike attack that wallops one enemy quickly and repeatedly.
+|Club Mastery '''Lv10'''<br>Arm Breaker '''Lv5'''
+|Lv4, 6, 8, and 10 increase max hits. Lv4 and 8 also decrease accuracy.
+|-
+!'''Berserker Vow'''
+|Sacrifice HP to raise physical attack power for three turns.
+|Support Skill
+| -----
+|
+|-
+!'''White Flame'''
+|Through meditation, nullify status ailments for 3 turns.
+|Support Skill
+|Berserker Vow '''Lv5'''
+|
+|-
+!'''Charge'''
+|Use one turn to increase damage on the following turn's attack.
+|Special Skill
+|Avenger '''Lv3'''<br>Wolf Howl''' Lv3'''
+|
+|-
+!'''Wolf Howl'''
+|Decrease enemy defense for four turns. Stacks with status ailments.
+|Support Skill
+| -----
+|
+|}
+
+==Skill Breakdown==
+Gladiators are very straightforward frontline attackers. Their '''Endless Battle''' gives them an unconditional bonus to physical damage, helped by their high Strength (though not as high as an [[Arbalist]]'s). They have decent HP and Vitality that keeps them fighting on the front lines, though their low Agility impairs their accuracy. Their low TP restricts the frequency where they can spam their skills, but their normal attacks can suffice for most part.
+
+They can wield '''Swords''' or '''Clubs''' and have Masteries and skills that work with either. Sword skills have more straightforward damage, letting them hit multiple enemies at once with skills like '''Rush''' or '''Rampage''', or one enemy multiple times with '''Blade Rave'''. Club skills are more focused on disables, with '''Crushing Blow''' to inflict panic or '''Arm Breaker''' to bind arms, though the Gladiator's poor TEC and LUC impairs the ability to land those ailments. It does have some damage options, though; '''Freezing Blow''' is a bash/ice attack that lets them dent enemies resistant to pure physical damage, and '''Nine Smashes''' has great potential by hitting up to nine times but is saddled by atrocious accuracy. Most opt to focus their Gladiator for swords and leave elemental damage and disables to the rest of the party.
+
+If you pour investment into both Sword and Club Mastery, you gain access to '''Wild Swings''' that can allow single-target skills and attacks to also strike adjacent enemies, giving Club-oriented Gladiators the ability to do some AOE damage, but the excess skill point investment required leaves it under-utilized.
+
+The rest of the skill tree is the Gladiator's support skills. '''Berserker Vow''' is ''the'' best physical damage boost in the game, giving an up to '''90%''' physical attack boost at maximum. But it has its downsides, as using Berserk Vow consumes a percentage of the user's current HP, which increases as you level it up; at max it also takes '''90%''' of the user's current HP, which is a very risky maneuver unless you've created an opening with defensive skills. '''Charge''' is also a fantastic skill that makes the Gladiator's damage output highly TP-efficient, giving a 2.6x damage multiplier on their next physical attack at maximum strength; using a Charged skill also takes less overall TP than using the same skill two times.
+
+The other skills are rather situational. '''White Flame''' makes the Gladiator immune to all ailments for three turns, '''Stun Attack''' gives their normal attacks a chance to stun but their speed and infliction rates are not good for capitalizing on it, '''Avenger''' offers a small heal if other teammates die, and '''Wolf Howl''' is a miniscule 4-turn defense debuff that grows stronger on enemies with ailments. Further investment in these skills past the bare minimum to unlock others really depends on your team setup.
+
+Overall, the Gladiator is a solid pick for a frontline attack class, much like the [[Landsknecht]] of the first game, as they can reliably dish out and take hits.
+
+==Subclass Options==
+===Subclass for Gladiator===
+*'''[[Ninja]]:''' The Gladiator is already pretty stacked, thanks to all the physical damage buffs in their kit. The only way to augment this further? A ''second'' Gladiator, with the help of '''Bunshin'''. Make sure to bring Amritas to offset the TP cost of Bunshin. You can specialize for '''Tagen Battou''' as well due to the Gladiator's own stats and kit building to even bigger numbers than what a Ninja/Gladiator will manage.
+*'''[[Arbalist]]:''' Take '''Proper Form''' to offset their poor accuracy.
+*'''[[Buccaneer]]:''' Focus on '''Limit Boost''' to build up the frequency you can use the game-changing [[Limit Skill]]s. '''Eagle Eye''' can also augment your damage output, but managing Charge and Berserker Vow makes your Gladiator plenty busy and you'll have fewer opportunities to add on the debuff.
+*'''[[Zodiac]]:''' If you've focused into Freezing Blow, you can augment it with '''Ice Mastery''', '''Singularity''', and '''Etheric Charge'''. Your Gladiator becomes a one-trick pony, but it's a ''very'' good trick. Bear in mind that both Charge and Etheric Charge will overwrite the other so you can't enjoy the multipliers of both at once.
+*'''[[Shogun]]:''' The Gladiator's sky-high Strength and their buffs make them the lynchpin for a '''Warrior Might''' build. Back this up with two other Shogun-Buccaneers, each with Swashbuckling, and you can create a devastating combo that can murder anything in the end- and post-game. Charge ''does'' affect Warrior Might (in the HD Remaster) but it only works on the first chase you unleash with it — hope it doesn't miss! Outside of cheese tactics, you can make the Gladiator a pseudo-tank with '''Daifuhensha''' and they can shake off sudden deaths with '''Endure''', and '''Bloody Lance''' combos well with Rush or Rampage during boss fights with adds to rack up bonus damage.
+
+===Gladiator as Subclass===
+Gladiator is a well sought-after Subclass due to '''Berserker Vow''' and '''Charge''' offering tremendous physical boosts. Even though you miss out on Endless Battle, those two skills make for a devastating augmentation to any DPS setup. Even [[Zodiac]]s can take a Gladiator subclass to unleash supercharged Meteors; it's ''that'' good.
+
+==Gallery==
+<gallery>
+Gladiator group.jpg
+</gallery>
+
+{{Eo3 nav}}
+[[Category:Etrian Odyssey III Classes]]

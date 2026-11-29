@@ -1,0 +1,191 @@
+{{quote|Their rapport with the beasts gives them command over many animals. Some can even control lions.|In-Game Description|Etrian Odyssey III}}
+[[File:Beastmasters.png|thumb|423x423px]]
+The '''Wildling''' ('''Beast King''' in Japan) is a supporting class in Etrian Odyssey III. They summon powerful animals to assist them in battle.
+
+Wildlings have no actual offensive skills. The best they can do on their own is lower the attack or defense of the enemy. If given free space, however, Wildlings show their true worth. They can only equip '''Clothing''' and some '''Shields''', and they can use '''Spears''', so they should be kept in the back row.
+
+==Profile==
+Wildlings are like a hybrid between the [[Hexer]] and [[Beast]] of the previous games; they have the ability to call forth beasts that then inflict binds and ailments to disable enemy lines. The beasts are a separate, sixth combatant, and can attack independently or be commanded to tank hits. The Wildling's Beast Soul and Wild Mastery increase the capabilities of the summoned animals, increasing their combat power and chances to cause their status afflictions. Animals are best when put on the front lines. Wildlings, while typically worse for wear, bring powerful beasts into battle that can cripple the enemy with their wiles.
+
+*'''Strengths:''' The best ailment and bind inflictors who can shut down entire enemy waves. Their toughest animals can serve as a tank for the party.
+*'''Weaknesses:''' Beast-calling costs a lot of TP, and requires a lot of skill points to optimize. Poor combat performance on their own.
+
+
+==Stat Progression==
+Does not include any stat bonuses from skills, equipment, Books, or Retirement.
+::''Main article: [[Wildling/Stats]]''
+{| class="wikitable" style="width: 100%; text-align:center;"
+!Level
+!HP
+!TP
+!STR
+!TEC
+!VIT
+!AGI
+!LUC
+|-
+|1||43||28||5||7||7||5||10
+|-
+|35||203||140||24||34||27||21||36
+|-
+|70||367||256||44||62||47||37||62
+|-
+|99||470||327||56||80||60||48||78
+|}
+
+==Skill Tree==
+
+{| class="wikitable" style="width: 100%;"
+|-
+!Skill
+!Description
+!Type
+!Requires
+!Extra
+|-
+!Beast Soul
+|A skill for wildlings that raises the power of summoned beasts.
+|Class
+| -----
+|
+|-
+!Wild Mastery
+|Prerequisite for summoning beasts. Ailment success rate of beasts rises.
+|Mastery
+| -----
+|
+|-
+!Nature Pact
+|A beast may take a mortal blow in your place.
+|Passive
+| -----
+|
+|-
+!Sacrifice 1
+|A beast may take a physical blow instead of an ally in the same row.
+| rowspan="2" |Passive
+| rowspan="2" |Nature Pact '''Lv3'''
+|
+|-
+!Sacrifice 2
+|A beast may take an elemental blow instead of an ally in the same row.
+|
+|-
+!Alertness
+|Raises awareness to reduce the chance of being ambushed.
+|Passive
+| -----
+|Max Lv5
+|-
+!Dismiss Beast
+|Calls back a summoned beast. When they return, you regain the TP.
+|Special
+| rowspan="4" |Wild Mastery '''Lv1'''
+|Max Lv5
+|-
+!Call Bird
+|Summons a great bird that deals pierce damage and binds the head.
+| rowspan="10" |Summon
+|
+|-
+!Call Snake
+|Summons a great snake that deals strike damage and binds the arms.
+|
+|-
+!Call Mole
+|Summons a great mole that deals slash damage and binds the legs.
+|
+|-
+!Call Insect
+|Summons a venomous butterfly that deals slash damage and poison.
+|Wild Mastery '''Lv3'''
+|
+|-
+!Call Owl
+|Summons a beguiling owl that may put all enemies to sleep.
+|Wild Mastery '''Lv5'''
+|
+|-
+!Call Ooze
+|Summons a swamp ooze to deal slash damage and plague to one enemy.
+|Wild Mastery '''Lv6'''<br>Nature Pact '''Lv10'''
+|
+|-
+!Call Cow
+|Summons a wild, violent cow dealing random pierce damage and paralysis.
+|Wild Mastery '''Lv7'''<br>Call Owl '''Lv4'''
+|Max 3, 6, and 10 increase max hits.
+|-
+!Call Elephant
+|Summons a desert elephant. Strike damage will confuse all enemies.
+|Wild Mastery '''Lv7'''<br>Call Insect '''Lv4'''
+|
+|-
+!Call Tiger
+|Summons a sabretooth tiger. Glare attacks will defeat all enemies.
+|{{Nowrap|Wild Mastery '''Lv10'''}}<br>Sacrifice 2 '''Lv5'''
+|
+|-
+!Call Lion
+|Summons a sleeping lion. When it awakens, it stuns and paralyzes.
+|Wild Mastery '''Lv10'''<br>Sacrifice '''Lv5'''
+|
+|-
+!Beast Roar
+|A loud roar lowers the physical damage of all enemies for 3 turns.
+|Support
+| -----
+|Max Lv5
+|-
+!Primal Drums
+|Threatens enemies, lowering their defense for three turns.
+|Support
+| -----
+|Max Lv5
+|}
+
+==Skill Breakdown==
+
+The whole point of a Wildling is to summon a powerful animal to assist in battle. As mentioned, they are the premier inflictors of ailments and binds in EO3, and their summoned beast is the means by which they afflict enemies. This is augmented by '''Wild Mastery''' which increases the odds of your beast landing its ailment or bind. The beast fills an empty party space, and is AI-controlled after its initial summoning, prioritizing targets that don't have its specific ailment/bind yet. Each Wildling can only summon one Beast at a time; trying to summon a different Beast, even if there's room in the party, will have the new beast replace the old one in the same party slot. A beast automatically leaves the battle if the Wildling that summoned them dies.
+
+The are only a few skills a Wildling can use independent of beasts. '''Beast Roar''' and '''Primal Drums''' reduce enemy attack and defense respectively for 3 turns. '''Alertness''' helps avoid getting ambushed, bailing the party out of dangerous situations.
+
+The beasts are not just for inflicting ailments and binds. Most of them deal physical damage with their attacks and have decent amounts of HP with which to absorb damage for the team. They inherit all the base stats of their summoner except for HP/TP, which scales by the summoner's level. This means that beasts vary in power depending on who summoned them. Wildlings have high TEC and LUC, average STR and VIT, and low AGI, but when backed by '''Beast Soul''', the beasts of primary class Wildlings will have the best damage and tankiness. This tankiness can be taken advantage of with '''Sacrifice I and II''', passive skills which make the beast take some hits in place of allies in the same row. One more skill that affects the beast is '''Nature Pact''', which causes the summoned beast to trade their life for a Wildling's, restoring the Wildling's own HP in the process — the ultimate test of their loyalty.
+
+Also worth addressing is their '''Dismiss Beast''' skill, which recoups some to all of the TP you spent on summoning your animal companion. It's an important asset to have since your summon skills, even at their cheapest, still consume a hefty amount of TP, and you don't get the TP back if the battle ends while an animal companion is present. Even a single point in Dismiss Beast is important to a Wildling's stamina in long battles or dungeon treks — best to time it such that you Dismiss the beast just as a battle is about to end.
+
+===The Beasts===
+The names of the beasts in-battle are given. Their complexity varies, so there's more to say about some than others. The beasts' stats (and thus their attack, defenses, and ailment accuracy) are a copy of the Wildling's own, with modifiers based on the Wildling's skills and the type of beast you're summoning.
+
+*'''Call Bird/Snake/Mole (Goshawk/Anaconda/Mole):''' The basic bread-and-butter beasts, these deal Stab/Bash/Slash damage and bind Head/Arms/Legs, respectively. The bindings are good for their inherent debuffs and for shutting down some dangerous enemies. Since they will never override ailments an enemy already has, they can be mixed with any other beast. A single level in each is usually sufficient for your binding needs in the main game (since Wild Mastery gives a big infliction rate bonus), but you'd want to max them out before tackling postgame bosses.
+*'''Call Insect (Venomfly):''' Has a weak slash attack that inflicts Poison. The Poison strength is fixed, starting at 50 per turn at Lv1 and maxing out at 350 at Lv10. It can be a fantastic early-game encounter sweeper, but its strength falls off as enemy health outscales it. Still, it's worth putting 4 points into this for the Call Elephant prerequisite.
+*'''Call Owl (Hypnowl):''' The only beast whose action never deals damage on its own, but the Sleep it inflicts boosts allies' damage while preventing enemies from acting. The innate low speed modifier to most Summon skills works in its favor, since it can take place late in the turn order, allowing you to plan out a deadly sleep-bomb attack.
+*'''Call Cow/Elephant (Mad Cow/Plague God):''' While almost equal in HP and attack damage, their initial attack makes them useful for different things. Mad Cow for focusing single targets (like bosses), and Plague God for clearing out large groups. Confusion is usually the better ailment, though.
+*'''Call Ooze (Ooze):''' This little monster is almost invulnerable to physical damage, but takes roughly double elemental damage. It will attack one enemy to inflict Plague, but somewhat like Hypnowl, Ooze will not act if one of the enemy is Plagued. This is the only player skill that inflicts Plague, which can spread across the enemy lines. However, plague damage even at max is worse than Venomfly poison damage, and the steep skill point requirement makes it obsolete by the time you unlock it. The Ooze is best used alongside investment in Sacrifice I to tank physical hits for the party.
+*'''Call Tiger/Lion (Sabertooth/Lion):''' With their prerequisite passives, counterattack mechanics, and the highest HP of all beasts, these are the premier defensive beasts. They'll deal more damage the more enemies attack them, so keep them up front and healed. Even though the Lion puts out stronger hits, it enters the battle asleep and must be woken one way or another to force it to attack, while the Sabertooth is active all the time and can use the Sacrifice passives to intercept attacks and trigger a violent counter.
+
+==Subclass Options==
+===Subclass for Wildlings===
+The Wildling's skill tree is very skill point intensive, and it may be difficult to accommodate both the Wildling's own skills and the subclass's. Most would give the Wildling any random subclass just for the extra 5 skill points to invest in the rest of their skills. However, some good synergies exist.
+*'''[[Gladiator]]:''' Once a beast has inflicted an ailment on an enemy, '''Wolf Howl''' will dramatically decrease the afflicted enemy's defenses. '''White Flame''' also guard the Wildling against ailments so that they don't get shut down often.
+*'''[[Hoplite]]:''' Just one point in '''Shield Mastery''' lets them equip all manner of shields to aid in survival, and '''Shrug Off''' lets the Wildling shake off any ailments or binds. If you actually have excess skill points, consider investing in '''Parry''' or '''Magic Parry''' to get random blocks, the '''Anti-(element)''' skills to guard everyone including the animal companion, or even spear skills like '''Blitzritter''' as a cheap damage option.
+*'''[[Monk]]:''' The Wildling's high innate TEC makes them decent healers, and lets them keep their animal companions fighting-fit for the front line. '''Unbind''' your animals to free them from any crippling binds. You can also use '''Refresh''' to forcibly awaken the Lion so that they'll start attacking on their own.
+*'''[[Ninja]]:''' Don't go for Bunshin because it conflicts with space for the Wildling's animal. Instead, you can invest in '''Izuna''' to petrify targets (the Wildling has the best stats to augment your petrify rate), or use '''Otori''' to draw attacks to your Tiger for massive counterattack damage. '''Senpuku''' also increases evasion so that the Wildling doesn't get injured often.
+*'''[[Zodiac]]:''' Make use of the Wildling's high innate TEC to do some proactive elemental damage.
+*'''[[Shogun]]:''' Dip a point into '''Katana Mastery''' so that you can equip the Hachiyou - the second best Katana that gives a whopping +8 LUC bonus. (You'll need to one-turn-kill the [[Stalker|Mortal Hunter]] in the fifth stratum to get it.) You can also use '''Blitz Command''' to get everyone, including your animal companion, to attack - this is one way to get proactive damage with a Tiger.
+
+===Wildling as Subclass===
+Due to how the Wildling's animals work, it's very difficult to justify using a Wildling as a subclass as you lose out on '''Beast Soul''' that would make them truly shine. However, '''Beast Roar''' and '''Primal Drums''' are good debuffs that are not stat-dependent, and '''Awareness''' is always useful for preventing a party-wiping ambush.
+
+==Gallery==
+<gallery>
+RIxjj.jpg
+</gallery>
+
+==Trivia==
+
+*Many of their summoned beasts are monsters from the series, including [[Venomfly|Venomflies]], [[Kuyutha]], [[Calamity God]]s, and [[Sleeping Lion]]s. Their names might be slightly different due to translation divergences between games.
+*The ailment chance modifier from Wild Mastery — +15% at level 10 — is applied ''after'' the resistance modifier of the enemy. This means that even if an enemy's resistances render it statistically impossible to inflict the ailment, unless it is straight up immune, the Wildling's Beasts will have a minimum of 15% chance to inflict the ailment. This is especially notable in situations such as the exploit against Scylla, where Glaukos' Tiger uses the game's hard RNG to inflict instant death on her every time.
+
+{{Eo3 nav}}
+[[Category:Etrian Odyssey III Classes]]

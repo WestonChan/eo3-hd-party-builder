@@ -1,0 +1,199 @@
+{{quote|A far eastern general who dictates tactics, but also takes a direct approach with its two swords.|In-Game Description|Etrian Odyssey III}}
+[[File:Xooaiu.jpg|thumb|298x298px]]
+The '''Shogun''' is a support and offensive class introduced in [[Etrian Odyssey III: The Drowned City]], where they are unlocked by siding with Armoroad. Well-versed in the art of battle, Shogun take tactical command over their fellow warriors and depend on their support. They also participate with a pair of '''Katanas''', or any other weapon they've trained with. They prioritize inflicting death before their own safety, as evidenced by their weaponry that consumes an armor slot and their restriction to '''Clothing''' armor. They originally also have low defensive stats and outstanding offensive stats. Shogun perform best alongside fighters with better armor than their own, but notwithstanding their fragility Shogun are adept at recovering from their own deaths.
+
+Compared to the classes of other Etrian Odyssey games, the Shogun shares some similarities with the [[Ronin]]. They both wield katanas, abandon defenses in favor of speed and offense, and utilize stance-like mechanics. However, while the Shogun relies on and supports their allies, the Ronin is solitary and self-sufficient. An army commander samurai, to a wandering masterless samurai.
+
+<tabber>
+EO3=
+==Profile==
+Shogun has the distinction among classes as the first in the series that can wield two weapons simultaneously, forgoing an armor slot for a second weapon, when they take their class skill '''Second Sword'''. Given the appropriate weapon mastery, Shogun can dual-wield any combination of weapon and use skills involving those weapons. This expands their in-battle options as they can use a wide variety of weapon skills without needing to change their loadout. Though their defenses are practically non-existent, Shogun are very fast, have outstanding physical attack power, and are especially skillful at administering and recovering from death. They can support their allies by commanding them to advance forward, counterattack, or retreat from action.
+*'''Strengths:''' Often dramatically shortens fights. Unmatched weapon versatility due to dual-wielding and excellent Strength and Agility. Buffs and commands help out the party.
+*'''Weaknesses:''' Terrible defenses, especially when dual-wielding. Conferred buffs come with accompanying downsides. Potential team-killing liability. Available only after siding with [[Kujura]].
+
+==Stat Progression==
+Does not include any stat bonuses from skills, equipment, Books, or Retirement.
+::''Main article: [[Shogun/Stats#EO3]]''
+{| class="wikitable" style="width: 100%; text-align:center;"
+!Level
+!HP
+!TP
+!STR
+!TEC
+!VIT
+!AGI
+!LUC
+|-
+|1||40||21||8||5||3||9||6
+|-
+|35||196||89||32||25||22||34||21
+|-
+|70||357||159||58||46||41||60||37
+|-
+|99||457||203||73||59||53||76||47
+|}
+
+==Skills==
+Skills are listed in the same order used in the game and do not necessarily unlock one after another. See the "Requires" column to see how to unlock a skill. If that cell has dashes in it, no other skill is needed to unlock it. Skills are normally maxed at level 10, but there are some exceptions where the level cap is 5 or even 1.
+
+The HD remake renames several skills to match the ''Nexus'' translations.
+
+{| class="wikitable" style="width: 100%;text-align:center;"
+|-
+!Skill
+!Description
+!Type
+!Requires
+!Extra
+|-
+!'''Second Sword'''
+|Shogun skill for dual-wielding that rises in power with each level.
+|Class
+| -----
+|Secondary weapon doesn't affect your attack skills, barring ATK forges.
+|-
+!'''Katana Mastery'''
+|Prerequisite for katana skills. Katana damage increases.
+|Mastery
+| -----
+|
+|-
+!'''Endure'''
+|May leave you with 1 HP after a fatal attack once per battle.
+|Passive
+| -----
+|Max Lv5
+|-
+!'''Bloody Lance'''
+|Your attack power increases each time you deal a final blow.
+|Passive
+|Endure '''Lv3'''
+|Accumulated bonus doesn't use a buff slot, and expires on death.
+|-
+!'''Morale Boost'''
+|When you are revived, all allies recover HP.
+|Passive
+| -----
+|
+|-
+!'''Kaishaku'''<br>'''(Execution)'''
+|May terminate enemies and allies that fall below a certain HP.
+|Passive
+|Morale Boost '''Lv1'''<br>Endure '''Lv1'''
+|Max Lv5. Bypasses most bosses' instakill resistance. Cannot instakill self.
+|-
+!'''Hilt Strike'''
+|Katana: A strike attack that uses the hilt. May stun.
+| rowspan="4" |Katana
+|Katana Mastery '''Lv1'''
+|Lv6 also increases action speed.
+|-
+!'''Myoujou'''<br>'''(Morning Star)'''
+|Katana: Slash attack on all enemies randomly. Stronger in sunlight.
+|rowspan="2"|Katana Mastery '''Lv5'''
+|rowspan="2"|Lv6 increases max hits.
+|-
+!'''Magatoki'''<br>'''(Twilight Hour)'''
+|Katana: Slash attack on all enemies randomly. Stronger in moonlight.
+|-
+!'''5-Ring Sword'''
+|Katana: Random slash damage at all enemies. Doubled with two swords.
+|{{nowrap|Katana Mastery '''Lv10'''}}<br>Daifuhensha '''Lv3'''
+|Lv5 and 9 increase max hits.
+|-
+!'''Unified Spirit'''
+|Concentrate for three turns to nullify bind effects.
+|Support
+|Endure '''Lv3'''
+|Max Lv5
+|-
+!'''Daifuhensha'''<br>'''{{nowrap|(Great Warrior)}}'''
+|Increases attack and defense, but draws enemy attacks for 3 turns.
+|Support
+|Endure '''Lv5'''
+|
+|-
+!'''Fore Honor'''
+|Designate an attacker for 3 turns. The row* gets ATK up, DEF down.
+|Support
+|rowspan="2"|Morale Boost '''Lv3'''
+|Also boosts elemental attack and greatly increases turn speed.
+|-
+!'''Rear Dignity'''
+|Designate a defender for 3 turns. The row* gets DEF up, ATK down.
+|Support
+|Also greatly decreases turn speed.
+|-
+!'''Ambush Stance'''
+|Attacks against the designated row will be countered.
+|Counter
+|Fore Honor '''Lv3'''<br>Rear Dignity '''Lv3'''
+|Each counter by each ally is affected by their equipped weapons' forges.
+|-
+!'''Warrior Might'''
+|Sacrifice defense to perform follow up damage to most ally attacks.
+|Special
+|Unified Spirit '''Lv3'''<br>Bloody Lance '''Lv3'''
+|Each chase is affected by your primary weapon's forges.
+|-
+!'''Fusillade'''
+|Order all allies equipped with guns or crossbows to fire.
+|rowspan="2"|Assault
+|Morale Boost '''Lv5'''
+|Each attack by each ally is affected by their equipped weapons' forges.
+|-
+!'''Blitz Command'''
+|Order all allies to attack with their equipped weapons.
+|Fusillade '''Lv3'''
+|-
+!'''Retreat'''
+|Attempt to run with all you can muster for that turn.
+|Escape
+| -----
+|Max Lv5
+|}
+<nowiki>*</nowiki>Fore Honor and Rear Dignity are single-target buffs, despite their description.
+
+==Skill Breakdown==
+Shogun is one of the more complicated classes. Though their role is quite aggressive, several of their abilities help out allies and/or depend on their participation. Also, their Class skill '''Second Sword''' is strongly affected by subclasses. After taking Lv1, Shogun are allowed to equip a [[Weapons (Etrian Odyssey III)|weapon]] in their second equip slot, leaving 2 slots for [[Armor (Etrian Odyssey III)|armor]] and/or [[Accessories (Etrian Odyssey III)|accessories]]. There are several details attached to this:
+*Autoattacks strike with both weapons, first mainhand, then offhand.
+**Second Sword's level modifies the damage of the offhand strike, but has no other effects.
+**All passives affecting autoattacks affect both strikes.
+*Neither slot has any restriction beyond what Shogun can normally equip.
+**Weapon Mastery skills of subclasses allow equipping those weapons, enabling the use of skills that require them.
+***When attacking with skills, only the attack power and attributes of the weapon in the first slot are factored into the damage formula, regardless of whether the required weapon is in the main or offhand. This also applies to the melee penalty, so equipping a Spear, Gun, or Crossbow in the first slot makes any skills that are normally melee attacks become ranged and vice versa.
+**Empty slots are treated as Fists, whether or not they have [[Monk]]'s Fist Mastery.
+*Stat, SPD, CRI, HIT, and LIM forges from both weapons apply to the Shogun, but ailment and elemental forges only apply to the weapon they're on.
+Second Sword provides a lot of flexibility with subclass weapon skills. The main weapon can be ranged so the Shogun can do everything from the back line, or put whichever weapon has more ATK first, or just use 2 Katanas. Leveling it past Lv1 is not really worth it since that only affects autoattacks and the second weapon can only deal half damage at most. The second weapon need not have high attack power, instead inflicting ailments and binds or providing stats, and helps trigger Kaishaku. If defense is safe to neglect, you can discard armor entirely and fill up on accessories. Of course, you don't have to use this skill, but then Shogun is better chosen as a subclass.
+
+None of Shogun's Katana skills interact with allies. Their high AGI and typical equipment increase their action speed, helping '''Hilt Strike''' stun targets before they can act. '''5-Ring Sword''' requires dual wielding to reach full potential (one of the weapons must be a katana), so it's a perk only available to a Shogun main. '''Myoujou''' and '''Magatoki''' have fewer maximum hits but less variance and don't require dual-wielding, and effective in the day and night, respectively.
+
+Shogun have a set of 4 passives that revolve around preventing or causing death. '''Endure''' is a staple that lets a Shogun withstand one mortal blow at an 80% chance. '''Morale Boost''' heals the party (including the Shogun themselves) whenever the Shogun is revived, but shouldn't be relied on and should only be taken for the skills it unlocks. '''Bloody Lance''' boosts the Shogun's attack power whenever the Shogun scores a kill. This stacks and lasts until either the Shogun or the last enemy dies, great for random battles and the few boss fights that call in reinforcements. '''Kaishaku''' helps ensure the Shogun gets those killing blows, by instantly killing any enemy (barring one) or ally whose HP ends up below a threshold after getting attacked. Other party members are not safe, but you can design your team around getting killed and revived repeatedly to build up Bloody Lance. Another Shogun with Endure makes a reliable target. Kaishaku doesn't care if targets took damage or not, so it can kill almost-dead allies that got completely protected by a Hoplite's Lv10 Antifire/cold/volt.
+
+Shogun's supportive aspects are styled as tactical commands. '''Daifuhensha''' might be an exception, since Shogun can only use it on themselves to boost their attack and defense, but also boosts their aggro. '''Fore Honor''' and '''Rear Dignity''' designate one attacker or defender, respectively. The former raises a unit's damage and turn speed at the cost of their defenses, while the latter raises a unit's defenses at the cost of damage output and turn speed. Carefully timing turn speed using these buffs can deliver outstanding results. The other commands do not involve buffs and only last for the turn. '''Blitz Command''' has everyone autoattack a single target. '''Fusillade''' is cheaper but only involves those wielding Guns or Crossbows. When using '''Ambush Stance''', enemies that attack someone in the selected row will be counterattacked by everyone in that row. Each participant's attack deals less damage than a [[Monk]]'s Counter and Retaliate, but triggers against any type of attack. All these extra attacks are affected by [[Sovereign|Prince/ss]]'s Fire/Freeze/Shock Arms.
+
+'''Warrior Might''' is a "chaser" skill like those of a [[Buccaneer]], but a bit of an anomaly since it will ''always'' chase ''any'' attack made by your party, with ''no upper limit'' on number of chases per turn. Strategies built around making the most of Warrior Might will tear bosses to shreds.
+
+==[[Subclass]]ing==
+===Subclass for Shogun===
+Second Sword makes every weapon-based subclass useful to a Shogun. As a reminder, only the primary weapon's ATK score will affect your skill strength; you can use a weak secondary weapon for the sole purpose of enabling weapon skills without taking any loss to damage output. Shogun can synergize with each other, so it's usually worth it to have more than 1 party member have Shogun as their main or subclass.
+*'''[[Buccaneer]]:''' Both strikes of Second Sword can trigger '''Swashbuckling''' for up to 8 attacks in a single turn. This is a great way to abuse a separate Shogun's Warrior Might. It also builds the limit gauge faster, especially with the help of '''Limit Boost''', allowing you to use limit skills every 3-4 turns, or even the very next turn if you get 8 attacks in. Guns grant ranged damage, and '''Pincushion''' scales very well on Shogun's outstanding STR and AGI.
+*'''[[Gladiator]]:''' A Gladiator sub allows Shogun to deal massive damage with the use of '''Berserker Vow''' and '''Charge'''. 5-Ring Sword will be dealing large burst damage to bosses. Just be sure to keep a [[Hoplite]] with Bodyguard around as using Berserker Vow will bring the Shogun's HP to dangerously low levels.
+*'''[[Ninja]]:''' Invest in '''Senpuku''' and/or '''Kumogakure''' to upgrade their evasion to mitigate the Shogun's low defenses. If you wield a katana in main hand but a knife in the off-hand, you can still use the Ninja Knife skills with the good ATK modifiers from the Shogun's weapon and STR, though their mediocre TEC and LUC impairs disable infliction. Every '''Bunshin''' clone gets a use of Endure, making them easy targets for Kaishaku to build up a lot of Bloody Lance stacks (provided the one stacking Bloody Lances doesn't get insta-killed in turn).
+*'''[[Arbalist]]:''' Holding a Crossbow in the main hand with a Katana in the off hand will make the Katana skills deal ranged damage. Crossbow skills are also useful, but Shogun are already accurate enough without Arbalist's accuracy-boosting skills.
+*'''[[Hoplite]]:''' Take a point in '''Shield Mastery''' so you can equip a Shield to shore up defense. If you're using Daifuhensha a lot, invest in '''Parry''' and '''Magic Parry''' to get a chance at random blocks to offset the aggro-draw effect of that buff. Along with a shield and katana, a '''Spear''' deals ranged damage in this game.
+*'''[[Sovereign|Prince/ss]]:''' There is a bug that has a curious interaction with '''Negotiation''' or '''Inspire'''. If you use this skill and target a dead party member(s), the dispel attempt on the dead party member will fail, but will trigger Bloody Lance. With Inspire, if your row is all dead party members, it will trigger three Bloody Lance stacks! With enough time you can reach the Bloody Lance cap of '''+500%''' damage (13 stacks if Bloody Lance is maxed) which is otherwise not feasible in most battles. At that point, even the Abyssal God will crumble!
+
+===Shogun as Subclass===
+Without '''Second Sword''' you lose out on dual-wielding, which is the main draw of the Shogun mainclass. Particularly avoid '''5-Ring Sword''', but Shogun have several other great skills.
+*'''[[Gladiator]]:''' The best candidate for a '''Warrior Might''' focus. Gladiator's high Strength and damage-increasing class skill allows them to deal a lot of damage off Warrior Might chases. A Gladiator/Shogun backed by two Shogun/Buccaneer with Swashbuckling and Second Sword will proc a ''lot'' of high-damage chases! Bear in mind that, in the HD remaster, Charge only affects the first Warrior Might chase, while in the DS version, Charge does not affect Warrior Might at all.
+*'''[[Sovereign|Prince/ss]]:''' With a far larger max TP pool and rapid regen, Prince/ss have an easier time using Shogun's buff and command skills than a main Shogun. '''Blitz Command''' and '''Ambush Stance''' push out more attacks with the party they've just buffed, and '''Fore Honor''' lasts longer than Knighthood with a similar effect.
+*'''[[Hoplite]]:''' Instead of Provoke, you can invest in '''Daifuhensha''', which offers both a draw rate boost and an attack ''and'' defense boost, and use '''Ambush Stance''' to capitalize off the aggro buff. You also get access to Katanas for moments that you want to go on the offensive, but mind that the Hoplite's middling Strength means they won't be putting out impressive numbers.
+*'''[[Wildling]]:''' Use '''Blitz Command''' to command everyone, including your animal companion, to attack an enemy; this is one way you can get proactive Tiger damage. You can also have other Shogun give the same command. You can give them access to the [[Weapons (Etrian Odyssey III)#Katana|Hachiyou katana]] that bestows a whopping +8 LUC to help with ailments landing.
+
+==External Links==
+* [https://gamefaqs.gamespot.com/ds/981313-etrian-odyssey-iii-the-drowned-city/faqs/60135 Skill Simulator Guide], leading to the [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ Simulator] itself.
+* [https://lpix.org/sslptest/index.php?id=153751 Game data reference]
+
+|-|
+

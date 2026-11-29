@@ -1,0 +1,11 @@
+{
+  "name": "eo3-hd-party-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial Etrian Odyssey III HD party and skill planner",
+  "scripts": {
+    "build": "node scripts/build-data.js",
+    "test": "node scripts/test.js"
+  },
+  "license": "MIT"
+}

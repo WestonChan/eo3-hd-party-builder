@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plan a five-member Etrian Odyssey III HD party with subclasses, levels and SP, and see the party's buffs, debuffs, actives and coverage in one place.">
+<title>EO3 HD Party Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Marcellus+SC&display=swap">
+<style>
+/* Base reset */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Layout: a sea-chart worksheet. Formation strip on top, member skill editor left, party overview right (stacks on phones). */
+:root {
+  --bg: #E8EEED;
+  --paper: #F7FAF9;
+  --paper-2: #E0E8E6;
+  --ink: #13222F;
+  --muted: #55677A;
+  --line: #C5D1CF;
+  --grid: rgba(19, 34, 47, .055);
+  --brass: #8A5E0E;
+  --brass-soft: #F0E2C2;
+  --sea: #1A6370;
+  --sea-ink: #F7FAF9;
+  --danger: #B0341D;
+  --ok: #2A7645;
+  --chip-bg-l: 93%;
+  --chip-fg-l: 37%;
+  --chip-c: .06;
+  --badge-bg-l: 88%;
+  --badge-fg-l: 30%;
+  --pip-off: #D3DDDB;
+  color-scheme: light;
+  --font-display: 'Marcellus SC', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body: 'Alegreya Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09121A; --paper: #0F1B26; --paper-2: #162533; --ink: #DCE5EA; --muted: #8C9FAE; --line: #22364A;
+    --grid: rgba(220, 229, 234, .035); --brass: #D9A84C; --brass-soft: #3A2D13; --sea: #5CB5BB; --sea-ink: #09121A;
+    --danger: #E77A62; --ok: #6DC28B; --chip-bg-l: 30%; --chip-fg-l: 87%; --chip-c: .065; --badge-bg-l: 33%; --badge-fg-l: 91%;
+    --pip-off: #253747; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09121A; --paper: #0F1B26; --paper-2: #162533; --ink: #DCE5EA; --muted: #8C9FAE; --line: #22364A;
+  --grid: rgba(220, 229, 234, .035); --brass: #D9A84C; --brass-soft: #3A2D13; --sea: #5CB5BB; --sea-ink: #09121A;
+  --danger: #E77A62; --ok: #6DC28B; --chip-bg-l: 30%; --chip-fg-l: 87%; --chip-c: .065; --badge-bg-l: 33%; --badge-fg-l: 91%;
+  --pip-off: #253747; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 15px/1.45 var(--font-body);
+}
+.wrap {
+  max-width: 1320px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+  display: grid; gap: 16px;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.eyebrow { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin: 0 0 6px; }
+h1 { font: 400 clamp(26px, 4vw, 34px)/1.1 var(--font-display); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 7px 12px; font-weight: 500; line-height: 1.2; }
+.btn:hover { border-color: var(--sea); }
+.btn.primary { background: var(--sea); color: var(--sea-ink); border-color: var(--sea); }
+.btn.warn { border-color: var(--danger); color: var(--danger); }
+.loadbox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.loadbox input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; background: var(--bg); font-family: var(--font-data); font-size: 13px; }
+.msg { font-size: 13px; color: var(--muted); }
+.msg.bad { color: var(--danger); }
+.fallback { width: 100%; min-height: 120px; font: 13px/1.4 var(--font-data); border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 8px; }
+
+/* Formation */
+.formation { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
+.lane { display: grid; grid-template-columns: 56px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+.lane-label { font: 400 15px/1 var(--font-display); color: var(--muted); align-self: center; }
+.mem {
+  --h: 230;
+  text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  padding: 8px 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; min-width: 0;
+}
+.mem:hover { border-color: oklch(60% .1 var(--h)); }
+.mem[aria-pressed="true"] { border-color: var(--sea); box-shadow: 0 0 0 2px var(--sea) inset; background: var(--paper); }
+.mem .badge { grid-row: span 2; }
+.mem-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mem-meta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mem-meta .over { color: var(--danger); font-weight: 500; }
+.slot-open { border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; padding: 8px; }
+.slot-open:hover:not(:disabled) { border-color: var(--sea); color: var(--ink); }
+.slot-open:disabled { cursor: default; opacity: .7; }
+.badge {
+  --h: 230;
+  display: inline-grid; place-items: center; min-width: 38px; height: 30px; padding: 0 6px; border-radius: 6px;
+  font: 500 11px/1 var(--font-data); letter-spacing: .06em;
+  background: oklch(var(--badge-bg-l) .07 var(--h)); color: oklch(var(--badge-fg-l) .12 var(--h));
+}
+.badge.empty { background: var(--paper-2); color: var(--muted); }
+
+/* Main work area */
+.work { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.panel-h { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+h2 { font: 400 20px/1.2 var(--font-display); margin: 0; letter-spacing: .02em; }
+h3 { font: 700 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: baseline; gap: 8px; }
+h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0; }
+
+/* Editor head */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field > span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 7px 9px; min-width: 0; width: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: var(--bg); padding: 7px 12px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--sea); color: var(--sea-ink); }
+.seg button:disabled { opacity: .5; cursor: not-allowed; }
+
+.spbar { display: grid; gap: 6px; }
+.sp-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.sp-big { font: 500 22px/1 var(--font-data); font-variant-numeric: tabular-nums; }
+.sp-big.over { color: var(--danger); }
+.sp-sub { font-size: 13px; color: var(--muted); }
+.sp-sub b { color: var(--ink); font-weight: 500; }
+.meter { height: 6px; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--brass); border-radius: 3px; }
+.meter.over i { background: var(--danger); }
+.status { font-size: 13px; color: var(--sea); min-height: 1.2em; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 16px; }
+.tab { border: 0; background: transparent; padding: 8px 12px 9px; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); font-weight: 500; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brass); }
+.tab:disabled { opacity: .45; cursor: not-allowed; }
+.tab .n { font: 12px var(--font-data); margin-left: 4px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.fchip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 11px; font-size: 13px; }
+.fchip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin-left: auto; }
+
+/* Skill rows */
+.sklist { display: grid; }
+.sk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+.sk:last-child { border-bottom: 0; }
+.sk.learned { background: linear-gradient(90deg, color-mix(in oklab, var(--brass) 9%, transparent), transparent 60%); }
+.sk.locked .sk-name { color: var(--muted); }
+.sk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.sk-name { border: 0; background: none; padding: 0; font-weight: 700; font-size: 15px; text-align: left; display: inline-flex; gap: 6px; align-items: center; }
+.sk-name::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .15s; }
+.sk-name[aria-expanded="true"]::before { transform: rotate(90deg); }
+.sk-ctrl { display: flex; align-items: center; gap: 8px; }
+.pips { display: flex; gap: 3px; }
+.pip { width: 13px; height: 18px; border-radius: 3px; border: 0; padding: 0; background: var(--pip-off); }
+.pip.on { background: var(--brass); }
+.pip:hover:not(:disabled) { outline: 1px solid var(--brass); }
+.pip.cap { background: repeating-linear-gradient(135deg, var(--pip-off) 0 2px, transparent 2px 4px); cursor: default; }
+.pip:disabled:not(.cap) { cursor: not-allowed; opacity: .5; }
+.lvtxt { font: 500 13px var(--font-data); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+.lvtxt small { color: var(--muted); font-size: 11px; }
+.step { width: 28px; height: 28px; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 0; font: 500 16px/1 var(--font-data); }
+.step:disabled { opacity: .4; cursor: not-allowed; }
+.sk-req { grid-column: 1 / -1; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.sk-req .met { color: var(--ok); }
+.sk-req .lock { color: var(--danger); }
+.sk-detail { grid-column: 1 / -1; display: grid; gap: 8px; padding: 6px 0 4px; }
+.desc { margin: 0; white-space: pre-line; max-width: 70ch; }
+.desc.note { font-size: 14px; color: var(--muted); font-style: italic; }
+.ds { font-size: 12px; color: var(--muted); font-style: italic; }
+.detail-meta { font-size: 13px; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table.grow { border-collapse: collapse; font: 12px/1.3 var(--font-data); font-variant-numeric: tabular-nums; min-width: 100%; }
+table.grow th, table.grow td { padding: 5px 7px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); text-align: center; white-space: nowrap; }
+table.grow tr:last-child th, table.grow tr:last-child td { border-bottom: 0; }
+table.grow th[scope="row"] { text-align: left; font-family: var(--font-body); font-size: 13px; position: sticky; left: 0; background: var(--paper); border-left: 0; }
+table.grow thead th { background: var(--paper-2); font-weight: 500; }
+table.grow thead th:first-child { text-align: left; font-family: var(--font-body); position: sticky; left: 0; border-left: 0; }
+table.grow .cur { background: color-mix(in oklab, var(--brass) 20%, transparent); color: var(--ink); font-weight: 500; }
+table.grow .over { color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 4px, var(--grid) 4px 8px); }
+.empty-note { padding: 18px 16px; color: var(--muted); }
+
+/* Chips */
+.chip {
+  --h: 230;
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  font: 500 12px/1.4 var(--font-body); letter-spacing: .02em;
+  background: oklch(var(--chip-bg-l) var(--cc, var(--chip-c)) var(--h));
+  color: oklch(var(--chip-fg-l) calc(var(--cc, var(--chip-c)) * 2) var(--h));
+}
+.chip.n { --cc: 0; }
+.chip.part { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 1px 6px; }
+.chip.subtag { background: transparent; border: 1px dashed var(--line); color: var(--muted); padding: 1px 6px; }
+
+/* Overview */
+.ov-panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px)); overflow: auto; }
+@media (max-width: 980px) { .ov-panel { position: static; max-height: none; } }
+.ov-tally { font-size: 13px; color: var(--muted); }
+.ov-tally b { color: var(--ink); font: 500 13px var(--font-data); }
+.cov { display: grid; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.cov-group { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 6px 10px; align-items: start; }
+.cov-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.cov-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cv {
+  --h: 230;
+  border: 1px solid transparent; border-radius: 4px; padding: 2px 7px; font: 500 12px/1.4 var(--font-body);
+  background: oklch(var(--chip-bg-l) var(--chip-c) var(--h)); color: oklch(var(--chip-fg-l) calc(var(--chip-c) * 2) var(--h));
+}
+.cv .c { font: 500 11px var(--font-data); opacity: .75; margin-left: 3px; }
+.cv:disabled { background: transparent; border: 1px dashed var(--line); color: var(--muted); cursor: default; opacity: .75; }
+.cv[aria-pressed="true"] { border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
+.filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--brass-soft); font-size: 13px; }
+.filterbar button { border: 1px solid var(--brass); background: transparent; color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.viewbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.ov-sec { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.ov-sec:last-child { border-bottom: 0; }
+.ov-list { display: grid; gap: 2px; }
+.ov {
+  --h: 230;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: start;
+  border: 0; background: transparent; text-align: left; padding: 6px 6px; border-radius: 6px; width: 100%;
+}
+.ov:hover { background: var(--paper-2); }
+.ov .badge { height: 24px; min-width: 36px; font-size: 10px; margin-top: 1px; }
+.ov-l1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.ov-l1 b { font-weight: 700; }
+.ov-lv { font: 500 12px var(--font-data); color: var(--muted); }
+.ov-who { font-size: 12px; color: var(--muted); }
+.ov-l2 { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ov-eff { font: 12px/1.4 var(--font-data); color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+.ov-tp { font: 500 12px var(--font-data); color: var(--muted); white-space: nowrap; padding-top: 2px; }
+.mini-list { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.mini {
+  --h: 230;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 2px 7px; font-size: 13px;
+  display: inline-flex; align-items: baseline; gap: 5px;
+}
+.mini .ab { font: 500 10px var(--font-data); color: oklch(var(--badge-fg-l) .12 var(--h)); }
+.mini .lv { font: 11px var(--font-data); color: var(--muted); }
+.mem-block { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.mem-block-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mem-block-h .t { font-weight: 700; }
+.sub-h { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.none { color: var(--muted); font-size: 13px; }
+
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-width: 90ch; }
+footer p { margin: 0; }
+footer a { color: var(--sea); }
+
+@media (max-width: 640px) {
+  .lane { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lane-label { grid-column: 1 / -1; }
+  .mem { grid-template-columns: minmax(0, 1fr); padding: 7px 8px; }
+  .mem .badge { grid-row: auto; justify-self: start; height: 22px; min-width: 34px; }
+  .sk { grid-template-columns: minmax(0, 1fr); }
+  .sk-ctrl { justify-content: space-between; }
+  .cov-group { grid-template-columns: minmax(0, 1fr); }
+  .check { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Etrian Odyssey III HD</p>
+      <h1>EO3 HD Party Builder</h1>
+      <p class="lede">Plan all five explorers with their subclass, level and SP, then read the whole party's buffs, debuffs and actives in one place.</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="b-copycode" data-act="copycode" type="button">Copy build code</button>
+      <button class="btn" id="b-loadtoggle" data-act="loadtoggle" type="button" aria-expanded="false" aria-controls="loadbox">Load code</button>
+      <button class="btn" id="b-copytext" data-act="copytext" type="button">Copy as text</button>
+      <button class="btn" id="b-example" data-act="example" type="button">Example party</button>
+      <button class="btn warn" id="b-clear" data-act="clear" type="button">Clear party</button>
+    </div>
+  </header>
+  <div class="loadbox" id="loadbox" hidden>
+    <label class="sr" for="f-code">Build code</label>
+    <input id="f-code" type="text" placeholder="Paste a build code (starts with EO3HD-)" autocomplete="off" spellcheck="false">
+    <button class="btn primary" id="b-load" data-act="load" type="button">Load</button>
+    <span class="msg" id="load-msg" aria-live="polite"></span>
+  </div>
+  <div id="copy-fallback" hidden>
+    <label class="msg" for="f-fallback">Copying is blocked here. The text is selected below; press Ctrl+C (or Cmd+C) to copy it.</label>
+    <textarea class="fallback" id="f-fallback" readonly></textarea>
+  </div>
+
+  <section class="formation" id="formation" aria-label="Party formation"></section>
+
+  <div class="work">
+    <section class="panel" aria-labelledby="ed-title">
+      <div class="panel-h" id="ed-head"></div>
+      <div id="ed-body"></div>
+    </section>
+    <aside class="panel ov-panel" aria-labelledby="ov-title" id="overview"></aside>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data/skills.js"></script>
+<script>
+const DATA = window.EO3_SKILLS;
+const CREDIT = "<b>Sources and license.</b> Skill names (HD names where the wiki gives them), descriptions, types, requirements, max levels and notes come from the <a href=\"https://etrian.fandom.com/wiki/Classes_(Etrian_Odyssey_III)\" target=\"_blank\" rel=\"noopener\">Etrian Odyssey Wiki</a> class pages (<a href=\"https://etrian.fandom.com/wiki/Sovereign\" target=\"_blank\" rel=\"noopener\">Sovereign</a>, <a href=\"https://etrian.fandom.com/wiki/Gladiator\" target=\"_blank\" rel=\"noopener\">Gladiator</a>, <a href=\"https://etrian.fandom.com/wiki/Hoplite\" target=\"_blank\" rel=\"noopener\">Hoplite</a>, <a href=\"https://etrian.fandom.com/wiki/Buccaneer\" target=\"_blank\" rel=\"noopener\">Buccaneer</a>, <a href=\"https://etrian.fandom.com/wiki/Ninja\" target=\"_blank\" rel=\"noopener\">Ninja</a>, <a href=\"https://etrian.fandom.com/wiki/Monk\" target=\"_blank\" rel=\"noopener\">Monk</a>, <a href=\"https://etrian.fandom.com/wiki/Zodiac\" target=\"_blank\" rel=\"noopener\">Zodiac</a>, <a href=\"https://etrian.fandom.com/wiki/Wildling\" target=\"_blank\" rel=\"noopener\">Wildling</a>, <a href=\"https://etrian.fandom.com/wiki/Arbalist\" target=\"_blank\" rel=\"noopener\">Arbalist</a>, <a href=\"https://etrian.fandom.com/wiki/Farmer\" target=\"_blank\" rel=\"noopener\">Farmer</a>, <a href=\"https://etrian.fandom.com/wiki/Shogun\" target=\"_blank\" rel=\"noopener\">Shogun</a>, <a href=\"https://etrian.fandom.com/wiki/Yggdroid\" target=\"_blank\" rel=\"noopener\">Yggdroid</a>), written by its contributors and used under <a href=\"https://www.fandom.com/licensing\" target=\"_blank\" rel=\"noopener\">CC BY-SA</a>. Wiki markup was removed and the tables restructured; this page's adapted skill text is shared under the same license. Etrian Odyssey belongs to Atlus and SEGA; this is an unofficial fan tool.";
+
+const CL = DATA.classes;
+const COMMON = DATA.common;
+const HUE = { sovereign: 85, gladiator: 28, hoplite: 248, buccaneer: 352, ninja: 285, monk: 148, zodiac: 208, wildling: 118, arbalist: 55, farmer: 98, shogun: 12, yggdroid: 186 };
+const ABBR = { sovereign: 'SOV', gladiator: 'GLA', hoplite: 'HOP', buccaneer: 'BUC', ninja: 'NIN', monk: 'MNK', zodiac: 'ZOD', wildling: 'WLD', arbalist: 'ARB', farmer: 'FAR', shogun: 'SHO', yggdroid: 'YGG' };
+const RET = [['Not retired', 0], ['Retired at Lv 30–39', 4], ['Retired at Lv 40–49', 5], ['Retired at Lv 50–59', 6], ['Retired at Lv 60–69', 7], ['Retired at Lv 70–98', 8], ['Retired at Lv 99', 10]];
+
+const SECTIONS = [
+  ['buff', 'Buffs', 'Buff', 172],
+  ['debuff', 'Debuffs', 'Debuff', 322],
+  ['heal', 'Healing & cures', 'Heal', 146],
+  ['atk', 'Attacks', 'Attack', 28],
+  ['ail', 'Ailments & binds', 'Ailment', 72],
+  ['guard', 'Guards, counters & taunts', 'Guard', 250],
+  ['summon', 'Summons & chases', 'Summon', 292],
+  ['util', 'Utility', 'Utility', 215],
+  ['field', 'Field & exploration', 'Field', 62],
+  ['passive', 'Passives', 'Passive', 230],
+];
+const SEC = Object.fromEntries(SECTIONS.map(([k, label, short, h], i) => [k, { label, short, h, i }]));
+const ELEM = { cut: ['Slash', 230], stab: ['Pierce', 196], bash: ['Bash', 268], fire: ['Fire', 32], ice: ['Ice', 218], volt: ['Volt', 96], alm: ['Almighty', 305] };
+const AIL = {
+  head: 'Head bind', arm: 'Arm bind', leg: 'Leg bind', sleep: 'Sleep', conf: 'Confusion', poison: 'Poison', para: 'Paralysis',
+  blind: 'Blind', petri: 'Petrify', curse: 'Curse', stun: 'Stun', plague: 'Plague', death: 'Instant kill',
+};
+const SUP = {
+  atkup: 'ATK up', defup: 'DEF up', edefdown: 'Enemy DEF down', eatkdown: 'Enemy ATK down', heal1: 'Single heal',
+  healgrp: 'Group heal', revive: 'Revive', cure: 'Cure ailments', unbind: 'Remove binds', ailprev: 'Ailment block',
+  eguard: 'Element guard', pguard: 'Physical guard', taunt: 'Draw attacks', speed: 'Turn order', escape: 'Escape',
+};
+const TGT = {
+  self: 'Self', ally: 'One ally', row: 'Ally row', party: 'Whole party', enemy: 'One enemy', all: 'All enemies',
+  rand: 'Random enemies', scale: 'One ally → party', ailed: 'Enemies with ailments', bound: 'Bound enemies', bots: 'Bots',
+};
+const PART = { Head: 'Head', Arms: 'Arm', Legs: 'Leg' };
+const DMG_ROLES = ['atk', 'counter', 'chase', 'summon', 'buff'];
+
+/* ---------- index skills ---------- */
+const BYID = {};
+let ord = 0;
+function prep(s, ci) {
+  const [k, r, t, e, a, sp] = s.a.split('|');
+  s.kind = k; s.roles = r ? r.split(',') : []; s.tgt = t; s.el = e ? e.split(',') : []; s.ail = a ? a.split(',') : []; s.sup = sp ? sp.split(',') : [];
+  s.sec = k === 'P' ? 'passive' : k === 'F' ? 'field' : roleSection(s.roles[0]);
+  const tp = s.g.find(([key]) => /^TP cost$/i.test(key));
+  s.tpv = tp ? tp[1] : null;
+  s.ord = ord++;
+  BYID[s.id] = { s, ci };
+}
+function roleSection(r) {
+  if (r === 'buff' || r === 'debuff' || r === 'atk' || r === 'ail' || r === 'summon') return r;
+  if (r === 'heal' || r === 'cure' || r === 'revive') return 'heal';
+  if (r === 'guard' || r === 'counter' || r === 'taunt') return 'guard';
+  if (r === 'chase') return 'summon';
+  return 'util';
+}
+CL.forEach((c, ci) => c.skills.forEach(s => prep(s, ci)));
+COMMON.forEach(s => prep(s, -1));
+const CLIDX = Object.fromEntries(CL.map((c, i) => [c.id, i]));
+
+/* ---------- member model ---------- */
+function blankMember(row) { return { name: '', c: -1, s: -1, lv: 1, rt: 0, row: row || 'F', k: {}, ks: {} }; }
+function treeOf(m, w) { return w === 'main' ? (m.c >= 0 ? CL[m.c].skills : []) : w === 'sub' ? (m.s >= 0 ? CL[m.s].skills : []) : COMMON; }
+function mapOf(m, w) { return w === 'sub' ? m.ks : m.k; }
+// EO3 gives a subclass its full skill tree at full levels (EO4 and later halve it).
+function capOf(s, w) { return s.m; }
+const NO_SUB = new Set(['yggdroid']);
+function canSub(m, i) { return i !== m.c && !NO_SUB.has(CL[i].id); }
+function spTotal(m) { return m.lv + 2 + RET[m.rt][1] + (m.s >= 0 ? 5 : 0); }
+function sumMap(map, ids) { let t = 0; for (const [id, v] of Object.entries(map)) if (!ids || ids.has(id)) t += v; return t; }
+function spSpent(m) { return sumMap(m.k) + sumMap(m.ks); }
+function treeSpent(m, w) { return sumMap(mapOf(m, w), new Set(treeOf(m, w).map(s => s.id))); }
+function clsName(i) { return i >= 0 ? CL[i].name : ''; }
+function memberTitle(m) { return m.name.trim() || (m.c >= 0 ? CL[m.c].name : 'Empty slot'); }
+
+function lockReason(m, w, s) {
+  if (w === 'sub' && s.cs) return 'Class skill. Only a main-class ' + CL[m.s].name + ' can learn it.';
+  return '';
+}
+function raise(map, id, L, raised) {
+  map[id] = Math.max(map[id] || 0, L);
+  for (const [pid, plv] of BYID[id].s.pre) {
+    if ((map[pid] || 0) < plv) { raised.push(BYID[pid].s.n + ' ' + plv); raise(map, pid, plv, raised); }
+  }
+}
+function prune(map) {
+  const removed = [];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const id of Object.keys(map)) {
+      if (BYID[id].s.pre.some(([p, l]) => (map[p] || 0) < l)) { delete map[id]; removed.push(BYID[id].s.n); changed = true; }
+    }
+  }
+  return removed;
+}
+function setLevel(m, w, id, L) {
+  const s = BYID[id].s, map = mapOf(m, w), cur = map[id] || 0;
+  L = Math.max(0, Math.min(L, capOf(s, w)));
+  if (L === cur) return '';
+  if (L > cur) {
+    if (lockReason(m, w, s)) return '';
+    const raised = [];
+    raise(map, id, L, raised);
+    return raised.length ? 'Also raised ' + raised.join(', ') + ' to meet prerequisites.' : '';
+  }
+  if (L === 0) delete map[id]; else map[id] = L;
+  const removed = prune(map);
+  if (!removed.length) return '';
+  return 'Removed ' + removed.join(', ') + (removed.length === 1 ? ', which no longer meets its prerequisites.' : ', which no longer meet their prerequisites.');
+}
+function setClass(m, ci) {
+  if (ci === m.c) return;
+  const keep = {};
+  for (const s of COMMON) if (m.k[s.id]) keep[s.id] = m.k[s.id];
+  m.c = ci; m.k = ci >= 0 ? keep : {};
+  if (ci < 0 || m.s === ci) { m.s = -1; m.ks = {}; }
+  if (ci < 0) { m.lv = 1; m.rt = 0; }
+}
+function setSub(m, si) { if (si >= 0 && !canSub(m, si)) si = -1; if (si !== m.s) { m.s = si; m.ks = {}; } }
+
+/* ---------- effects text ---------- */
+const SKIP = /^(Speed|Acc\. \(mod\)|Skill accuracy|Initial Skill accuracy|Subsequent Skill accuracy|TP cost|Link on use)$/i;
+function fmtPair(key, v) {
+  if (/^Buff duration$/i.test(key)) return v + ' turns';
+  if (v === '-1' && /restore/i.test(key)) return key + ': full';
+  if (/\s?%$/.test(key) && /^-?[\d.]+$/.test(v)) return key.replace(/\s?%$/, '') + ' ' + v + '%';
+  return key + ' ' + v;
+}
+function effects(s, lv, max = 4) {
+  const out = [];
+  for (const [key, vals] of s.g) {
+    const v = vals[Math.min(lv, vals.length) - 1];
+    if (SKIP.test(key) || /flag/i.test(key) || v === undefined || v === '' || v === '0') continue;
+    out.push(fmtPair(key, v));
+  }
+  return out.slice(0, max).join(' · ');
+}
+function tpAt(s, lv) { return s.tpv ? s.tpv[Math.min(lv, s.tpv.length) - 1] : null; }
+
+/* ---------- state + storage ---------- */
+const EXAMPLE = [
+  { c: 'hoplite', s: 'monk', lv: 60, row: 'F', k: { shield_mastery: 10, line_guard: 10, antifire: 5, anticold: 5, antivolt: 5, provoke: 10, parry: 5, bodyguard: 5, hp_up: 5 }, ks: { healing: 5, line_heal: 2 } },
+  { c: 'gladiator', s: 'buccaneer', lv: 60, row: 'F', k: { sword_mastery: 10, rampage: 10, break: 5, bind_cut: 5, rush: 5, endless_battle: 5, berserker_vow: 5, wolf_howl: 5, stun_attack: 1, hp_up: 5 }, ks: { lady_luck: 5, eagle_eye: 3 } },
+  { c: 'ninja', s: 'zodiac', lv: 60, row: 'F', k: { knife_mastery: 10, kagenui: 10, izuna: 5, takanoha: 5, fukubari: 6, senpuku: 5, bunshin: 1, keburi_no_sue: 5, hp_up: 7 }, ks: { fire_star: 5, ice_star: 3 } },
+  { c: 'sovereign', s: 'wildling', lv: 60, row: 'B', k: { attack_order: 10, guard_order: 10, fire_arms: 3, freeze_arms: 3, shock_arms: 3, protect_order: 5, prevent_order: 3, royal_veil: 5, royal_lineage: 5, tp_up: 9 }, ks: { primal_drums: 3, beast_roar: 3 } },
+  { c: 'zodiac', s: 'arbalist', lv: 60, row: 'B', k: { ether_mastery: 5, binary_fire: 5, binary_ice: 5, binary_thunder: 5, fire_star: 3, ice_star: 3, volt_star: 2, etheric_charge: 3, tp_up: 10 }, ks: { proper_form: 3, pop_flares: 3 } },
+];
+function buildExample() {
+  return EXAMPLE.map(e => {
+    const m = blankMember(e.row);
+    if (!(e.c in CLIDX)) return m;
+    setClass(m, CLIDX[e.c]); m.lv = e.lv;
+    if (e.s in CLIDX) setSub(m, CLIDX[e.s]);
+    for (const [id, l] of Object.entries(e.k)) if (BYID[id]) setLevel(m, 'main', id, l);
+    for (const [id, l] of Object.entries(e.ks)) if (BYID[id]) setLevel(m, 'sub', id, l);
+    return m;
+  });
+}
+const KEY = 'eo3hd-party-builder-v1';
+const state = { members: buildExample(), sel: 0, tab: 'main', filt: 'all', learnedOnly: false, view: 'type', cov: null, open: {}, status: '' };
+function save() { try { localStorage.setItem(KEY, encode()); } catch (e) { /* storage unavailable */ } }
+function restore() {
+  try { const v = localStorage.getItem(KEY); if (v) { const ms = decode(v); if (ms) state.members = ms; } } catch (e) { /* ignore */ }
+}
+
+/* ---------- build codes ---------- */
+function encode() {
+  const p = state.members.map(m => [m.name, m.c >= 0 ? CL[m.c].id : '', m.s >= 0 ? CL[m.s].id : '', m.lv, m.rt, m.row, m.k, m.ks]);
+  const json = JSON.stringify({ v: 1, p });
+  const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return 'EO3HD-' + b64;
+}
+function decode(code) {
+  try {
+    code = String(code).trim().replace(/^EO3HD-/, '');
+    const json = decodeURIComponent(escape(atob(code.replace(/-/g, '+').replace(/_/g, '/'))));
+    const o = JSON.parse(json);
+    if (!o || o.v !== 1 || !Array.isArray(o.p)) return null;
+    const ms = o.p.slice(0, 5).map(r => {
+      const m = blankMember(r[5] === 'B' ? 'B' : 'F');
+      m.name = String(r[0] || '').slice(0, 24);
+      if (r[1] in CLIDX) {
+        setClass(m, CLIDX[r[1]]);
+        m.lv = Math.max(1, Math.min(99, parseInt(r[3], 10) || 1));
+        m.rt = Math.max(0, Math.min(RET.length - 1, parseInt(r[4], 10) || 0));
+        if (r[2] in CLIDX) setSub(m, CLIDX[r[2]]);
+        const mainIds = new Set([...CL[m.c].skills, ...COMMON].map(s => s.id));
+        for (const [id, l] of Object.entries(r[6] || {})) if (mainIds.has(id)) setLevel(m, 'main', id, parseInt(l, 10) || 0);
+        if (m.s >= 0) {
+          const subIds = new Set(CL[m.s].skills.map(s => s.id));
+          for (const [id, l] of Object.entries(r[7] || {})) if (subIds.has(id)) setLevel(m, 'sub', id, parseInt(l, 10) || 0);
+        }
+      }
+      return m;
+    });
+    while (ms.length < 5) ms.push(blankMember(ms.filter(x => x.row === 'F').length < 3 ? 'F' : 'B'));
+    return ms;
+  } catch (e) { return null; }
+}
+function textExport() {
+  const lines = ['EO3 HD party', ''];
+  ['F', 'B'].forEach(row => state.members.forEach(m => {
+    if (m.row !== row || m.c < 0) return;
+    const left = spTotal(m) - spSpent(m);
+    lines.push(memberTitle(m) + ' — ' + CL[m.c].name + (m.s >= 0 ? ' / ' + CL[m.s].name : '') + ', Lv ' + m.lv + ', ' + (row === 'F' ? 'front' : 'back') + ' row' + (m.rt ? ', ' + RET[m.rt][0].toLowerCase() : ''));
+    lines.push('  SP: ' + spSpent(m) + ' of ' + spTotal(m) + ' used' + (left < 0 ? ' (' + -left + ' over)' : ''));
+    const list = (w, label) => {
+      const items = treeOf(m, w).filter(s => mapOf(m, w)[s.id]).map(s => s.n + ' ' + mapOf(m, w)[s.id]);
+      if (items.length) lines.push('  ' + label + ': ' + items.join(', '));
+    };
+    list('main', CL[m.c].name); if (m.s >= 0) list('sub', CL[m.s].name + ' (sub)'); list('common', 'Common');
+    lines.push('');
+  }));
+  return lines.join('\n').trim();
+}
+
+/* ---------- helpers ---------- */
+function esc(x) { return String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function hueOf(m) { return m.c >= 0 ? HUE[CL[m.c].id] : 230; }
+function badge(m, extra = '') {
+  if (m.c < 0) return '<span class="badge empty ' + extra + '" aria-hidden="true">—</span>';
+  return '<span class="badge ' + extra + '" style="--h:' + hueOf(m) + '" aria-hidden="true">' + ABBR[CL[m.c].id] + '</span>';
+}
+function secChip(s) { const x = SEC[s.sec]; return '<span class="chip' + (s.sec === 'passive' ? ' n' : '') + '" style="--h:' + x.h + '">' + x.short + '</span>'; }
+function elemChips(s) { return s.el.map(e => '<span class="chip" style="--h:' + ELEM[e][1] + '">' + ELEM[e][0] + '</span>').join(''); }
+function ailChips(s) { return s.ail.map(a => '<span class="chip" style="--h:72">' + AIL[a] + '</span>').join(''); }
+function partChip(s) { return PART[s.u] ? '<span class="chip part" title="Uses the ' + PART[s.u].toLowerCase() + '. A ' + PART[s.u].toLowerCase() + ' bind blocks it.">' + PART[s.u] + '</span>' : ''; }
+function cur() { return state.members[state.sel]; }
+
+/* ---------- render: formation ---------- */
+function renderFormation() {
+  const el = document.getElementById('formation');
+  const html = ['F', 'B'].map(row => {
+    const idx = state.members.map((m, i) => [m, i]).filter(([m]) => m.row === row);
+    const cards = idx.map(([m, i]) => {
+      const left = spTotal(m) - spSpent(m);
+      const meta = m.c < 0 ? 'Choose a class' :
+        (m.s >= 0 ? CL[m.c].name + ' / ' + CL[m.s].name : CL[m.c].name) + ' · Lv ' + m.lv + ' · ' +
+        (left < 0 ? '<span class="over">' + -left + ' SP over</span>' : left + ' SP left');
+      return '<button type="button" class="mem" id="mem-' + i + '" data-act="sel" data-i="' + i + '" aria-pressed="' + (i === state.sel) + '" style="--h:' + hueOf(m) + '">' +
+        badge(m) + '<span class="mem-name">' + esc(memberTitle(m)) + '</span><span class="mem-meta">' + meta + '</span></button>';
+    });
+    const canMove = cur().row !== row;
+    for (let k = idx.length; k < 3; k++) {
+      cards.push('<button type="button" class="slot-open" id="open-' + row + '-' + k + '" data-act="moverow" data-row="' + row + '"' + (canMove ? '' : ' disabled') + '>' +
+        (canMove ? 'Move ' + esc(memberTitle(cur())) + ' here' : 'Open spot') + '</button>');
+    }
+    return '<div class="lane"><span class="lane-label">' + (row === 'F' ? 'Front' : 'Back') + '</span>' + cards.join('') + '</div>';
+  }).join('');
+  el.innerHTML = html;
+}
+
+/* ---------- render: editor ---------- */
+function renderEditorHead() {
+  const m = cur();
+  const el = document.getElementById('ed-head');
+  const clsOpts = '<option value="-1">Empty slot</option>' + CL.map((c, i) => '<option value="' + i + '"' + (i === m.c ? ' selected' : '') + '>' + c.name + '</option>').join('');
+  const subOpts = '<option value="-1">No subclass</option>' + CL.map((c, i) => canSub(m, i) ? '<option value="' + i + '"' + (i === m.s ? ' selected' : '') + '>' + c.name + '</option>' : '').join('');
+  const rtOpts = RET.map(([label, sp], i) => '<option value="' + i + '"' + (i === m.rt ? ' selected' : '') + '>' + label + (sp ? ' (+' + sp + ' SP)' : '') + '</option>').join('');
+  const frontFull = state.members.filter(x => x.row === 'F').length >= 3 && m.row !== 'F';
+  const backFull = state.members.filter(x => x.row === 'B').length >= 3 && m.row !== 'B';
+  const dis = m.c < 0 ? ' disabled' : '';
+  el.innerHTML =
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' + badge(m) + '<h2 id="ed-title">' + esc(memberTitle(m)) + '</h2></div>' +
+    '<div class="fields">' +
+      '<label class="field"><span>Name</span><input id="f-name" type="text" maxlength="24" placeholder="' + esc(m.c >= 0 ? CL[m.c].name : 'Optional') + '" value="' + esc(m.name) + '" autocomplete="off"></label>' +
+      '<label class="field"><span>Class</span><select id="f-class">' + clsOpts + '</select></label>' +
+      '<label class="field"><span>Subclass</span><select id="f-sub"' + dis + '>' + subOpts + '</select></label>' +
+      '<label class="field"><span>Level</span><input id="f-lv" type="number" min="1" max="99" inputmode="numeric" value="' + m.lv + '"' + dis + '></label>' +
+      '<label class="field"><span>Retirement bonus</span><select id="f-rt"' + dis + '>' + rtOpts + '</select></label>' +
+      '<div class="field"><span id="row-lbl">Row</span><div class="seg" role="group" aria-labelledby="row-lbl">' +
+        '<button type="button" id="row-F" data-act="setrow" data-row="F" aria-pressed="' + (m.row === 'F') + '"' + (frontFull ? ' disabled title="The front row already holds 3"' : '') + '>Front</button>' +
+        '<button type="button" id="row-B" data-act="setrow" data-row="B" aria-pressed="' + (m.row === 'B') + '"' + (backFull ? ' disabled title="The back row already holds 3"' : '') + '>Back</button>' +
+      '</div></div>' +
+    '</div>';
+}
+
+function renderEditorBody() {
+  const m = cur();
+  const el = document.getElementById('ed-body');
+  if (m.c < 0) { el.innerHTML = '<p class="empty-note">This slot is empty. Pick a class above to start planning its skills.</p>'; return; }
+  if (state.tab === 'sub' && m.s < 0) state.tab = 'main';
+  const total = spTotal(m), spent = spSpent(m), left = total - spent;
+  const needLv = spent - 2 - RET[m.rt][1] - (m.s >= 0 ? 5 : 0);
+  const pct = Math.min(100, total ? spent / total * 100 : 0);
+  let note = '';
+  if (left < 0) note = needLv <= 99 ? 'Reach <b>Lv ' + needLv + '</b> to afford this build.' : 'More SP than Lv 99 gives with this retirement bonus.';
+  const spBreak = 'Lv ' + m.lv + ' + 2' + (RET[m.rt][1] ? ' + ' + RET[m.rt][1] + ' retirement' : '') + (m.s >= 0 ? ' + 5 subclass' : '') + ' = ' + total + ' SP';
+  const tabs = [['main', CL[m.c].name], ['sub', m.s >= 0 ? CL[m.s].name + ' (sub)' : 'Subclass'], ['common', 'Common']];
+  let html = '<div class="panel-h" style="border-top:0">' +
+    '<div class="spbar"><div class="sp-line"><span class="sp-big' + (left < 0 ? ' over' : '') + '">' + (left < 0 ? -left + ' SP over' : left + ' SP left') + '</span>' +
+    '<span class="sp-sub"><b>' + spent + '</b> of ' + total + ' used · ' + spBreak + '</span>' + (note ? '<span class="sp-sub">' + note + '</span>' : '') + '</div>' +
+    '<div class="meter' + (left < 0 ? ' over' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="status" id="ed-status" role="status">' + esc(state.status) + '</div></div>' +
+    '<div class="tabs" role="tablist" aria-label="Skill trees">' + tabs.map(([k, label]) => {
+      const disabled = k === 'sub' && m.s < 0;
+      return '<button type="button" role="tab" class="tab" id="tab-' + k + '" data-act="tab" data-tab="' + k + '" aria-selected="' + (state.tab === k) + '"' + (disabled ? ' disabled' : '') + '>' + esc(label) +
+        (disabled ? '' : '<span class="n">' + treeSpent(m, k) + ' SP</span>') + '</button>';
+    }).join('') + '</div>' +
+    '<div class="filters" role="group" aria-label="Filter skills">' + [['all', 'All'], ['A', 'Actives'], ['P', 'Passives'], ['F', 'Field']].map(([k, label]) =>
+      '<button type="button" class="fchip" id="filt-' + k + '" data-act="filt" data-f="' + k + '" aria-pressed="' + (state.filt === k) + '">' + label + '</button>').join('') +
+    '<label class="check"><input type="checkbox" id="f-learned"' + (state.learnedOnly ? ' checked' : '') + '> Learned only</label></div>' +
+    '</div>';
+
+  const w = state.tab;
+  const map = mapOf(m, w);
+  const rows = treeOf(m, w).filter(s => (state.filt === 'all' || s.kind === state.filt) && (!state.learnedOnly || map[s.id])).map(s => skillRow(m, w, s, map));
+  html += '<div class="sklist" role="tabpanel" aria-labelledby="tab-' + w + '">' + (rows.length ? rows.join('') : '<p class="empty-note">No skills match this filter.</p>') + '</div>';
+  el.innerHTML = html;
+}
+
+function skillRow(m, w, s, map) {
+  const lv = map[s.id] || 0, cap = capOf(s, w), lock = lockReason(m, w, s);
+  const key = w + '-' + s.id;
+  const open = !!state.open[s.id];
+  let pips = '';
+  for (let i = 1; i <= s.m; i++) {
+    if (i > cap) { pips += '<span class="pip cap" aria-hidden="true" title="Above the subclass cap"></span>'; continue; }
+    pips += '<button type="button" class="pip' + (i <= lv ? ' on' : '') + '" id="p-' + key + '-' + i + '" data-act="lv" data-w="' + w + '" data-id="' + s.id + '" data-l="' + i + '" aria-label="' + esc(s.n) + ' level ' + i + '" aria-pressed="' + (i <= lv) + '"' + (lock ? ' disabled' : '') + '></button>';
+  }
+  const reqs = s.pre.map(([pid, plv]) => {
+    const ok = (map[pid] || 0) >= plv;
+    return '<span class="' + (ok ? 'met' : '') + '">' + (ok ? '✓ ' : 'Needs ') + esc(BYID[pid].s.n) + ' ' + plv + '</span>';
+  });
+  if (lock) reqs.unshift('<span class="lock">' + esc(lock) + '</span>');
+  const chips = secChip(s) + elemChips(s) + ailChips(s) + partChip(s);
+  return '<div class="sk' + (lv ? ' learned' : '') + (lock ? ' locked' : '') + '">' +
+    '<div class="sk-head"><button type="button" class="sk-name" id="n-' + key + '" data-act="open" data-id="' + s.id + '" aria-expanded="' + open + '" aria-controls="d-' + key + '">' + esc(s.n) + '</button>' +
+    (s.ds ? '<span class="ds" title="Name in the original DS release">' + esc(s.ds) + '</span>' : '') + chips + '</div>' +
+    '<div class="sk-ctrl"><div class="pips" role="group" aria-label="' + esc(s.n) + ' level">' + pips + '</div>' +
+      '<span class="lvtxt">' + lv + '<small>/' + cap + '</small></span>' +
+      '<button type="button" class="step" id="dn-' + key + '" data-act="lv" data-w="' + w + '" data-id="' + s.id + '" data-l="' + (lv - 1) + '" aria-label="Lower ' + esc(s.n) + '"' + (lv <= 0 ? ' disabled' : '') + '>−</button>' +
+      '<button type="button" class="step" id="up-' + key + '" data-act="lv" data-w="' + w + '" data-id="' + s.id + '" data-l="' + (lv + 1) + '" aria-label="Raise ' + esc(s.n) + '"' + (lv >= cap || lock ? ' disabled' : '') + '>+</button></div>' +
+    (reqs.length ? '<div class="sk-req">' + reqs.join('') + '</div>' : '') +
+    '<div class="sk-detail" id="d-' + key + '"' + (open ? '' : ' hidden') + '>' + (open ? detail(s, lv, cap) : '') + '</div>' +
+  '</div>';
+}
+
+function detail(s, lv, cap) {
+  const meta = [];
+  if (s.t) meta.push('Type: ' + esc(s.t));
+  if (TGT[s.tgt]) meta.push('Target: ' + TGT[s.tgt]);
+  if (PART[s.u]) meta.push('Body part: ' + PART[s.u]);
+  meta.push('Max level ' + s.m);
+  if (s.ds) meta.push('DS name: ' + esc(s.ds));
+  if (s.pre.length) meta.push('Requires ' + s.pre.map(([p, l]) => esc(BYID[p].s.n) + ' Lv ' + l).join(' and '));
+  let head = '<tr><th scope="col">Level</th>';
+  for (let i = 1; i <= s.m; i++) head += '<th scope="col" class="' + (i === lv ? 'cur' : i > cap ? 'over' : '') + '">' + i + '</th>';
+  head += '</tr>';
+  const body = s.g.map(([key, vals]) => {
+    let cells = '', i = 0;
+    while (i < vals.length) {
+      let j = i;
+      while (j + 1 < vals.length && vals[j + 1] === vals[i]) j++;
+      const cls = (lv >= i + 1 && lv <= j + 1) ? 'cur' : (i + 1 > cap ? 'over' : '');
+      cells += '<td' + (j > i ? ' colspan="' + (j - i + 1) + '"' : '') + (cls ? ' class="' + cls + '"' : '') + '>' + esc(vals[i] === '-1' && /restore/i.test(key) ? 'Full' : vals[i]) + '</td>';
+      i = j + 1;
+    }
+    return '<tr><th scope="row">' + esc(key) + '</th>' + cells + '</tr>';
+  }).join('');
+  const notes = [s.x, s.mn].filter(Boolean).join('\n');
+  return '<p class="desc">' + esc(s.d) + '</p>' + (notes ? '<p class="desc note">' + esc(notes) + '</p>' : '') +
+    '<div class="detail-meta">' + meta.join(' · ') + '</div>' +
+    (s.g.length ? '<div class="tbl-wrap"><table class="grow"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' : '');
+}
+
+/* ---------- render: overview ---------- */
+function entries() {
+  const out = [];
+  state.members.forEach((m, mi) => {
+    if (m.c < 0) return;
+    for (const [id, lv] of Object.entries(m.k)) if (lv > 0) out.push({ mi, m, s: BYID[id].s, lv, w: BYID[id].ci === -1 ? 'common' : 'main' });
+    for (const [id, lv] of Object.entries(m.ks)) if (lv > 0) out.push({ mi, m, s: BYID[id].s, lv, w: 'sub' });
+  });
+  return out;
+}
+function covers(e, t, k) {
+  const s = e.s;
+  if (t === 'el') return s.el.includes(k) && s.roles.some(r => DMG_ROLES.includes(r));
+  if (t === 'ail') return s.ail.includes(k);
+  return s.sup.includes(k);
+}
+function covGroup(label, t, keys, ents) {
+  const chips = Object.keys(keys).map(k => {
+    const list = ents.filter(e => covers(e, t, k));
+    const name = t === 'el' ? keys[k][0] : keys[k];
+    const h = t === 'el' ? keys[k][1] : t === 'ail' ? 72 : 172;
+    const pressed = state.cov && state.cov.t === t && state.cov.k === k;
+    const tip = list.length ? list.map(e => e.s.n + ' (' + memberTitle(e.m) + ')').join(', ') : 'Nobody in the party has this';
+    return '<button type="button" class="cv" id="cv-' + t + '-' + k + '" style="--h:' + h + '" data-act="cov" data-t="' + t + '" data-k="' + k + '" aria-pressed="' + !!pressed + '"' + (list.length ? '' : ' disabled') + ' title="' + esc(tip) + '">' + name + (list.length ? '<span class="c">' + list.length + '</span>' : '') + '</button>';
+  }).join('');
+  return '<div class="cov-group"><span class="cov-label">' + label + '</span><div class="cov-chips">' + chips + '</div></div>';
+}
+function ovRow(e) {
+  const s = e.s, tp = tpAt(s, e.lv);
+  const l2 = (TGT[s.tgt] ? '<span class="chip n">' + TGT[s.tgt] + '</span>' : '') + elemChips(s) + ailChips(s) + partChip(s);
+  const eff = effects(s, e.lv) || s.d;
+  return '<button type="button" class="ov" id="ov-' + e.mi + '-' + e.w + '-' + s.id + '" data-act="goto" data-i="' + e.mi + '" data-w="' + e.w + '" data-id="' + s.id + '" style="--h:' + hueOf(e.m) + '">' +
+    badge(e.m) +
+    '<span><span class="ov-l1"><b>' + esc(s.n) + '</b><span class="ov-lv">Lv ' + e.lv + '</span><span class="ov-who">' + esc(memberTitle(e.m)) + (e.w === 'sub' ? ' · from ' + CL[e.m.s].name : '') + '</span></span>' +
+    (l2 ? '<span class="ov-l2">' + l2 + '</span>' : '') + (eff ? '<span class="ov-eff">' + esc(eff) + '</span>' : '') + '</span>' +
+    '<span class="ov-tp">' + (tp ? tp + ' TP' : '') + '</span></button>';
+}
+function miniRow(e) {
+  return '<button type="button" class="mini" id="mini-' + e.mi + '-' + e.w + '-' + e.s.id + '" data-act="goto" data-i="' + e.mi + '" data-w="' + e.w + '" data-id="' + e.s.id + '" style="--h:' + hueOf(e.m) + '" title="' + esc(memberTitle(e.m) + ': ' + (effects(e.s, e.lv) || e.s.d)) + '">' +
+    '<span class="ab">' + ABBR[CL[e.m.c].id] + '</span>' + esc(e.s.n) + '<span class="lv">' + e.lv + '</span></button>';
+}
+const sortEnt = (a, b) => SEC[a.s.sec].i - SEC[b.s.sec].i || a.mi - b.mi || a.s.ord - b.s.ord;
+
+function renderOverview() {
+  const el = document.getElementById('overview');
+  const all = entries();
+  const actives = all.filter(e => e.s.kind === 'A');
+  const tally = '<b>' + actives.length + '</b> actives · <b>' + all.filter(e => e.s.sec === 'buff').length + '</b> buffs · <b>' +
+    all.filter(e => e.s.sec === 'debuff').length + '</b> debuffs · <b>' + all.filter(e => e.s.kind === 'P').length + '</b> passives';
+  let html = '<div class="panel-h"><div class="viewbar"><h2 id="ov-title">Party overview</h2>' +
+    '<div class="seg" role="group" aria-label="Group the overview">' +
+    '<button type="button" id="view-type" data-act="view" data-v="type" aria-pressed="' + (state.view === 'type') + '">By type</button>' +
+    '<button type="button" id="view-member" data-act="view" data-v="member" aria-pressed="' + (state.view === 'member') + '">By member</button></div></div>' +
+    '<div class="ov-tally">' + tally + '</div></div>';
+  html += '<div class="cov" aria-label="Party coverage">' +
+    covGroup('Damage', 'el', ELEM, all) + covGroup('Binds', 'ail', { head: 'Head', arm: 'Arm', leg: 'Leg' }, all) +
+    covGroup('Ailments', 'ail', Object.fromEntries(Object.entries(AIL).filter(([k]) => !['head', 'arm', 'leg'].includes(k))), all) +
+    covGroup('Support', 'sup', SUP, all) + '</div>';
+
+  let list = all;
+  if (state.cov) {
+    const { t, k } = state.cov;
+    list = all.filter(e => covers(e, t, k));
+    const name = t === 'el' ? ELEM[k][0] + ' damage' : t === 'ail' ? AIL[k] : SUP[k];
+    html += '<div class="filterbar" role="status"><span>Showing skills that give <b>' + esc(name) + '</b></span><button type="button" id="cov-clear" data-act="covclear">Show everything</button></div>';
+  }
+
+  if (!all.length) {
+    html += '<p class="empty-note">No skills learned yet. Raise a skill in the editor and it shows up here.</p>';
+  } else if (state.view === 'type') {
+    for (const [k, label] of SECTIONS) {
+      const items = list.filter(e => e.s.sec === k).sort(sortEnt);
+      if (!items.length && !(k === 'buff' || k === 'debuff') ) continue;
+      if (!items.length && state.cov) continue;
+      const compact = k === 'passive' || k === 'field';
+      html += '<section class="ov-sec" aria-labelledby="sec-' + k + '"><h3 id="sec-' + k + '">' + label + '<span class="n">' + items.length + '</span></h3>' +
+        (items.length ? (compact ? '<div class="mini-list">' + items.map(miniRow).join('') + '</div>' : '<div class="ov-list">' + items.map(ovRow).join('') + '</div>')
+          : '<p class="none">' + (k === 'buff' ? 'No ally buffs learned.' : 'No enemy debuffs learned.') + '</p>') + '</section>';
+    }
+  } else {
+    state.members.forEach((m, mi) => {
+      if (m.c < 0) return;
+      const mine = list.filter(e => e.mi === mi).sort(sortEnt);
+      if (state.cov && !mine.length) return;
+      const act = mine.filter(e => e.s.kind === 'A'), pas = mine.filter(e => e.s.kind === 'P'), fld = mine.filter(e => e.s.kind === 'F');
+      html += '<section class="mem-block" aria-label="' + esc(memberTitle(m)) + '"><div class="mem-block-h">' + badge(m) + '<span class="t">' + esc(memberTitle(m)) + '</span><span class="ov-who">' +
+        CL[m.c].name + (m.s >= 0 ? ' / ' + CL[m.s].name : '') + ' · Lv ' + m.lv + ' · ' + (m.row === 'F' ? 'Front' : 'Back') + '</span></div>' +
+        '<div class="sub-h">Actives ' + act.length + '</div>' + (act.length ? '<div class="ov-list">' + act.map(ovRow).join('') + '</div>' : '<p class="none">No actives learned.</p>') +
+        (pas.length ? '<div class="sub-h">Passives ' + pas.length + '</div><div class="mini-list">' + pas.map(miniRow).join('') + '</div>' : '') +
+        (fld.length ? '<div class="sub-h">Field ' + fld.length + '</div><div class="mini-list">' + fld.map(miniRow).join('') + '</div>' : '') + '</section>';
+    });
+  }
+  el.innerHTML = html;
+}
+
+function renderFooter() {
+  document.getElementById('footer').innerHTML =
+    '<p><b>Rules used.</b> Total SP is level + 2, plus 4–10 for a retirement bonus and 5 once a subclass is assigned. Subclassing opens after you reach the Deep City. A subclass gets its whole skill tree at full levels except its class skill, and Yggdroid can\'t be taken as a subclass. Raising a skill raises its prerequisites for you; lowering one drops skills that no longer qualify.</p>' +
+    '<p><b>Roles.</b> The Buff, Debuff, Attack and other labels, targets, damage types and coverage chips are this page\'s own reading of each skill, not game data. Click a skill name for its description, notes and requirements. Per-level numbers such as TP cost and power aren\'t included.</p>' +
+    (CREDIT ? '<p>' + CREDIT + '</p>' : '');
+}
+
+/* ---------- render all ---------- */
+function renderAll() {
+  const active = document.activeElement && document.activeElement.id;
+  renderFormation(); renderEditorHead(); renderEditorBody(); renderOverview();
+  if (active) { const el = document.getElementById(active); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  save();
+}
+function renderLight() {
+  renderFormation(); renderOverview(); save();
+  const t = document.getElementById('ed-title'); if (t) t.textContent = memberTitle(cur());
+}
+
+/* ---------- events ---------- */
+let clearArmed = null;
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const act = b.dataset.act, m = cur();
+  if (act === 'sel') { state.sel = +b.dataset.i; state.status = ''; renderAll(); return; }
+  if (act === 'moverow' || act === 'setrow') {
+    const row = b.dataset.row;
+    if (m.row !== row && state.members.filter(x => x.row === row).length < 3) { m.row = row; renderAll(); }
+    return;
+  }
+  if (act === 'tab') { state.tab = b.dataset.tab; renderEditorBody(); document.getElementById('tab-' + state.tab).focus(); return; }
+  if (act === 'filt') { state.filt = b.dataset.f; renderEditorBody(); document.getElementById('filt-' + state.filt).focus(); return; }
+  if (act === 'open') { state.open[b.dataset.id] = !state.open[b.dataset.id]; const id = b.id; renderEditorBody(); const n = document.getElementById(id); if (n) n.focus(); return; }
+  if (act === 'lv') {
+    const w = b.dataset.w, id = b.dataset.id, L = +b.dataset.l, curLv = mapOf(m, w)[id] || 0;
+    const target = b.classList.contains('pip') && L === curLv ? L - 1 : L;
+    state.status = setLevel(m, w, id, target);
+    renderAll(); return;
+  }
+  if (act === 'view') { state.view = b.dataset.v; renderOverview(); document.getElementById('view-' + state.view).focus(); return; }
+  if (act === 'cov') {
+    const t = b.dataset.t, k = b.dataset.k;
+    state.cov = state.cov && state.cov.t === t && state.cov.k === k ? null : { t, k };
+    renderOverview(); const n = document.getElementById(b.id); if (n) n.focus(); return;
+  }
+  if (act === 'covclear') { state.cov = null; renderOverview(); return; }
+  if (act === 'goto') {
+    state.sel = +b.dataset.i; state.tab = b.dataset.w; state.filt = 'all'; state.learnedOnly = false; state.open[b.dataset.id] = true; state.status = '';
+    renderAll();
+    const n = document.getElementById('n-' + b.dataset.w + '-' + b.dataset.id);
+    if (n) { n.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); n.focus({ preventScroll: true }); }
+    return;
+  }
+  if (act === 'copycode') { copyText(encode(), b, 'Code copied'); return; }
+  if (act === 'copytext') { copyText(textExport(), b, 'Text copied'); return; }
+  if (act === 'loadtoggle') {
+    const box = document.getElementById('loadbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden));
+    if (!box.hidden) document.getElementById('f-code').focus(); return;
+  }
+  if (act === 'load') {
+    const ms = decode(document.getElementById('f-code').value), msg = document.getElementById('load-msg');
+    if (!ms) { msg.textContent = 'That code could not be read. Copy the whole code, starting with EO3HD-.'; msg.className = 'msg bad'; return; }
+    state.members = ms; state.sel = 0; state.cov = null; state.status = ''; renderAll();
+    msg.textContent = 'Party loaded.'; msg.className = 'msg'; return;
+  }
+  if (act === 'example') { state.members = buildExample(); state.sel = 0; state.cov = null; state.status = 'Loaded the example party.'; renderAll(); return; }
+  if (act === 'clear') {
+    if (!clearArmed) {
+      b.textContent = 'Click again to clear';
+      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Clear party'; }, 3000);
+      return;
+    }
+    clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Clear party';
+    state.members = ['F', 'F', 'F', 'B', 'B'].map(r => blankMember(r)); state.sel = 0; state.cov = null; state.status = ''; renderAll(); return;
+  }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target, m = cur();
+  if (t.id === 'f-class') { setClass(m, +t.value); state.tab = 'main'; state.status = ''; renderAll(); }
+  else if (t.id === 'f-sub') { setSub(m, +t.value); state.status = ''; renderAll(); }
+  else if (t.id === 'f-rt') { m.rt = +t.value; renderAll(); }
+  else if (t.id === 'f-learned') { state.learnedOnly = t.checked; renderEditorBody(); document.getElementById('f-learned').focus(); }
+  else if (t.id === 'f-lv') { m.lv = Math.max(1, Math.min(99, parseInt(t.value, 10) || 1)); t.value = m.lv; renderAll(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target, m = cur();
+  if (t.id === 'f-name') { m.name = t.value.slice(0, 24); renderLight(); }
+  else if (t.id === 'f-lv') {
+    const v = parseInt(t.value, 10);
+    if (v >= 1 && v <= 99) { m.lv = v; renderFormation(); renderEditorBody(); renderOverview(); save(); }
+  }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.id === 'f-code') document.getElementById('b-load').click();
+});
+
+async function copyText(text, btn, done) {
+  const label = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = done; setTimeout(() => { btn.textContent = label; }, 1600);
+    document.getElementById('copy-fallback').hidden = true;
+  } catch (e) {
+    const box = document.getElementById('copy-fallback'), ta = document.getElementById('f-fallback');
+    box.hidden = false; ta.value = text; ta.focus(); ta.select();
+  }
+}
+
+restore();
+renderFooter();
+renderAll();
+</script>
+</body>
+</html>
