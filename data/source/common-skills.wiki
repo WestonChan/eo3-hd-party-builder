@@ -1,0 +1,118 @@
+This page details full data for Common Skills in {{EO3}}, which are accessible to every class in the game.
+
+== Common Skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=HP UP
+|skill_name_jp=HPブースト
+|skill_type=Stat Increase
+|skill_desc=Raises your maximum HP.
+|desc_notes=* Only maximum HP is boosted, current HP is unchanged.
+* HP boost from [[forging]] is applied after the boost from this skill.
+* Maximum HP can not be higher than 999.
+|max_level=10
+|param1=MAX HP Increase
+|param1_type=%
+|param1_value=10; 13; 16; 19; 22; 25; 30; 35; 40; 48
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153732 Datamining of Stats, Formulas, and Common Skills]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/176.html#id_d4342002 Etrian Odyssey III: The Drowned City Japanese Atwiki] - Common Skills</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+{{#invoke:SkillTable|skill_table
+|skill_name=TP UP
+|skill_name_jp=TPブースト
+|skill_type=Stat Increase
+|skill_desc=Raises your maximum TP.
+|desc_notes=* Only maximum TP is boosted, current TP is unchanged.
+* TP boost from [[forging]] is applied after the boost from this skill.
+* Maximum TP can not be higher than 999.
+|max_level=10
+|param1=MAX TP Increase
+|param1_type=%
+|param1_value=10; 13; 16; 19; 22; 25; 30; 35; 40; 48
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+{{#invoke:SkillTable|skill_table
+|skill_name=Bandage
+|skill_name_jp=応急手当
+|skill_type=Search Skill
+|skill_desc=Recovers one ally's HP. Can only be used from the main menu.
+|desc_notes=* This skill is affected by [[EO3/Monk/Skills#Form Qi|Monk's Form Qi]].
+|max_level=10
+|tp_cost=2; 2; 2; 4; 4; 4; 8; 8; 8; 8
+|param1=HP Recovery
+|param1_value=10; 15; 20; 45; 50; 55; 120; 130; 140; 150
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Combat Study
+|skill_name_jp=聞きかじりの経験
+|skill_type=Special Skill
+|skill_desc=Listen to the stories of veterans to gain their valuable experience.
+|desc_notes=* If the user is not part of the active party, they will gain a portion of the total experience from combat that the active party gains.
+* In a 5-man active party, the EXP from battle is divided evenly and each member receives 20% of the share; this skill at max level allows a reserve guild member to gain EXP at half the speed the main party does.
+* It has no effect if the EXP was gained from a [[Seafaring|Sea Quest]]. (Fixed in HD version)
+* It has no effect if the user is dead or petrified.
+* Does not affect EXP gained from turning in quests at the bar.
+|max_level=10
+|param1=EXP Gained
+|param1_type=%
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chop
+|skill_name_jp=伐採
+|skill_type=Special Skill
+|skill_desc=Cut down flora at chopping points.
+|desc_notes=* Gather items from Chop points.
+* Attempts refresh at 00 AM.
+* Stacks with Harvestry and other instances of Chop.
+* Increasing the level increases both current and maximum number of attempts.
+* The skill is still active even if the party member is dead.
+|max_level=10
+|param1=Daily Attempts
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Mine
+|skill_name_jp=採掘
+|skill_type=Special Skill
+|skill_desc=Mine ores at mining points.
+|desc_notes=* Gather items from Mine points.
+* Attempts refresh at 00 AM.
+* Stacks with Harvestry and other instances of Mine.
+* Increasing the level increases both current and maximum number of attempts.
+* The skill is still active even if the party member is dead.
+|max_level=10
+|param1=Daily Attempts
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Take
+|skill_name_jp=採取
+|skill_type=Special Skill
+|skill_desc=Pick plants at gathering points.
+|desc_notes=* Gather items from Take points.
+* Attempts refresh at 00 AM.
+* Stacks with Harvestry and other instances of Take.
+* Increasing the level increases both current and maximum number of attempts.
+* The skill is still active even if the party member is dead.
+|max_level=10
+|param1=Daily Attempts
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

@@ -252,7 +252,7 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 
 /* Hover card */
 .tip {
-  position: fixed; z-index: 40; left: 0; top: 0; width: max-content; max-width: min(340px, calc(100vw - 16px));
+  position: fixed; z-index: 40; left: 0; top: 0; width: max-content; max-width: min(560px, calc(100vw - 16px));
   background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
   padding: 10px 12px; box-shadow: 0 10px 28px var(--shadow); font-size: 13px; line-height: 1.45;
   pointer-events: none; display: grid; gap: 6px;
@@ -267,6 +267,13 @@ h3 .n { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: 0;
 .tip .unmet { color: var(--danger); }
 .tip-lines { display: grid; gap: 2px; font-size: 12px; }
 .tip-lines b { font-weight: 500; }
+.tip > p, .tip-h, .tip-sub, .tip-chips, .tip-lines { max-width: 420px; }
+.lvt { border-collapse: collapse; font: 11px/1.3 var(--font-data); font-variant-numeric: tabular-nums; }
+.lvt th, .lvt td { padding: 2px 5px; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.lvt thead th { background: var(--paper-2); font-weight: 500; }
+.lvt th[scope="row"] { text-align: left; font: 12px/1.25 var(--font-body); white-space: normal; min-width: 90px; max-width: 150px; background: var(--paper); }
+.lvt .cur { background: color-mix(in oklab, var(--brass) 26%, transparent); color: var(--ink); font-weight: 500; }
+.chip.part { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 1px 6px; }
 
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-width: 90ch; }
 footer p { margin: 0; }
@@ -589,6 +596,8 @@ function secChip(s) { const x = SEC[s.sec]; return '<span class="chip' + (s.sec 
 function tgtChip(s) { return TGT[s.tgt] ? '<span class="chip n">' + TGT[s.tgt] + '</span>' : ''; }
 function elemChips(s) { return s.el.map(e => '<span class="chip" style="--h:' + ELEM[e][1] + '">' + ELEM[e][0] + '</span>').join(''); }
 function ailChips(s) { return s.ail.map(a => '<span class="chip" style="--h:72">' + AIL[a] + '</span>').join(''); }
+const PART = { Head: 'Head', Arms: 'Arms', Legs: 'Legs' };
+function partChip(s) { return PART[s.u] ? '<span class="chip part" title="Uses the ' + s.u.toLowerCase() + '; a ' + s.u.toLowerCase().replace(/s$/, '') + ' bind blocks it">' + PART[s.u] + '</span>' : ''; }
 function cur() { return state.members[state.sel]; }
 
 /* ---------- hover cards ---------- */
@@ -607,14 +616,36 @@ function skillTip(s, o) {
       return (map[p] || 0) >= l ? '<span class="met">✓ ' + name + '</span>' : '<span class="unmet">' + name + '</span>';
     }).join(', ') + '</p>';
   }
-  const notes = [s.x, s.mn].filter(Boolean).map(esc).join('<br>');
+  const notes = s.x ? esc(s.x).split('\n').slice(0, 4).join('<br>') + (s.x.split('\n').length > 4 ? '<br>…' : '') : '';
   const lines = (o.lines || []).map(([k, v]) => '<span><b>' + k + ':</b> ' + v + '</span>').join('');
   return '<div class="tip-h"><b>' + esc(s.n) + '</b>' + (s.ds ? '<span class="ds">' + esc(s.ds) + '</span>' : '') + '</div>' +
     '<div class="tip-sub">' + sub.join(' · ') + '</div>' +
-    '<div class="tip-chips">' + secChip(s) + tgtChip(s) + elemChips(s) + ailChips(s) + '</div>' +
-    '<p>' + esc(s.d) + '</p>' + (notes ? '<p class="note">' + notes + '</p>' : '') + reqs +
+    '<div class="tip-chips">' + secChip(s) + tgtChip(s) + elemChips(s) + ailChips(s) + partChip(s) + '</div>' +
+    '<p>' + esc(s.d) + '</p>' + levelTable(s, o.lv || 0) +
+    (s.st ? '<p class="tip-sub">Scales with ' + esc(s.st) + '</p>' : '') +
+    (notes ? '<p class="note">' + notes + '</p>' : '') + reqs +
     (lines ? '<div class="tip-lines">' + lines + '</div>' : '') +
     (o.lock ? '<p class="unmet">' + esc(o.lock) + '</p>' : '');
+}
+// Per-level values. Narrow screens show level 1, the current and next level, and max.
+function levelTable(s, lv) {
+  if (!s.g || !s.g.length) return '';
+  const narrow = (window.innerWidth || 1280) < 600 && s.m > 4;
+  const cols = narrow ? [...new Set([1, Math.max(1, lv), Math.min(s.m, lv + 1), s.m])].sort((a, b) => a - b) : Array.from({ length: s.m }, (_, i) => i + 1);
+  const head = '<tr><th scope="col">Lv</th>' + cols.map(i => '<th scope="col"' + (i === lv ? ' class="cur"' : '') + '>' + i + '</th>').join('') + '</tr>';
+  const body = s.g.map(([key, vals]) => {
+    let cells = '';
+    for (let c = 0; c < cols.length;) {
+      let e = c;
+      // merge runs of equal values across neighbouring levels
+      while (!narrow && e + 1 < cols.length && vals[cols[e + 1] - 1] === vals[cols[c] - 1]) e++;
+      const covers = lv >= cols[c] && lv <= cols[e];
+      cells += '<td' + (e > c ? ' colspan="' + (e - c + 1) + '"' : '') + (covers ? ' class="cur"' : '') + '>' + esc(vals[cols[c] - 1] ?? '') + '</td>';
+      c = e + 1;
+    }
+    return '<tr><th scope="row">' + esc(key) + '</th>' + cells + '</tr>';
+  }).join('');
+  return '<table class="lvt"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
 }
 function covers(e, t, k) {
   const s = e.s;
@@ -764,7 +795,7 @@ function skillRow(m, w, s, map) {
   const req = lock ? '<span class="lock">' + esc(lock) + '</span>' : unmet.join(' · ');
   return '<div class="sk' + (lv ? ' learned' : '') + (lock ? ' locked' : '') + '" id="row-' + key + '">' +
     '<div class="sk-head" tabindex="0" id="h-' + key + '" data-tip="ed" data-w="' + w + '" data-id="' + s.id + '"><span class="sk-name">' + esc(s.n) + '</span>' +
-    (s.ds ? '<span class="ds">' + esc(s.ds) + '</span>' : '') + secChip(s) + elemChips(s) + ailChips(s) + '</div>' +
+    (s.ds ? '<span class="ds">' + esc(s.ds) + '</span>' : '') + secChip(s) + elemChips(s) + ailChips(s) + partChip(s) + '</div>' +
     '<div class="sk-ctrl"><div class="pips" role="group" aria-label="' + esc(s.n) + ' level">' + pips + '</div>' +
       '<span class="lvtxt">' + lv + '<small>/' + cap + '</small></span></div>' +
     (req ? '<div class="sk-req">' + req + '</div>' : '') +
@@ -867,8 +898,8 @@ function renderFooter() {
   document.getElementById('footer').innerHTML =
     '<p><b>Rules used.</b> Total SP is level + 2, plus 4–10 for a retirement bonus and 5 once a subclass is assigned. Subclassing opens after you reach the Deep City. A subclass gets its whole skill tree at full levels except its class skill, and Yggdroid can\'t be taken as a subclass. Raising a skill raises its prerequisites for you; lowering one drops skills that no longer qualify.</p>' +
     '<p><b>Buff targets.</b> Pick who gets each buff in the overview, and each party card shows the buffs landing on that member. Row buffs start on the front row. This is a plan; it doesn\'t model buff slots or durations.</p>' +
-    '<p><b>Roles.</b> The Buff, Debuff, Attack and other labels, targets, damage types and coverage chips are this page\'s own reading of each skill, not game data. Per-level numbers such as TP cost and power aren\'t included: no source that allows reuse lists them.</p>' +
-    '<p><b>Sources and license.</b> Skill names (HD names where the wiki gives them), descriptions, types, requirements, max levels and notes come from the <a href="https://etrian.fandom.com/wiki/Classes_(Etrian_Odyssey_III)" target="_blank" rel="noopener">Etrian Odyssey Wiki</a> class pages, written by its contributors and used under <a href="https://www.fandom.com/licensing" target="_blank" rel="noopener">CC BY-SA</a>. Wiki markup was removed and the tables restructured; the adapted skill data is shared under the same license (see <a href="https://github.com/WestonChan/eo3-hd-party-builder/blob/main/data/LICENSE.md" target="_blank" rel="noopener">data/LICENSE.md</a>). The code is MIT. Etrian Odyssey belongs to Atlus and SEGA; this is an unofficial fan tool. <a href="https://github.com/WestonChan/eo3-hd-party-builder" target="_blank" rel="noopener">Source on GitHub</a>.</p>';
+    '<p><b>Roles.</b> The Buff, Debuff, Attack and other labels, targets, damage types and coverage chips are this page\'s own reading of each skill, not game data. Hover a skill for its per-level numbers.</p>' +
+    '<p><b>Sources and license.</b> Skill names, descriptions, notes, per-level values, requirements, max levels, body parts and scaling stats come from the <a href="https://etrianodyssey.wiki/wiki/EO3/Hoplite/Skills" target="_blank" rel="noopener">Etrian Odyssey Wiki at etrianodyssey.wiki</a> (its EO3 class skill pages and Common Skills page), written by its contributors and used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Three requirements that page lists in error follow the <a href="https://etrian.fandom.com/wiki/Classes_(Etrian_Odyssey_III)" target="_blank" rel="noopener">Etrian Odyssey Wiki on Fandom</a> (CC BY-SA). Wiki markup was removed and the data restructured; the adapted skill data is shared under CC BY-SA 4.0 (see <a href="https://github.com/WestonChan/eo3-hd-party-builder/blob/main/data/LICENSE.md" target="_blank" rel="noopener">data/LICENSE.md</a>). The code is MIT. Etrian Odyssey belongs to Atlus and SEGA; this is an unofficial fan tool. <a href="https://github.com/WestonChan/eo3-hd-party-builder" target="_blank" rel="noopener">Source on GitHub</a>.</p>';
 }
 
 /* ---------- render all ---------- */

@@ -1,0 +1,358 @@
+This page details full data for the [[Zodiac]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd zodiac.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Ether Mastery
+|skill_name_jp=エーテルマスター
+|skill_type=Class Skill
+|skill_desc=Zodiac skill that raises all elemental affinity attacks.
+|desc_notes=* Has no effect skills that deal physical or almighty damage.
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 4; 6; 8; 10; 13; 16; 19; 22; 25
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153747 Datamining and tips for Zodiac by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/51.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Zodiac Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Fire skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Up
+|skill_name_original=Fire Mastery
+|skill_name_jp=炎マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for fire skills that increases fire attack damage. 
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Star
+|skill_name_jp=炎の星術
+|skill_type=Fire Skill
+|skill_desc=Astrological flame does fire damage to one enemy. 
+|prereq=Fire Up/Fire Mastery
+|prereq_level=1
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=8; 9; 10; 11; 12; 14; 16; 18; 20; 22
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=40; 44; 48; 52; 56; 60; 64; 68; 72; 80
+|param2_value=98; 98; 98; 98; 98; 99; 99; 99; 99; 99
+|param3_value=-9; -9; -9; -9; -9; -9; -9; -9; -9; -9
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Binary Fire
+|skill_name_jp=炎の連星術
+|skill_type=Fire Skill
+|skill_desc=Astrology calls forth flames that do fire damage to all enemies. 
+|prereq=Fire Up/Fire Mastery
+|prereq_level=5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=16; 18; 20; 22; 24; 26; 28; 30; 32; 35
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=30; 32; 34; 36; 38; 41; 44; 47; 50; 55
+|param2_value=90; 91; 92; 93; 94; 95; 96; 97; 98; 99
+|param3_value=-12; -12; -12; -12; -12; -12; -12; -12; -12; -12
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Prophecy
+|skill_name_jp=炎の先見術
+|skill_type=Fire Skill
+|skill_desc=Prevent fire attacks from an enemy and counter with your own flame.
+|prereq=Fire Star; Binary Fire
+|prereq_level=5; 5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=5
+|tp_cost=15; 16; 17; 18; 19
+|param1=Damage
+|param2=Action Speed
+|param1_type=%
+|param1_value=50; 60; 75; 90; 105
+|param2_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Ice skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Ice Up
+|skill_name_original=Ice Mastery
+|skill_name_jp=氷マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for ice skills that increases ice attack damage. 
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ice Star
+|skill_name_jp=氷の星術
+|skill_type=Ice Skill
+|skill_desc=Astrological glaciers does ice damage to one enemy. 
+|prereq=Ice Up/Ice Mastery
+|prereq_level=1
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=8; 9; 10; 11; 12; 14; 16; 18; 20; 22
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=40; 44; 48; 52; 56; 60; 64; 68; 72; 80
+|param2_value=98; 98; 98; 98; 98; 99; 99; 99; 99; 99
+|param3_value=-9; -9; -9; -9; -9; -9; -9; -9; -9; -9
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Binary Ice
+|skill_name_jp=氷の連星術
+|skill_type=Ice Skill
+|skill_desc=Astrology calls forth an ice spear that damages all enemies with ice. 
+|prereq=Ice Up/Ice Mastery
+|prereq_level=5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=16; 18; 20; 22; 24; 26; 28; 30; 32; 35
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=30; 32; 34; 36; 38; 41; 44; 47; 50; 55
+|param2_value=90; 91; 92; 93; 94; 95; 96; 97; 98; 99
+|param3_value=-12; -12; -12; -12; -12; -12; -12; -12; -12; -12
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ice Prophecy
+|skill_name_jp=氷の先見術
+|skill_type=Ice Skill
+|skill_desc=Prevent ice attacks from an enemy and counter with your own ice.
+|prereq=Ice Star; Binary Ice
+|prereq_level=5; 5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=5
+|tp_cost=15; 16; 17; 18; 19
+|param1=Damage
+|param2=Action Speed
+|param1_type=%
+|param1_value=50; 60; 75; 90; 105
+|param2_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Volt skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Volt Up
+|skill_name_original=Volt Mastery
+|skill_name_jp=雷マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for volt skills that increases volt attack damage. 
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Volt Star
+|skill_name_jp=雷の星術
+|skill_type=Volt Skill
+|skill_desc=Astrological lightning does volt damage to one enemy. 
+|prereq=Volt Up/Volt Mastery
+|prereq_level=1
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=8; 9; 10; 11; 12; 14; 16; 18; 20; 22
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=40; 44; 48; 52; 56; 60; 64; 68; 72; 80
+|param2_value=98; 98; 98; 98; 98; 99; 99; 99; 99; 99
+|param3_value=-9; -9; -9; -9; -9; -9; -9; -9; -9; -9
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Binary Thunder
+|skill_name_jp=雷の連星術
+|skill_type=Volt Skill
+|skill_desc=Astrology calls forth lightning for volt damage to all enemies.
+|prereq=Volt Up/Volt Mastery
+|prereq_level=5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=16; 18; 20; 22; 24; 26; 28; 30; 32; 35
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param1_value=30; 32; 34; 36; 38; 41; 44; 47; 50; 55
+|param2_value=90; 91; 92; 93; 94; 95; 96; 97; 98; 99
+|param3_value=-12; -12; -12; -12; -12; -12; -12; -12; -12; -12
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Volt Prophecy
+|skill_name_jp=雷の先見術
+|skill_type=Volt Skill
+|skill_desc=Prevent volt attacks from an enemy and counter with your own.
+|prereq=Volt Star; Binary Thunder
+|prereq_level=5; 5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=5
+|tp_cost=15; 16; 17; 18; 19
+|param1=Damage
+|param2=Action Speed
+|param1_type=%
+|param1_value=50; 60; 75; 90; 105
+|param2_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Other skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Dark Ether
+|skill_name_jp=ダークエーテル
+|skill_type=Special Skill
+|skill_desc=One row of allies will be able to use skills at no TP cost. 
+|body_parts=Head
+|max_level=5
+|tp_cost=18; 16; 14; 12; 10
+|param1=Action Speed
+|param1_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Singularity
+|skill_name_jp=特異点定理
+|skill_type=Passive Skill
+|skill_desc=Damage increases when attacking an enemy's elemental weakness.
+|desc_notes=* "Weakness" means when the target's damage vulnerability is 101% or higher.
+* Also applies when attacking physical weaknesses.
+|prereq=Dark Ether
+|prereq_level=5
+|max_level=5
+|param1=Damage Increase
+|param1_type=%
+|param1_value=10; 20; 30; 40; 50
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Etheric Charge
+|skill_name_jp=エーテル圧縮
+|skill_type=Special Skill
+|skill_desc=Concentrate to increase damage with elemental attacks. 
+|desc_notes=* Only affects fire/ice/volt skills, but can also affect physical/elemental hybrid attacks.
+|prereq=Dark Ether
+|prereq_level=5
+|body_parts=Head
+|max_level=5
+|tp_cost=8; 9; 10; 11; 12
+|param1=Damage Multiplier
+|param2=Action Speed
+|param1_value=×2.20; ×2.40; ×2.60; ×2.80; ×3.00
+|param2_value=-100; -100; -100; -100; -100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Etheric Return
+|skill_name_jp=リターンエーテル
+|skill_type=Passive Skill
+|skill_desc=Regain TP each time you defeat an enemy.
+|prereq=Singularity; Etheric Charge
+|prereq_level=5; 5
+|max_level=5
+|param1=Fixed TP Recovery
+|param1_value=1; 2; 3; 4; 5
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Horoscope
+|skill_name_jp=星体観測
+|skill_type=Search Skill
+|skill_desc=Reveals the location of nearby FOEs for a limited time.
+|max_level=5
+|tp_cost=6; 6; 7; 7; 8
+|param1=Radius (Tiles)
+|param2=Duration (Steps)
+|param1_value=2; 4; 6; 8; 11
+|param2_value=30; 40; 50; 70; 100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Meteor
+|skill_name_jp=メテオ
+|skill_type=Bash Skill
+|skill_desc=Call down meteors to deal strike damage to random enemies.
+|desc_notes=* Can hit the same enemy more than once.
+|prereq=Horoscope; Etheric Return
+|prereq_level=5; 3
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=30; 32; 34; 37; 40; 43; 47; 51; 55; 60
+|param1=Damage Per Hit
+|param2=Number Of Hits
+|param3=Damage Range
+|param4=Average Damage
+|param5=Hit Rate
+|param6=Action Speed
+|param1_type=%
+|param3_type=%
+|param4_type=%
+|param1_value=35; 38; 38; 41; 41; 44; 44; 47; 47; 50
+|param2_value=3-4; 3-4; 3-5; 3-5; 4-5; 4-5; 4-6; 4-6; 5-6; 5-6
+|param3_value=105-140; 114-152; 114-190; 123-210; 164-210; 176-220; 176-264; 188-282; 235-282; 250-300
+|param4_value=122.5; 133; 152; 164; 184.5; 198; 220; 235; 258.5; 275
+|param5_value=95; 95; 96; 96; 97; 97; 98; 98; 99; 99
+|param6_value=-12; -12; -12; -12; -12; -12; -12; -12; -12; -12
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

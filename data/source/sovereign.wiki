@@ -1,0 +1,356 @@
+This page details full data for the [[Sovereign]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]]. In the North American version of the original Nintendo DS game, the Sovereign class is known as the Prince/Princess class.
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd sovereign.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Royal Lineage
+|skill_name_jp=王家の血統
+|skill_type=Class Skill
+|skill_desc=This royalty skill regains TP with each new enhancement received.
+|desc_notes=* Does not trigger if a buff's duration is being extended by re-casting it.
+|max_level=10
+|param1=Fixed TP Recovery
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153741 Datamining and tips for Sovereign by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/45.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Sovereign Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Passive Healing branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Royal Veil
+|skill_name_jp=ロイヤルベール
+|skill_type=Passive Skill
+|skill_desc=All allies will recover HP if your HP is maxed at the turn's end.
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=4; 7; 10; 14; 18; 22; 28; 34; 40; 46
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Triumphant Cry
+|skill_name_jp=王者の凱歌
+|skill_type=Passive Skill
+|skill_desc=All allies will recover HP if you are alive at the end of the battle.
+|prereq=Royal Veil
+|prereq_level=5
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=10; 14; 18; 22; 26; 32; 38; 44; 50; 60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Monarch March
+|skill_name_jp=キングスマーチ
+|skill_type=Passive Skill
+|skill_desc=Recover HP with each step by singing gallant military songs.
+|prereq=Triumphant Cry
+|prereq_level=5
+|max_level=10
+|param1=Fixed HP Recovery (Per Step)
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Dispelling branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Nobility Proof
+|skill_name_jp=王たる証
+|skill_type=Passive Skill
+|skill_desc=Your TP will recover when an enhancement spell's effect ends.
+|desc_notes=* Also triggers if a buff is being dispelled by your own skills.
+|max_level=10
+|param1=Fixed TP Recovery
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Negotiation
+|skill_name_jp=エクスチェンジ
+|skill_type=Healing Skill
+|skill_desc=Dispel all enhancement spells on one ally to recover their HP.
+|desc_notes=* Recovers HP only if at least one buff is cancelled.
+* ''Subclassing - Affected by [[EO3/Monk/Skills#Form_Qi|Form Qi]].''
+|prereq=Nobility Proof
+|prereq_level=1
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 8
+|param1=Healing Power
+|param2=Action Speed
+|param1_type=%
+|param1_value= 180; 190; 210; 230; 250; 270; 290; 310; 330; 350
+|param2_value= -3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Inspire
+|skill_name_jp=リニューライフ
+|skill_type=Healing Skill
+|skill_desc=Dispel all stat decreases on one row and recover their TP.
+|desc_notes=* ''Subclassing - Even if it restores TP, this skill is affected by [[EO3/Monk/Skills#Form_Qi|Form Qi]].''
+|prereq=Nobility Proof
+|prereq_level=3
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost= 8; 8; 9; 9; 10; 10; 11; 11; 12; 12
+|param1=Healing Power
+|param2=Action Speed
+|param1_type=%
+|param1_value= 3; 4; 5; 6; 7; 8; 9; 10; 11; 12
+|param2_value= -3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Knighthood
+|skill_name_jp=クイックオーダー
+|skill_type=Special Skill
+|skill_desc=The specified ally will act first this turn.
+|desc_notes=* In addition to the +100 Action Speed modifier, this operates in the priority speed bracket (giving an effective extra +10000 to Action Speed), and then the targeted ally is forced to act immediately afterwards (effectively given +6000 action speed).<ref name="speed">[https://lpix.org/sslptest/index.php?id=153737 Action Speed explanation by DrFetus/Araxxor]</ref>
+* The only actions that consistently outpace Knighthood are [[Limit Skills]] that are not programmed to activate at end of turn.
+|desc_notes_original=* In addition to the +100 Action Speed modifier, this operates in the priority speed bracket (giving an effective extra +10000 to Action Speed), and then the targeted ally is forced to act immediately afterwards (effectively given +6000 action speed).<ref name="speed"></ref>
+* The only actions that consistently outpace Knighthood are [[Limit Skills]] that are not programmed to activate at end of turn.
+* ''Bug'': This skill can give +1000 action speed to some enemy in some condition. 
+|prereq=Nobility Proof
+|prereq_level=5
+|body_parts=Head
+|max_level=5
+|tp_cost= 12; 10; 8; 6; 4
+|param1=Action Speed
+|param1_value= +100; +100; +100; +100; +100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Defensive Orders branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Guard Order
+|skill_name_jp=防御の号令
+|skill_type=Support Skill
+|skill_desc=One row of allies' defense will be increased for three turns.
+|desc_notes=* Only reduces physical damage.
+|body_parts=Head
+|max_level=10
+|tp_cost= 8; 8; 9; 10; 11; 12; 13; 14; 15; 16
+|param1=DEF Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 20; 22; 24; 27; 30; 33; 36; 39; 42; 45
+|param2_value= +6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Reinforce
+|skill_name_jp=リインフォース
+|skill_type=Passive Skill
+|skill_desc=After casting an enhancement spell on an ally, they will recover HP.
+|desc_notes=* Also triggers if a buff's duration is being extended by re-casting it.
+|prereq=Guard Order
+|prereq_level=1
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value= 6; 10; 14; 18; 22; 26; 30; 34; 38; 42
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Prevent Order
+|skill_name_jp=予防の号令
+|skill_type=Support Skill
+|skill_desc=One row of allies will gain ailment protection for 3 turns.
+|desc_notes=* Does not protect against binds.
+* Does not protect against instant death.
+* After successfully blocking an ailment, the buff expires for that party member only.
+|prereq=Guard Order
+|prereq_level=3
+|body_parts=Head
+|max_level=5
+|tp_cost= 12; 10; 8; 6; 4
+|param1=Action Speed
+|param1_value= +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rally Order
+|skill_name_jp=覇気の号令
+|skill_type=Support Skill
+|skill_desc=One row of allies will gain increased max HP for three turns.
+|desc_notes=* Only increases the max HP of the target and does not heal the current HP.
+|prereq=Rally Order
+|prereq_level=5
+|body_parts=Head
+|max_level=10
+|tp_cost= 6; 6; 7; 7; 8; 8; 9; 9; 10; 10
+|param1=MAX HP Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 30; 33; 36; 39; 43; 47; 51; 55; 60; 70
+|param2_value= -6; -6; -6; -6; -6; -6; -6; -6; -6; -6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Protect Order
+|skill_name_jp=庇護の号令
+|skill_type=Support Skill
+|skill_desc=For three turns, one row of allies will gain HP when a turn ends.
+|desc_notes=* ''Subclassing - Affected by [[EO3/Monk/Skills#Form_Qi|Form Qi]].''
+|desc_notes_original=* ''Subclassing - Affected by [[EO3/Monk/Skills#Form_Qi|Form Qi]].''
+** ''Bug'': The skill check the party's slot TEC stat instead of the caster TEC stat, which means that if the user switch position with another party member the TEC stat used will not be the user's TEC stat. Additionally, if the user changes row with [[EO3/Hoplite/Skills#Switch Stab|Hoplite's Switch Stab]] or dies with a [[EO3/Ninja/Skills#Ninpo: Double|clone]] summoned the skill will stop working. <ref name="bugs">[https://www.reddit.com/r/EtrianOdyssey/comments/11z5wbk/the_laundry_list_of_ds_era_skill_bugs/ List of DS Skill Bugs by Araxxor]</ref>
+|prereq=Rally Order
+|prereq_level=5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost= 6; 6; 7; 8; 9; 10; 11; 12; 13; 14
+|param1=Healing Power<ref>Atwiki's testing leads to a TEC-based formula that was thought to be how this skill calculates its healing, before its raw data was extracted.</ref>
+|param2=Action Speed
+|param1_type=%
+|param1_value= 35; 40; 45; 50; 55; 60; 65; 70; 75; 80
+|param2_value= -6; -6; -6; -6; -6; -6; -6; -6; -6; -6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="skilldata"></ref>
+}}
+
+== Offensive Orders branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Attack Order
+|skill_name_jp=攻撃の号令
+|skill_type=Support Skill
+|skill_desc=One row of allies' attack power will be increased for three turns.
+|desc_notes=* Only affects physical damage.
+|body_parts=Head
+|max_level=10
+|tp_cost= 8; 8; 9; 10; 11; 12; 13; 14; 15; 16
+|param1=Physical ATK Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 20; 22; 24; 27; 30; 33; 36; 39; 42; 45
+|param2_value= +6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Arms
+|skill_name_jp=ファイアアームズ
+|skill_type=Support Skill
+|skill_desc=Enchant one ally's weapon with fire for three turns.
+|desc_notes=* Only affects normal attacks from the targeted ally.
+* Also increases the targeted ally's fire resistance.
+* Overwrites elemental forges and other elemental "Arms" buffs or "Oil" items already in effect.
+|prereq=Attack Order
+|prereq_level=1
+|body_parts=Head
+|max_level=5
+|tp_cost= 6; 7; 8; 9; 10
+|param1=Fire Resistance Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 10; 20; 30; 40; 50
+|param2_value= +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Freeze Arms
+|skill_name_jp=フリーズアームズ
+|skill_type=Support Skill
+|skill_desc=Enchant one ally's weapon with ice for three turns.
+|desc_notes=* Only affects normal attacks from the targeted ally.
+* Also increases the targeted ally's ice resistance.
+* Overwrites elemental forges and other elemental "Arms" buffs or "Oil" items already in effect.
+|prereq=Attack Order
+|prereq_level=1
+|body_parts=Head
+|max_level=5
+|tp_cost= 6; 7; 8; 9; 10
+|param1=Ice Resistance Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 10; 20; 30; 40; 50
+|param2_value= +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Shock Arms
+|skill_name_jp=ショックアームズ
+|skill_type=Support Skill
+|skill_desc=Enchant one ally's weapon with volt for three turns.
+|desc_notes=* Only affects normal attacks from the targeted ally.
+* Also increases the targeted ally's volt resistance.
+* Overwrites elemental forges and other elemental "Arms" buffs or "Oil" items already in effect.
+|prereq=Attack Order
+|prereq_level=1
+|body_parts=Head
+|max_level=5
+|tp_cost= 6; 7; 8; 9; 10
+|param1=Volt Resistance Increase
+|param2=Action Speed
+|param1_type=%
+|param1_value= 10; 20; 30; 40; 50
+|param2_value= +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Regal Radiance
+|skill_name_jp=エミットウェポン
+|skill_type=Special Skill
+|skill_desc=Dispels a weapon's enchantments to deal damage to all enemies.
+|desc_notes=* Requires an elemental imbue buff from an "Arms" skill or "Oil" item to use.
+* Triggers a physical/elemental hybrid attack that cannot miss.
+** The physical aspect (cut/bash/stab) is determined by the weapon being equipped by the ally you target with this skill.
+** The elemental aspect (fire/ice/volt) is determined by the element of the buff being dispelled.
+|prereq=Attack Order
+|prereq_level=3
+|body_parts=Head
+|skill_stats=STR
+|max_level=10
+|tp_cost= 12; 12; 13; 14; 15; 16; 17; 18; 19; 20
+|param1=Damage
+|param2=Action Speed
+|param1_type=%
+|param1_value= 160; 162; 164; 166; 168; 172; 176; 180; 185; 190
+|param2_value= -3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ad Nihilo
+|skill_name_jp=リセットウェポン
+|skill_type=Special Skill
+|skill_desc=Dispel all enhancements on one enemy, deals Non-Elemental damage.
+|desc_notes=* Buffs are erased before calculating damage. This skill cannot miss.
+* Has no effect if the target has no buffs to dispel.
+* Damage dealt does not increase if this skill dispels more than one buff.
+|prereq=Attack Order; Guard Order
+|prereq_level=5; 5
+|body_parts=Head
+|skill_stats=TEC
+|max_level=10
+|tp_cost= 12; 12; 13; 13; 14; 14; 15; 15; 16; 16
+|param1=Damage
+|param2=Action Speed
+|param1_type=%
+|param1_value= 130; 140; 150; 160; 170; 180; 195; 210; 225; 240
+|param2_value= -3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

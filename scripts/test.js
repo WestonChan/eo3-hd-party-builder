@@ -64,6 +64,19 @@ check('Yggdroid cannot be a subclass but can have one', () => {
 check('HD names shown where the wiki gives them', () => {
   assert.strictEqual(run('BYID.kagenui.s.n'), 'Shadow Bind');
   assert.strictEqual(run('BYID.kaishaku.s.n'), 'Execution');
+  assert.strictEqual(run('BYID.antifire.s.n'), 'Fire Wall');
+});
+check('per-level values: every row has one value per level', () => {
+  assert.ok(run('Object.values(BYID).every(({ s }) => s.g.every(([, v]) => v.length === s.m))'));
+  assert.strictEqual(run('BYID.attack_order.s.g[0][0]'), 'TP cost');
+  assert.strictEqual(run('BYID.white_flame.s.m'), 5);
+  const t = run('levelTable(BYID.attack_order.s, 7)');
+  assert.ok(t.includes('class="cur"') && t.includes('TP cost'), 'table highlights the current level');
+});
+check('requirement corrections applied, no self or circular requirements', () => {
+  assert.strictEqual(run('JSON.stringify(BYID.rally_order.s.pre)'), '[["guard_order",5]]');
+  assert.strictEqual(run('JSON.stringify(BYID.eagle_eye.s.pre)'), '[]');
+  assert.ok(run('Object.values(BYID).every(({ s }) => s.pre.every(([p]) => p !== s.id))'));
 });
 check('build code round-trips, buff targets included', () => {
   assert.ok(run('(() => { const d = decode(encode()); return JSON.stringify(d.members) === JSON.stringify(state.members) && JSON.stringify(d.assign) === JSON.stringify(state.assign); })()'));

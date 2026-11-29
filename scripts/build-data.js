@@ -1,73 +1,75 @@
-// Builds data/skills.json and data/skills.js from the saved Etrian Odyssey Wiki pages (CC BY-SA)
-// plus this project's own role tags (scripts/role-tags.js) and notes (data/overrides.json).
+// Builds data/skills.json and data/skills.js from the EO3 skill pages saved from etrianodyssey.wiki
+// (data/source/*.wiki, CC BY-SA 4.0), plus this project's own role tags (scripts/role-tags.js)
+// and a few corrections (data/overrides.json).
 // Usage: node scripts/build-data.js
 const fs = require('fs');
 const path = require('path');
-const { loadWiki, norm, slug } = require('./parse-wiki.js');
+const { loadEoWiki, norm, slug } = require('./parse-eowiki.js');
 const TAGS = require('./role-tags.js');
 
 const ROOT = path.join(__dirname, '..');
-const WIKI_DIR = path.join(ROOT, 'data', 'wiki');
 const OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'overrides.json'), 'utf8'));
-const W = loadWiki(WIKI_DIR);
+const W = loadEoWiki(path.join(ROOT, 'data', 'source'));
+const problems = [...W.problems];
 
 // role tags by normalized name; a few wiki names differ from the tag keys
 const TAGS_BY = {};
 for (const k of Object.keys(TAGS)) TAGS_BY[norm(k)] = TAGS[k];
-const TAG_ALIAS = { sacrifice1: 'sacrificei', sacrifice2: 'sacrificeii', smokegrenades: 'smokegrenade', rockethead: 'rocketheadbutt' };
-// prerequisite names the wiki writes differently from the skill's own row
-const PRE_ALIAS = { sacrifice: 'sacrifice1', smokegrenade: 'smokegrenades' };
+const TAG_ALIAS = { sacrifice1: 'sacrificei', sacrifice2: 'sacrificeii', rockethead: 'rocketheadbutt' };
+const tagFor = s => [s.original, s.name].filter(Boolean).map(n => TAGS_BY[TAG_ALIAS[norm(n)] || norm(n)]).find(Boolean);
 // classes the wiki gives no class skill for (Yggdroid can't be a subclass, so it never matters)
 const NO_CLASS_SKILL_OK = new Set(['yggdroid']);
 
-const problems = [];
-const classes = W.map(c => {
+function build(skills, where) {
   const byName = {};
-  c.rows.forEach(r => { byName[norm(r.ds)] = r; if (r.hd) byName[norm(r.hd)] = r; r.id = slug(r.ds); });
-  const skills = c.rows.map(r => {
-    const a = TAGS_BY[TAG_ALIAS[norm(r.ds)] || norm(r.ds)];
-    if (!a) problems.push('no role tags for ' + c.name + ' ' + r.ds);
-    const pre = [];
-    for (const [n, l] of r.pre) {
-      if (/^\?\?(available at start|none)/i.test(n)) continue;
-      const t = byName[PRE_ALIAS[norm(n)] || norm(n)];
-      if (!t || !l) { problems.push(`unresolved prereq "${n}" on ${r.ds}`); continue; }
+  skills.forEach(s => { s.id = slug(s.original || s.name); byName[norm(s.name)] = s; if (s.original) byName[norm(s.original)] = s; });
+  return skills.map(s => {
+    const a = tagFor(s);
+    if (!a) problems.push(`no role tags for ${where} ${s.name}`);
+    const ov = OVERRIDES[s.id] || {};
+    let pre = [];
+    for (const [n, l] of s.pre) {
+      const t = n.split('/').map(x => byName[norm(x)]).find(Boolean);
+      if (!t || !l) { problems.push(`unresolved prereq "${n}" on ${where} ${s.name}`); continue; }
       pre.push([t.id, l]);
     }
-    const ov = OVERRIDES[r.id] || {};
-    const s = {
-      id: r.id,
-      n: r.hd || r.ds,
-      ds: r.hd ? r.ds : '',
-      d: r.d,
-      x: r.extra,
-      t: r.type,
-      m: ov.m || r.m,
-      cs: /^class/i.test(r.type) ? 1 : 0,
-      pre,
-      g: [],
-      a: a || 'P|||||',
+    if (ov.pre) pre = ov.pre;
+    if (pre.some(([p]) => p === s.id)) problems.push(`${where} ${s.name} lists itself as a prerequisite`);
+    const out = {
+      id: s.id, n: s.name, ds: s.original && s.original !== s.name ? s.original : '',
+      d: s.desc, x: s.notes, t: s.type, m: ov.m || s.max, cs: /^class/i.test(s.type) ? 1 : 0,
+      pre, g: s.rows, u: s.part, st: s.stats, a: a || 'P|||||',
     };
-    if (ov.note) s.mn = ov.note;
-    return s;
+    return out;
   });
+}
+
+const classes = W.classes.map(c => {
+  const skills = build(c.skills, c.name);
   const classSkills = skills.filter(s => s.cs).length;
   if (classSkills !== 1 && !NO_CLASS_SKILL_OK.has(c.id)) problems.push(c.name + ' has ' + classSkills + ' class skills');
   return { id: c.id, name: c.name, skills };
 });
+const common = build(W.common, 'Common');
 
-// Common skills, from the Classes (Etrian Odyssey III) page, which gives each a max level of 10.
-const COMMON = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'common-skills.json'), 'utf8')).map(([n, d]) => {
-  const a = TAGS_BY[norm(n)];
-  if (!a) problems.push('no role tags for common ' + n);
-  return { id: slug(n), n, ds: '', d, x: '', t: 'Common', m: 10, cs: 0, pre: [], g: [], a };
-});
+// prerequisites must not loop
+for (const c of classes) {
+  const byId = Object.fromEntries(c.skills.map(s => [s.id, s]));
+  const visit = (id, seen) => {
+    if (seen.has(id)) { problems.push(`${c.name}: prerequisite loop through ${byId[id].n}`); return; }
+    seen.add(id); for (const [p] of byId[id].pre) visit(p, new Set(seen));
+  };
+  c.skills.forEach(s => visit(s.id, new Set()));
+}
+for (const id of Object.keys(OVERRIDES)) {
+  if (![...classes.flatMap(c => c.skills), ...common].some(s => s.id === id)) problems.push('override for unknown skill ' + id);
+}
 
-const data = { classes, common: COMMON };
+const data = { classes, common };
 const json = JSON.stringify(data);
-const header = '// Generated by scripts/build-data.js. Skill text from the Etrian Odyssey Wiki (etrian.fandom.com), CC BY-SA; see data/LICENSE.md.\n';
+const header = '// Generated by scripts/build-data.js. Skill data from etrianodyssey.wiki, CC BY-SA 4.0; see data/LICENSE.md.\n';
 fs.writeFileSync(path.join(ROOT, 'data', 'skills.json'), json + '\n');
 fs.writeFileSync(path.join(ROOT, 'data', 'skills.js'), header + 'window.EO3_SKILLS = ' + json + ';\n');
-console.log('classes', classes.length, 'skills', classes.reduce((t, c) => t + c.skills.length, 0) + COMMON.length, 'bytes', json.length);
+console.log('classes', classes.length, 'skills', classes.reduce((t, c) => t + c.skills.length, 0) + common.length, 'bytes', json.length);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('no problems');

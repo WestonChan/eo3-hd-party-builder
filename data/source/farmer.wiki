@@ -1,0 +1,380 @@
+This page details full data for the [[Farmer]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd farmer.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Earth's Bounty
+|skill_name_jp=大自然の恵み
+|skill_type=Class Skill
+|skill_desc=Farmer skill that increases ally EXP points if you are alive.
+|desc_notes=*This skill stacks additively if other characters have Earth's Bounty, up to +150% with 5 Farmers.
+* Only affects experience from battle. Experience rewards from completing missions or quests are unaffected.
+* Comparison: In a party with 4 surviving members and a dead Farmer with this skill, each member gains 25% of total EXP from battle. In a party with 5 members, including a Farmer with this skill at level 10, each member gains (130% ÷ 5 = 26%) of the base total EXP from battle.
+|max_level=10
+|param1=Exp Bonus
+|param1_type=%
+|param1_value=10; 12; 14; 16; 18; 20; 22; 24; 27; 30
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153750 Datamining and tips for Farmer by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/54.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Farmer Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Combat skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Lullaby
+|skill_name_jp=子守唄
+|skill_type=Special Skill
+|skill_desc=Sing a lullaby, putting yourself and all enemies to sleep.
+|desc_notes=* The user will always fall asleep.
+** The self-inflicted Sleep bypasses resistance/immunity and preventative measures like [[EO3/Sovereign/Skills#Prevent Order|Prevent Order]]. If a Farmer under the effects of Prevent Order puts themselves to sleep with this skill, Prevent Order is not dispelled in the process.
+|body_parts=Head
+|skill_stats=LUC, TEC
+|max_level=10
+|tp_cost=2; 3; 4; 5; 6; 7; 8; 9; 10; 10
+|param1=Sleep Infliction Rate
+|param2=Action Speed
+|param1_type=%
+|param1_value=15; 20; 25; 30; 35; 40; 45; 50; 55; 60
+|param2_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Play Possum
+|skill_name_jp=鳴かずば討たれず
+|skill_type=Support Skill
+|skill_desc=Breathe slowly to lower the chance of enemies hitting you for 3 turns.
+|desc_notes=* The default [[EO3/Formulas#Enemy Aggro|aggro value]] is between 0 and 4.
+** This means that the user's aggro value, under this effect, becomes a negative number. Under a level 10 Play Possum, the user's aggro value will vary between -3 and -16.
+* Mutually exclusive with other aggro-modifying skills like [[EO3/Ninja/Skills#Otori|Otori]], [[EO3/Hoplite/Skills#Provoke|Provoke]] and [[EO3/Shogun/Skills#Great Warrior|Great Warrior/Daifuhensha]]. Whichever is applied latest will override all others.
+|prereq=Lullaby
+|prereq_level=1
+|body_parts=Head
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 5; 6; 6; 7; 7
+|param1=Aggro Value Decrease
+|param2=Action Speed
+|param1_value=3-5; 3-6; 3-7; 3-8; 3-9; 3-10; 3-12; 3-14; 3-16; 3-20
+|param2_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Strange Seeds
+|skill_name_jp=不思議な種
+|skill_type=Special Skill
+|skill_desc=Plant mystery seeds that bind all enemy heads, arms, and legs.
+|desc_notes=* The binding part of this skill activates at the end of the turn.
+** The Action Speed modifier only applies to initial use of this skill.
+** While under level 9, there is a chance that the seeds fail to sprout and no binding occurs.
+** Seeds will attempt to sprout even after "end of turn" [[Limit Skills]] and anyone under the effects of [[EO3/Shogun/Skills#Rear Dignity|Rear Dignity]].<ref>[https://lpix.org/sslptest/index.php?id=153737 Etrian Odyssey III: The Drowned City Let's Play by Araxxor, Action Speed page]</ref>
+** <sup>Can the seeds still sprout and bind if the Farmer is killed between the sowing and sprouting?</sup>
+* The binds inflicted are chosen randomly.
+|prereq=Lullaby
+|prereq_level=3
+|body_parts=Arm
+|skill_stats=LUC, TEC
+|max_level=10
+|tp_cost=3; 4; 4; 5; 5; 6; 6; 7; 7; 8
+|param1=Activation Chance
+|param2=Infliction Rate
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=70; 70; 80; 80; 90; 90; 95; 95; 100; 100
+|param2_value=20; 24; 28; 32; 36; 40; 44; 48; 52; 60
+|param3_value=+200; +200; +200; +200; +200; +200; +200; +200; +200; +200
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Persistence
+|skill_name_jp=五分の魂
+|skill_type=Passive Skill
+|skill_desc=You may revive from defeat at the end of the turn once per battle.
+|desc_notes=* The character will always revive at 20 HP.
+*<sup>Is this check performed regardless of whether the Farmer was already dead from turn start or only if the Farmer died that turn?</sup>
+|prereq=Play Possum; Strange Seeds
+|prereq_level=5; 3
+|max_level=10
+|param1=Activation Rate
+|param1_type=%
+|param1_value=16; 18; 20; 22; 24; 27; 30; 33; 36; 40
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rotten Egg
+|skill_name_jp=弱り目に祟り目
+|skill_type=Support Skill
+|skill_desc=Lower enemy strength for 4 turns. Status ailments increase its effect.
+|desc_notes=* Affects all damage types from affected enemy.
+* If an enemy under this skill's effect receives an ailment, the damage reduction effect of this skill strengthens.
+* If an enemy under this skill's effect recovers from its ailment, the damage reduction effect of this skill returns to normal.
+|prereq=Lullaby
+|prereq_level=3
+|body_parts=Arm
+|max_level=10
+|tp_cost=5; 5; 6; 6; 7; 7; 8; 8; 9; 9
+|param1=ATK Decrease
+|param2=ATK Decrease (Target With Ailment)<ref name="discrepancy">Raw skill data shows an additional multiplier to the ATK change, which are usually multiplied together to get the final ATK adjustment displayed by Araxxor and the Atwiki. The multiplication result does '''not''' match their final results at every level due to rounding error.</ref>
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=5; 5; 6; 6; 6; 7; 7; 8; 8; 10
+|param2_value=20; 23; 26; 29; 32; 35; 38; 42; 46; 50
+|param3_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Sympathy Pain
+|skill_name_jp=怪我の功名
+|skill_type=Special Skill
+|skill_desc=Status ailments you are affected by can be shared with the enemy.
+|desc_notes=* If the skill succeeds in inflicting the ailment, the Farmer's current ailment is also removed.
+** Ailments that prevent you from issuing commands to the Farmer (Petrify, Sleep, Stun) cannot be transferred by this skill.
+** If Poison or Plague is transferred with this skill, the Poison/Plague damage will not be modified. 
+* Does not transfer binds.
+|prereq=Rotten Egg
+|prereq_level=3
+|body_parts=Arm
+|skill_stats=LUC, TEC
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 6; 7; 8; 9; 10
+|param1=Infliction Rate
+|param2=Action Speed
+|param1_type=%
+|param1_value=60; 63; 66; 70; 74; 78; 82; 86; 90; 999
+|param2_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Brave Heart
+|skill_name_jp=ブレイブハート
+|skill_type=Passive Skill
+|skill_desc=If HP is maxed and you are in the front row, you'll recover TP.
+|desc_notes=* If the user is not at full HP at end of turn, this skill will not trigger even if an ally's [[EO3/Sovereign/Skills#Royal Veil|Royal Veil]] would bring them back to full.
+* However, if the user gets fully healed by [[Limit Skills#Second Wind|Second Wind]] at end of turn, this skill will then trigger.
+|prereq=Sympathy Pain
+|prereq_level=5
+|max_level=5
+|param1=Fixed TP Recovery
+|param1_value=1; 2; 3; 4; 5
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Harvestry branch ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Harvestry
+|skill_name_jp=収穫マスター
+|skill_type=Search Skill
+|skill_desc=Gather resources at all chopping, mining and taking points.
+|desc_notes=* Gather items from Chop, Mine and Take points.
+* Attempts refresh at 00 AM.
+* Stacks with Chop, Mine, Take and other instance of Harvestry.
+* Increasing the level increases both the current and maximum number of attempts.
+* The skill is still active even if the party member is dead.
+|max_level=5
+|param1=Gather Attempts
+|param1_value=1; 2; 3; 4; 5
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Keen Nose
+|skill_name_jp=野生の嗅覚
+|skill_type=Passive Skill
+|skill_desc=You have a higher chance of finding rare items at harvesting points.
+|desc_notes=*Allows to find rare item outside of rare gather period.
+* Stacks additively with other characters with Keen Nose.
+|prereq=Harvestry
+|prereq_level=3
+|max_level=10
+|param1=Rare Items Rate Increase
+|param1_type=%
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Double Crop
+|skill_name_jp=二毛作
+|skill_type=Search Skill
+|skill_desc=Increases the number of times you can chop, mine, and take.
+|desc_notes=* Restores several attempts each of Chop, Mine and Take on use.
+|prereq=Harvestry
+|prereq_level=5
+|max_level=10
+|tp_cost=10; 15; 20; 25; 30; 35; 40; 45; 50; 55
+|param1=Attempts Restored
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Camp Mastery branch ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Camp Mastery
+|skill_name_jp=キャンプマスター
+|skill_type=Passive Skill
+|skill_desc=Revive and cure petrify at camps. Party HP and TP recovered increases.
+|desc_notes=* Without this skill, camps only heal 100 HP and 50 TP, and you cannot revive or de-petrify while camping.
+* Stacks additively with other characters with Camp Mastery.
+* This skill will still apply even if the user is dead or petrified.
+|max_level=10
+|param1=Additional HP Recovery
+|param2=Additional TP Recovery
+|param1_value=40; 80; 120; 160; 200; 240; 280; 320; 360; 500
+|param2_value=10; 20; 30; 40; 50; 60; 70; 80; 90; 125
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Waste Not
+|skill_name_jp=解体マスター
+|skill_type=Passive Skill
+|skill_desc=The item drop rate at the end of battle increases.
+|desc_notes=* Stacks additively with other characters with Waste Not.
+|prereq=Camp Mastery
+|prereq_level=3
+|max_level=5
+|param1=Drop Rate Increase
+|param1_type=%
+|param1_value=1; 2; 3; 4; 5
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Slap Awake
+|skill_name_jp=応急蘇生
+|skill_type=Search Skill
+|skill_desc=Revive an ally. Used only from the main menu.
+|desc_notes=* This skill has an action speed value of +6 despite not being usable in battle.
+|prereq=Camp Mastery
+|prereq_level=5
+|max_level=10
+|tp_cost=5; 5; 5; 5; 5; 5; 5; 5; 5; 5
+|param1=Revival HP
+|param1_value=1; 30; 60; 100; 140; 180; 220; 260; 300; 500
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Exploration skills ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Keen Eye
+|skill_name_jp=探知マスター
+|skill_type=Search Skill
+|skill_desc=Show FOE locations on the map for a limited number of steps.
+|desc_notes=* Reveals all FOEs across the floor, even in uncharted areas. Has no range limit, unlike [[EO3/Zodiac/Skills#Horoscope|Horoscope]].
+** If the player is currently in a room that obscures their location on the minimap, this skill has no effect.
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 8; 9; 9; 10; 10
+|param1=Duration (Steps)
+|param1_value=5; 10; 15; 20; 25; 30; 35; 40; 50; 60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=To Market
+|skill_name_jp=帰宅マスター
+|skill_type=Search Skill
+|skill_desc=Takes you back to town quickly.
+|prereq=Keen Eye
+|prereq_level=1
+|max_level=1
+|tp_cost=13
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rain or Shine
+|skill_name_jp=アメニモマケズ
+|skill_type=Search Skill
+|skill_desc=Nullify trap floor damage for a limited number of steps.
+|desc_notes=* Nullify damage and slowness from floor tiles.
+* Does not neutralize pitfalls or spinning tiles.
+|prereq=Keen Eye
+|prereq_level=3
+|max_level=10
+|tp_cost=10; 10; 11; 11; 12; 12; 13; 13; 14; 14
+|param1=Duration (Steps)
+|param1_value=10; 15; 20; 25; 30; 35; 40; 50; 60; 70
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Safe Stroll
+|skill_name_jp=安全歩行
+|skill_type=Search Skill
+|skill_desc=Eliminate enemy encounters for a limited number of steps.
+|desc_notes=* Mutually exclusive with encounter-modifying skills like [[EO3/Buccaneer/Skills#Troublemaker|Troublemaker]] or [[EO3/Hoplite/Skills#Vigilance|Vigilance]]. Whichever is applied latest will override all others.
+|prereq=Keen Eye
+|prereq_level=5
+|max_level=5
+|tp_cost=12; 12; 13; 13; 14
+|param1=Duration (Steps)
+|param1_value=15; 20; 25; 30; 40
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Other skills ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Horseplay
+|skill_name_jp=みちくさ
+|skill_type=Search Skill
+|skill_desc=Shirk responsibility until an hour passes.
+|desc_notes=* When the skill is cast a random flavor text describes what the character did to pass the time. <div class="mw-customtoggle-skillHorseplay" style=display:inline-block><div class="mw-collapsible-toggle" style=float:none><span class=nomobile>Click to toggle this content:</span><span class=mobileonly>Tap to toggle this content:</span></div>
+<div class="mw-collapsible mw-collapsed" id=mw-customcollapsible-skillHorseplay style=width:90%;margin:auto;font-style:italic><br>[Character] stood there and spent an hour doing nothing.
+
+
+A bug on the ground caught [Character]'s attention, who started observing it keenly.<br>
+......<br>
+After some time passed, [Character] lost interest and stood up to resume exploring.
+
+
+[Character] stopped to inspect what seemed like a ragged shoe, then began to patch it up.<br>
+......<br>
+After an hour, [Character] replaced the fixed shoes, wearing a wide, satisfied smile.
+
+
+The scattered rocks drew [Character]'s attention, who thought they might be useful...<br>
+......<br>
+An hour worth of investigating showed them to be mere rocks. [Character] resumed the trek...
+
+
+[Character] felt a nice breeze and stopped walking to bask in the wind.<br>
+......<br>
+The brisk wind was nice for quite a while, but eventually became too chilly to stand.
+
+
+[Character] felt nostalgic and started talking about past exploits.<br>
+...<br>
+Others joined in the conversation, shutting down all progress in the investigation for an hour.
+
+
+[Character], finding it hard to go on, emptied the pack and started organizing the contents.<br>
+......<br>
+The others quickly followed suit, and organizing their belongings occupied the party for an hour.<br></div><br>
+
+* [[FOE]]s do not move when this skill is used.
+* Does not replenish fish in the sea.
+* Cannot force [[Pasaran]]s to spawn.
+|max_level=1
+|tp_cost=2
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

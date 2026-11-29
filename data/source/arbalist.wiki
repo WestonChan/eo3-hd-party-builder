@@ -1,0 +1,426 @@
+This page details full data for the [[Arbalist]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd arbalist.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Giant Kill
+|skill_name_jp=ジャイアントキル
+|skill_type=Class Skill
+|skill_desc=Arbalist skill empowering you when enemies have notably higher HP.
+|desc_notes=* Increases damage against enemies when their current HP are greater than twice the user's current HP.
+** This check is performed before each action conducted by the user. For example, if Multi-Shot triggers and the target's HP falls under that threshold, the second attack does not get the bonus (though the target's HP will likely be low enough for the Arbalist to kill it anyway).
+* Affects all damage types.
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value= 20; 23; 27; 31; 35; 39; 43; 47; 51; 55
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153749 Datamining and tips for Arbalist by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/52.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Arbalist Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Bolt Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Bolt Mastery
+|skill_name_jp=弩マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for crossbow skills that raises crossbow damage.
+|desc_notes=* This raises the damage of regular attacks only.
+* ''Subclassing - Allows for crossbows to be used.''
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value= 2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Heavy Shot
+|skill_name_jp=ヘビーショット
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Heavy arrows deal pierce damage to a single enemy.
+|prereq=Bolt Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=5; 5; 6; 6; 7; 7; 8; 8; 9; 9
+|param1=Damage
+|param2=Hit Rate Modifier<ref>https://lpix.org/sslptest/index.php?id=153749 shows a "Hit Rate" row with skill levels 1 to 5 having the value "-5"<br>Searching "Heavy Shot" on https://viocar.github.io/ (Data from https://github.com/viocar/viocar.github.io/blob/master/tbl/playerskilltable.tbl) shows an "ACC. (MOD)" row with skill levels 1 to 5 having the value "-7"<br>The sources do ''not'' match - See [https://etrianodyssey.wiki/wiki/Etrian_Odyssey_Wiki:Quality_standards#:~:text=This%20Wiki%20does%20not%20have%20any%20preferred%20source%20therefore%20all%20sources%20are%20treated%20as%20equal%20when%20used&text=Stated%20numbers%20must%20be%20identical%20to%20the%20ones%20used%20by%20the%20sources%20unless%20there%20is%20an%20issue%20within%20the%20sources.%20This%20issue%20must%20be%20mentioned%20on%20the%20Wiki%20in%20the%20section%20where%20the%20issue%20occurs the Quality standards page]</ref><br><small><sub>Sources do not match</sub></small>
+|param3=Action Speed
+|param1_type=%
+|param1_value=140; 143; 147; 150; 153; 156; 160; 165; 170; 175
+|param2_value=<span style=color:#FF0000>-5<ref name="araxxor-lp"/><br>-7<ref name="skilldata"/></span>; <span style=color:#FF0000>-5<ref name="araxxor-lp"/><br>-7<ref name="skilldata"/></span>; <span style=color:#FF0000>-5<ref name="araxxor-lp"/><br>-7<ref name="skilldata"/></span>; <span style=color:#FF0000>-5<ref name="araxxor-lp"/><br>-7<ref name="skilldata"/></span>; <span style=color:#FF0000>-5<ref name="araxxor-lp"/><br>-7<ref name="skilldata"/></span>; -6; -6; -6; -6; -6
+|param3_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Front Mortar
+|skill_name_jp=前陣迫撃砲術
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Pierce damage at one enemy. More effective from the front row.
+|prereq=Heavy Shot
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=9; 12; 15; 18; 21; 24; 27; 30; 33; 36
+|param1=Damage (Back Row)
+|param2=Damage (Front Row)
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=75; 76; 77; 78; 79; 80; 81; 82; 83; 85
+|param2_value=225; 235; 246; 257; 276; 296; 315; 336; 356; 382
+|param3_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param4_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Snipe
+|skill_name_jp=スナイプⅠ
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Wait, then pierce all enemies with status ailments.
+|desc_notes=* The attack launches at the end of the turn, even after most "end of turn" [[Limit Skills]]<ref name="speed">[https://lpix.org/sslptest/index.php?id=153737 Etrian Odyssey III: The Drowned City Let's Play by Araxxor, Action Speed page]</ref>, and hits enemies with ailments.
+** The Action Speed modifier only applies to the initial use of the skill.
+** The attack lands after buff/debuff timers tick down (and potentially expire).
+* Uses all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Does not trigger follow-up attacks.
+* ''Subclassing - [[EO3/Buccaneer/Skills#Trickster|Trickster]] does not apply to this skill.''
+|desc_notes_original=* The attack launches at the end of the turn, even after most "end of turn" [[Limit Skills]]<ref name="speed"></ref>, and hits enemies with ailments.
+** The Action Speed modifier only applies to the initial use of the skill.
+** The attack lands after buff/debuff timers tick down (and potentially expire).
+* Uses all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Does not trigger follow-up attacks.
+* ''Subclassing - [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Buccaneer/Skills#Trickster|Trickster]] does not apply to this skill.''
+|prereq=Bolt Mastery
+|prereq_level=2
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 5; 6; 6; 7; 7
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=150; 158; 166; 174; 182; 190; 200; 210; 220; 240
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+200; +200; +200; +200; +200; +200; +200; +200; +200; +200
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Sharpshooter
+|skill_name_jp=スナイプⅡ
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Wait, then pierce all enemies who are bound.
+|desc_notes=* The attack launches at the end of the turn, even after most "end of turn" [[Limit Skills]]<ref name="speed"></ref>, and hits enemies with binds.
+** The Action Speed modifier only applies to the initial use of the skill.
+** The attack lands after buff/debuff timers tick down (and potentially expire).
+* Uses all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Does not trigger follow-up attacks.
+* ''Subclassing - [[EO3/Buccaneer/Skills#Trickster|Trickster]] does not apply to this skill.''
+|desc_notes_original=* The attack launches at the end of the turn, even after most "end of turn" [[Limit Skills]]<ref name="speed"></ref>, and hits enemies with binds.
+** The Action Speed modifier only applies to the initial use of the skill.
+** The attack lands after buff/debuff timers tick down (and potentially expire).
+* Uses all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Does not trigger follow-up attacks.
+* ''Subclassing - [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Buccaneer/Skills#Trickster|Trickster]] does not apply to this skill.''
+|prereq=Bolt Mastery
+|prereq_level=2
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 5; 6; 6; 7; 7
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=150; 158; 166; 174; 182; 190; 200; 210; 220; 240
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+200; +200; +200; +200; +200; +200; +200; +200; +200; +200
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Strafe
+|skill_name_jp=ランダムショット
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Rapid-fire arrows are shot across all enemies at random.
+|desc_notes=* Deals pierce damage to random targets. Each target can only be hit once.
+|prereq=Bolt Mastery
+|prereq_level=3
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=7; 8; 9; 10; 11; 12; 13; 14; 15; 16
+|param1=Damage
+|param2=Number Of Hits
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param1_value=100; 102; 104; 107; 110; 113; 116; 119; 122; 125
+|param2_value=2-3; 2-3; 2-3; 2-4; 2-4; 2-4; 2-5; 2-5; 3-5; 3-5
+|param3_value=-20; -20; -20; -20; -20; -20; -20; -20; -20; -20
+|param4_value=-9; -9; -9; -9; -9; -9; -9; -9; -9; -9
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Barrage
+|skill_name_jp=ファイアバラージ
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Special gunpowder deals strike/fire damage to all enemies.
+|desc_notes=*''Error:'' Description states strike/fire damage, but this skill actually deals pierce/fire damage.
+* Unlike most weapon-dependent skills, Hit Rate is independent of the weapon's innate hit rate.
+*''Subclassing - Works with both [[EO3/Gladiator/Skills#Charge|Charge]] and [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]].''
+|prereq=Bolt Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 11; 12; 13; 14; 15
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=80; 85; 90; 95; 100; 105; 110; 115; 120; 125
+|param2_value=98; 98; 98; 98; 98; 98; 98; 98; 98; 98
+|param3_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ice Barrage
+|skill_name_jp=アイスバラージ
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Special gunpowder deals strike/ice damage to all enemies.
+|desc_notes=*''Error:'' Description states strike/ice damage, but this skill actually deals pierce/ice damage.
+* Unlike most weapon-dependent skills, Hit Rate is independent of the weapon's innate hit rate.
+*''Subclassing - Works with both [[EO3/Gladiator/Skills#Charge|Charge]] and [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]].''
+|prereq=Bolt Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 11; 12; 13; 14; 15
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=80; 85; 90; 95; 100; 105; 110; 115; 120; 125
+|param2_value=98; 98; 98; 98; 98; 98; 98; 98; 98; 98
+|param3_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Volt Barrage
+|skill_name_jp=サンダーバラージ
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Special gunpowder deals strike/volt damage to all enemies.
+|desc_notes=*''Error:'' Description states strike/ice damage, but this skill actually deals pierce/ice damage.
+* Unlike most weapon-dependent skills, Hit Rate is independent of the weapon's innate hit rate.
+*''Subclassing - Works with both [[EO3/Gladiator/Skills#Charge|Charge]] and [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]].''
+|prereq=Bolt Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 11; 12; 13; 14; 15
+|param1=Damage
+|param2=Hit Rate
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=80; 85; 90; 95; 100; 105; 110; 115; 120; 125
+|param2_value=98; 98; 98; 98; 98; 98; 98; 98; 98; 98
+|param3_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Armor Piercer
+|skill_name_jp=高速徹甲弾
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Bolts deal pierce damage that ignores enemy enhancements.
+|desc_notes=* Ignore all positive buffs on the target. This includes defense buffs, evasion buffs, and resistance buffs.
+* The target's debuffs, as well as their base resistances and stats, are not ignored. 
+* Does not ignore the Arbalist's own buffs and debuffs.
+|prereq=Bolt Mastery
+|prereq_level=7
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=11; 11; 12; 12; 13; 13; 14; 14; 15; 15
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=170; 175; 180; 185; 190; 195; 200; 205; 210; 215
+|param2_value=-10; -10; -9; -9; -8; -8; -7; -7; -6; -5
+|param3_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Multi-Shot
+|skill_name_original=Double Action
+|skill_name_jp=ダブルアクション
+|skill_type=Passive Skill
+|skill_desc=When using skills targeting one enemy, number of hits may rise.
+|desc_notes=* Add one more hit to a single target skill.
+* Doesn't work with regular attacks or with skills that can hit several targets.
+* Works with single-target [[Limit Skills]].
+* Doesn't work with skills that do not inflict damage.
+* In the case of single target multi-hit skills, Double Action only adds one more hit. 
+* ''Subclassing - If the user knows [[EO3/Gladiator/Skills#Wild Swings|Wild Swings]], Double Action activates before Wild Swings does.''
+* ''Subclassing - If [[EO3/Gladiator/Skills#Charge|Charge]] or [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] was used on the previous turn, the damage boost is applied for both attacks.''
+|prereq=Front Mortar; Armor Piercer
+|prereq_level=4; 4
+|max_level=10
+|param1=Activation Rate
+|param1_type=%
+|param1_value=10; 12; 14; 16; 18; 20; 22; 24; 27; 30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Cloudbuster
+|skill_name_jp=レインフォール
+|skill_type=Crossbow Skill
+|skill_desc=Crossbow: Shoot a bolt into the sky, raining pierce damage next turn.
+|desc_notes=* Hits all enemies at the end of the next turn after the skills' initial use.
+** The attack landing is given a -700 action speed penalty.<ref name="speed"></ref> It will execute before "end of turn" [[Limit Skills]] and anyone under the effect of [[EO3/Shogun/Skills#Rear Dignity|Rear Dignity]].
+** The Action Speed modifier applies to the initial use of this skill.
+** This skill can be used repeatedly with no drawback, resulting in: Cloudbuster 1 use → Cloudbuster 2 use + Cloudbuster 1 landing → (action) + Cloudbuster 2 landing.
+* The bolt will still come down if the user is killed between the skill's initial use and the attack landing.
+* Buffs are only checked on the moment when the attack lands, not when the user initially casts it.
+* If an enemy joins the battle after the skill was used, it will still be damaged by the skill when the attack lands.
+* ''Subclassing - [[EO3/Gladiator/Skills#Charge|Charge]] works if it is used on the turn the attack would land. The Charge will then be used by that skill and will not affect the next attack.''
+* ''Subclassing - Neither the initial use nor attack landing will trigger [[EO3/Buccaneer/Skills#Trickster|Trickster]].''
+|prereq=Bolt Mastery
+|prereq_level=10
+|body_parts=Arms
+|skill_stats=STR
+|max_level=5
+|tp_cost=14; 16; 18; 20; 22
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=140; 160; 190; 230; 250
+|param2_value=-5; -4; -3; -2; -1
+|param3_value=-100; -100; -100; -100; -100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Other skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Proper Form
+|skill_name_jp=正射必中
+|skill_type=Passive Skill
+|skill_desc=Employ especially careful aim, increasing all skills' accuracy.
+|desc_notes=* Stacks additively with other accuracy boosts.
+|max_level=5
+|param1=Hit Rate Increase
+|param1_value=5; 10; 15; 20; 35
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Extend
+|skill_name_jp=エクステンド
+|skill_type=Passive Skill
+|skill_desc=Recover HP each time you defeat an enemy.
+|desc_notes=* Killing multiple enemies restores HP for each enemy killed.
+* ''Bug'': If an enemy is killed with a critical hit, the amount healed is multiplied by the critical damage multiplier.
+|prereq=Proper Form
+|prereq_level=3
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=10; 20; 30; 40; 50; 60; 70; 80; 90; 100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Pop Flare
+|skill_name_original=Pop Flares
+|skill_name_jp=照明弾
+|skill_type=Support Skill
+|skill_desc=Detonate a flashbang to increase the aim of all allies for 3 turns.
+|desc_notes=* Stacks additively with other accuracy boosts.
+|max_level=5
+|tp_cost=6; 7; 8; 9; 10
+|param1=Hit Rate Increase
+|param2=Action Speed
+|param1_value=5; 10; 15; 30; 50
+|param2_value=+6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Smoke Grenade
+|skill_name_jp=発煙弾
+|skill_type=Support Skill
+|skill_desc=Detonate a smoke bomb to blind all enemies.
+|desc_notes=* Possesses a Hit Rate Modifier despite not being a damaging skill.
+|body_parts=Arms
+|skill_stats=TEC, LUC
+|max_level=5
+|tp_cost=6; 7; 8; 9; 10
+|param1=Blind Infliction Rate
+|param2=Action Speed
+|param3=Hit Rate Modifier
+|param1_type=%
+|param1_value=30; 40; 50; 65; 80
+|param2_value=+3; +3; +3; +3; +3
+|param3_value=-5; -5; -4; -4; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Night Vision
+|skill_name_jp=ナイトビジョン
+|skill_type=Passive Skill
+|skill_desc=Critical hit rate significantly increases during nighttime.
+|desc_notes=* Nighttime is between 7 PM and 6 AM.
+* ''Subclassing - Stacks additively with [[EO3/Buccaneer/Skills#Lady Luck|Lady Luck]] and [[EO3/Yggdroid/Skills#Data Mining|Data Mining]].''
+|prereq=Pop Flares; Smoke Grenade
+|prereq_level=3; 3
+|max_level=10
+|param1=Critical Rate Increase
+|param1_type=%
+|param1_value= 15; 17; 19; 22; 25; 28; 31; 34; 37; 40
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ambush
+|skill_name_jp=アンブッシュ
+|skill_type=Search Skill
+|skill_desc=Increase chances of a first strike for a limited number of steps.
+|max_level=5
+|tp_cost=6; 7; 8; 9; 10
+|param1=Preemptive Rate Increase
+|param2=Duration (Steps)
+|param1_type=%
+|param1_value=25; 30; 35; 40; 50
+|param2_value=40; 45; 50; 55; 60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

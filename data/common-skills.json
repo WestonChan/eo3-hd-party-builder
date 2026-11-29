@@ -1,9 +1,0 @@
-[
-  ["HP Up", "Increases maximum HP"],
-  ["TP Up", "Increases maximum TP"],
-  ["Bandage", "A field-only skill that heals allies."],
-  ["Combat Study", "User still gains a portion of combat EXP while not in party."],
-  ["Chop", "Allows harvesting at Chopping Points."],
-  ["Mine", "Allows harvesting at Mining Points."],
-  ["Take", "Allows harvesting at Gathering Points."]
-]

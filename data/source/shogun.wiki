@@ -1,0 +1,516 @@
+This page details full data for the [[Shogun]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd shogun.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Second Sword
+|skill_name_jp=弐の太刀
+|skill_type=Class Skill
+|skill_desc=Shogun skill for dual-wielding that rises in power with each level.
+|desc_notes=* Enables to the user to equip 2 weapons.
+* When using regular attack, if the user has 2 weapons equipped, they will attack once with each weapon, with the second attack dealing less damage.
+** First attack uses all properties of only the primary weapon (including ailment/bind [[Forging|forges]]). Second attack uses all properties of only the secondary weapon.
+** Stat, SPD, HIT, and Limit forges apply for both hits of the normal attack, regardless of which weapon has them.
+** Each attack can trigger a follow-up attack from Chase skills or Warrior Might.
+* Any weapon can be equipped in the second slot. If there is no equipment, the user will use their fists.
+* Second Sword does not affect skills unless stated otherwise.
+* Only the ATK and attributes of the primary weapon will be accounted for in the damage formula.
+* If a gun or crossbow is equipped in the first slot, melee skills will become ranged.
+|max_level=10
+|param1=Second Attack Damage
+|param1_type=%
+|param1_value=20; 23; 26; 29; 32; 35; 38; 41; 45; 50
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153751 Datamining and tips for Shogun by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/110.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Shogun Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Katana Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Katana Mastery
+|skill_name_jp=刀マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for katana skills that raises katana damage dealt.
+|skill_desc_original=Prerequisite for sword skills. Sword damage increases.
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for katanas to be used.''
+|desc_notes_original=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for katanas to be used.''
+* Error: Despite the game saying that it increases sword damage, it increases katana damage.
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=+2; +3; +4; +5; +6; +7; +8; +9; +10; +11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Hilt Strike
+|skill_name_jp=柄落し
+|skill_type=Katana Skill
+|skill_desc=Katana: A strike attack that uses the hilt. May stun.
+|prereq=Katana Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR, LUC, TEC
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 10; 11; 11; 12; 12
+|param1=Damage
+|param2=Stun Infliction Rate
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=130; 133; 136; 139; 142; 145; 150; 155; 165; 165
+|param2_value=30; 32; 34; 36; 38; 40; 42; 44; 46; 50
+|param3_value=-5; -4; -3; -2; -1; ±0; ±0; ±0; ±0; ±0
+|param4_value=+3; +3; +3; +3; +3; +5; +5; +5; +5; +5
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Morning Star
+|skill_name_original=Myoujou
+|skill_name_jp=明星
+|skill_type=Katana Skill
+|skill_desc=Katana: Slash attack on all enemies randomly. Stronger in sunlight.
+|desc_notes=* Daytime is between 7 AM and 6 PM.
+* Nighttime is between 7 PM and 6 AM.
+* Can hit the same target more than once.
+|prereq=Katana Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=11; 12; 13; 14; 15; 17; 18; 19; 21; 23
+|param1=Damage (Day)
+|param2=Damage (Night)
+|param3=Number Of Hits
+|param4=Damage Range (Day)
+|param5=Average Damage (Day)
+|param6=Damage Range (Night)
+|param7=Average Damage (Night)
+|param8=Hit Rate Modifier
+|param9=Action Speed
+|param1_type=%
+|param2_type=%
+|param4_type=%
+|param5_type=%
+|param6_type=%
+|param7_type=%
+|param1_value=104; 109; 114; 119; 124; 127; 133; 139; 143; 150
+|param2_value=80; 82; 84; 86; 88; 90; 92; 94; 97; 100
+|param3_value=2-3; 2-3; 2-3; 2-3; 2-3; 2-4; 2-4; 2-4; 2-4; 2-4
+|param4_value=208-312; 218-327; 228-342; 238-357; 248-372; 254-508; 266-532; 278-556; 286-572; 300-600
+|param5_value=260; 272.5; 285; 297.5; 310; 381; 399; 417; 429; 450
+|param6_value=160-240; 164-246; 168-252; 172-258; 176-264; 180-360; 184-368; 188-376; 194-388; 200-400
+|param7_value=200; 205; 210; 215; 220; 270; 276; 282; 291; 300
+|param8_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param9_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Twilight Hour
+|skill_name_original=Magatoki
+|skill_name_jp=禍時
+|skill_type=Katana Skill
+|skill_desc=Katana: Slash attack on all enemies randomly. Stronger in moonlight.
+|desc_notes=* Daytime is between 7 AM and 6 PM.
+* Nighttime is between 7 PM and 6 AM.
+* Can hit the same target more than once.
+|prereq=Katana Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=11; 12; 13; 14; 15; 17; 18; 19; 21; 23
+|param1=Damage (Day)
+|param2=Damage (Night)
+|param3=Number Of Hits
+|param4=Damage Range (Day)
+|param5=Average Damage (Day)
+|param6=Damage Range (Night)
+|param7=Average Damage (Night)
+|param8=Hit Rate Modifier
+|param9=Action Speed
+|param1_type=%
+|param2_type=%
+|param4_type=%
+|param5_type=%
+|param6_type=%
+|param7_type=%
+|param1_value=80; 82; 84; 86; 88; 90; 92; 94; 97; 100
+|param2_value=104; 109; 114; 119; 124; 127; 133; 139; 143; 150
+|param3_value=2-3; 2-3; 2-3; 2-3; 2-3; 2-4; 2-4; 2-4; 2-4; 2-4
+|param4_value=160-240; 164-246; 168-252; 172-258; 176-264; 180-360; 184-368; 188-376; 194-388; 200-400
+|param5_value=200; 205; 210; 215; 220; 270; 276; 282; 291; 300
+|param6_value=208-312; 218-327; 228-342; 238-357; 248-372; 254-508; 266-532; 278-556; 286-572; 300-600
+|param7_value=260; 272.5; 285; 297.5; 310; 381; 399; 417; 429; 450
+|param8_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param9_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=5-Ring Sword
+|skill_name_jp=五輪の剣
+|skill_type=Katana Skill
+|skill_desc=Katana: Random slash damage at all enemies. Doubled with two swords.
+|desc_notes=* Equipping two weapons only doubles the max number of hits on this skill.
+* Can hit the same target more than once.
+|prereq=Katana Mastery; Great Warrior/Daifuhensha
+|prereq_level=10; 3
+|body_parts=Arm
+|skill_stats=STR
+|max_level=10
+|tp_cost=15; 16; 17; 18; 20; 22; 24; 26; 28; 30
+|param1=Damage
+|param2=Number Of Hits (1 Weapon)
+|param3=Number Of Hits (2 Weapons)
+|param4=Damage Range (1 Weapon)
+|param5=Average Damage (1 Weapon)
+|param6=Damage Range (2 Weapons)
+|param7=Average Damage (2 Weapons)
+|param8=Hit Rate Modifier
+|param9=Action Speed
+|param1_type=%
+|param4_type=%
+|param5_type=%
+|param6_type=%
+|param7_type=%
+|param1_value=70; 72; 74; 76; 78; 80; 82; 84; 86; 90
+|param2_value=2-3; 2-3; 2-3; 2-3; 2-4; 2-4; 2-4; 2-4; 2-5; 2-5
+|param3_value=2-6; 2-6; 2-6; 2-6; 2-8; 2-8; 2-8; 2-8; 2-10; 2-10
+|param4_value=140-210; 144-216; 148-222; 152-228; 156-312; 160-320; 164-328; 168-336; 172-430; 180-450
+|param5_value=175; 180; 185; 190; 234; 240; 246; 252; 301; 315
+|param6_value=140-420; 144-432; 148-444; 152-456; 156-624; 160-640; 164-656; 168-672; 172-860; 180-900
+|param7_value=280; 288; 296; 304; 390; 400; 410; 420; 516; 540
+|param8_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param9_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Endure branch ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Endure
+|skill_name_jp=食いしばり
+|skill_type=Passive Skill
+|skill_desc=May leave you with 1 HP after a fatal attack once per battle.
+|desc_notes=* Does not protect against Instant Death. 
+|max_level=5
+|param1=Activation Rate
+|param1_type=%
+|param1_value=40; 50; 60; 70; 80
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Bloody Lance
+|skill_name_jp=血染めの朱槍
+|skill_type=Passive Skill
+|skill_desc=Your attack power increases each time you deal a final blow.
+|desc_notes=* When the user kills an enemy or ally, they will receive a damage boost that lasts until the end of the battle or until the user dies.
+* The damage boost does not take up a buff slot, cannot be dispelled by an attack debuff or by buff-removing abilities, and is only removed at the end of battle or if the user dies.
+* The damage boost stacks additively for each time this skill triggers, up to +500%. It affects all damage types including Almighty.
+|prereq=Endure
+|prereq_level=3
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=10; 13; 16; 19; 22; 25; 28; 31; 35; 40
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Unified Spirit
+|skill_name_jp=精神統一
+|skill_type=Support Skill
+|skill_desc=Concentrate for three turns to nullify bind effects.
+|desc_notes=* Prevents the user from being affected by binds.
+|prereq=Endure
+|prereq_level=3
+|body_parts=Head
+|max_level=5
+|tp_cost=12; 10; 8; 6; 4
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Warrior Might
+|skill_name_jp=一騎当千
+|skill_type=Support Skill
+|skill_desc=Sacrifice defense to perform follow up damage to most ally attacks.
+|desc_notes=* Action Speed modifier only applies to the skill's initial use.
+* Follow-up rate stays at 100% for the whole turn. There is no upper limit to number of follow-up attacks.
+* Follow-up attack uses all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attack will not trigger follow-ups from other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Unified Spirit; Bloody Lance
+|prereq_level=3; 3
+|body_parts=Leg
+|skill_stats=STR
+|max_level=10
+|tp_cost=10; 11; 12; 13; 14; 16; 18; 20; 22; 24
+|param1=Damage Per Hit
+|param2=Damage Taken Increase
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=85; 93; 102; 111; 120; 129; 138; 147; 156; 165
+|param2_value=50; 58; 66; 74; 82; 90; 98; 107; 116; 125
+|param3_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param4_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Great Warrior
+|skill_name_original=Daifuhensha
+|skill_name_jp=大武辺者
+|skill_type=Support Skill
+|skill_desc=Increases attack and defense, but draws enemy attacks for 3 turns.
+|desc_notes=* The default [[EO3/Formulas#Enemy Aggro|aggro value]] is between 0 and 4.
+* Mutually exclusive with other aggro-modifying skills like [[EO3/Ninja/Skills#Otori|Otori]], [[EO3/Hoplite/Skills#Provoke|Provoke]] and [[EO3/Farmer/Skills#Play Possum|Play Possum]]. Whichever is applied latest will override all others.
+|prereq=Endure
+|prereq_level=5
+|body_parts=Head
+|max_level=10
+|tp_cost=10; 11; 12; 13; 14; 15; 16; 17; 18; 20
+|param1=Physical ATK Increase
+|param2=Physical DEF Increase
+|param3=Aggro Value Increase
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param3_type=
+|param4_type=
+|param1_value=15; 18; 21; 24; 27; 30; 33; 37; 41; 45
+|param2_value=15; 17; 19; 22; 25; 28; 31; 34; 37; 40
+|param3_value=3-5; 3-6; 3-7; 3-8; 3-9; 3-10; 3-11; 3-12; 3-13; 3-15
+|param4_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Command branch ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Morale Boost
+|skill_name_jp=士気回復
+|skill_type=Passive Skill
+|skill_desc=When you are revived, all allies recover HP.
+|desc_notes=
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=10; 20; 30; 40; 50; 60; 70; 80; 90; 100
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fore Honor
+|skill_name_jp=先陣の名誉
+|skill_type=Support Skill
+|skill_desc=Designate an attacker for 3 turns. The row gets ATK up, DEF down.
+|desc_notes=* Unlike what the description says, this is a single-target buff.
+* The user can apply the buff to themselves.
+* This buff also increases the Action Speed of the designated ally.<ref name="speed">[https://lpix.org/sslptest/index.php?id=153737 Action Speed explanation by DrFetus/Araxxor]</ref>
+** Any [[Limit Skills|Limit Skill]] that is not programmed to execute at end of turn and users of [[EO3/Sovereign/Skills#Knighthood|Knighthood]] and their target will still move before anyone under the effects of this buff.
+* The damage boost affects all damage types including Almighty.
+* Mutually exclusive with Rear Dignity. Whichever is applied latest will override all others.
+|prereq=Morale Boost
+|prereq_level=3
+|body_parts=Head
+|max_level=10
+|tp_cost=8; 8; 9; 10; 11; 12; 13; 14; 15; 16
+|param1=ATK Increase
+|param2=DEF Decrease
+|param3=Action Speed Increase
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=10; 12; 14; 17; 20; 23; 26; 29; 32; 35
+|param2_value=20; 23; 26; 29; 32; 35; 38; 42; 46; 50
+|param3_value=+5000; +5000; +5000; +5000; +5000; +5000; +5000; +5000; +5000; +5000
+|param4_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rear Dignity
+|skill_name_jp=殿軍の誉れ
+|skill_type=Support Skill
+|skill_desc=Designate a defender for 3 turns. The row gets DEF up, ATK down.
+|desc_notes=* Unlike what the description says, this is a single-target buff. 
+* The user can apply the buff to themselves.
+* This buff also decreases the Action Speed of the designated ally.<ref name="speed"></ref>
+** Anyone under the effects of this buff will still move before "end of turn" [[Limit Skills]], the damaging aspect of [[EO3/Arbalist/Skills#Snipe|Snipe]] and [[EO3/Arbalist/Skills#Sharpshooter|Sharpshooter]], and [[EO3/Farmer/Skills#Strange Seeds|Strange Seeds]] sprouting.
+* The damage decrease affects all damage types including Almighty.
+* Mutually exclusive with Fore Honor. Whichever is applied latest will override all others.
+|desc_notes_original=* Unlike what the description says, this is a single-target buff. 
+* The user can apply the buff to themselves.
+* This buff also decreases the Action Speed of the designated ally.<ref name="speed"></ref>
+** Anyone under the effects of this buff will still move before "end of turn" [[Limit Skills]], the damaging aspect of [[EO3/Arbalist/Skills#Snipe|Snipe]] and [[EO3/Arbalist/Skills#Sharpshooter|Sharpshooter]], and [[EO3/Farmer/Skills#Strange Seeds|Strange Seeds]] sprouting.
+* The damage decrease affects all damage types including Almighty.
+* Mutually exclusive with Fore Honor. Whichever is applied latest will override all others.
+* ''Bug'': This skill can apply the Action Speed decrease to an enemy when applied to an ally. Fixed in the HD version.<ref name="speed"></ref>
+|prereq=Morale Boost
+|prereq_level=3
+|body_parts=Head
+|max_level=10
+|tp_cost=8; 8; 9; 10; 11; 12; 13; 14; 15; 16
+|param1=DEF Increase
+|param2=ATK Decrease
+|param3=Action Speed Decrease
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param3_type=
+|param4_type=
+|param1_value=20; 23; 27; 31; 35; 39; 43; 47; 51; 55
+|param2_value=20; 22; 24; 26; 28; 30; 32; 34; 36; 40
+|param3_value=-10000; -10000; -10000; -10000; -10000; -10000; -10000; -10000; -10000; -10000
+|param4_value=-30; -30; -30; -30; -30; -30; -30; -30; -30; -30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ambush Stance
+|skill_name_jp=野伏せの陣立
+|skill_type=Counter Skill
+|skill_desc=Attacks against the designated row will be countered.
+|desc_notes=* Only the attacked party member will retaliate, using all properties of their primary weapon.
+* If Charge is used, it will be expended on the retaliation. Etheric Charge only applies if there is an elemental effect on the weapon.
+* If an ally is Arm bound, they will not retaliate.
+|prereq=Fore Honor; Rear Dignity
+|prereq_level=3; 3
+|body_parts=Arm
+|skill_stats=STR
+|max_level=10
+|tp_cost=10; 10; 11; 12; 13; 14; 15; 16; 17; 18
+|param1=Counter Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=100; 103; 106; 109; 112; 115; 118; 122; 126; 130
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fusillade
+|skill_name_jp=一斉射撃
+|skill_type=Assault Skill
+|skill_desc=Order all allies equipped with guns or crossbows to fire.
+|desc_notes=* Every ally equipped with guns or crossbows, excluding the user, will attack.
+* Each attack made by an ally this way uses all properties of their primary weapon.
+** If another Shogun is wielding a gun or crossbow as their secondary weapon, they will attack using that weapon, applying the damage penalty from Second Sword.
+** If another Shogun is wielding two guns and/or crossbows, they will only attack once with their primary weapon.
+* If Charge is used, it will be expended on the attack. Etheric Charge only applies if there is an elemental effect on the weapon.
+* If an ally is Arm bound, they will not attack this way.
+* Does not trigger follow-up attacks from Chase skills or Warrior Might.
+|prereq=Morale Boost
+|prereq_level=5
+|body_parts=Arm
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 11; 12; 13; 14; 15
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=100; 104; 108; 112; 116; 120; 125; 130; 135; 140
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+13; +13; +13; +13; +13; +13; +13; +13; +13; +13
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Blitz Command
+|skill_name_jp=乱れ竜の陣
+|skill_type=Assault Skill
+|skill_desc=Order all allies to attack with their equipped weapons.
+|desc_notes=* Every ally, including the user, will attack.
+* Each attack made by an ally this way uses all properties of their primary weapon.
+** If any participating Shogun is wielding two weapons, they will only attack once with their primary weapon.
+** If a Shogun is has an empty primary weapon slot but is using a secondary weapon, the game will treat their attack as if they are unarmed.
+* If Charge is used, it will be expended on this attack. Etheric Charge only applies if there is an elemental effect on the weapon.
+* If an ally is Arm bound, they will not attack this way.
+* Does not trigger follow-up attacks from Chase skills or Warrior Might.
+|prereq=Fusillade
+|prereq_level=3
+|body_parts=Arm
+|skill_stats=STR
+|max_level=10
+|tp_cost=14; 15; 16; 17; 18; 19; 20; 22; 24; 26
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=100; 104; 108; 112; 116; 120; 125; 130; 135; 140
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Other skills ==
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Execution
+|skill_name_original=Kaishaku
+|skill_name_jp=介錯
+|skill_type=Passive Skill
+|skill_desc=May terminate enemies and allies that fall below a certain HP.
+|desc_notes=* When an enemy or an ally falls under the HP threshold, the user has a chance of instantly killing them once they get targeted by an attack, skill, or item.
+** [[EO3/Yggdroid/Skills#Overheat|Overheat]] or [[EO3/Gladiator/Skills#Berserker Vow|Berserker Vow]] will not immediately trigger Execution when that skill brings their HP below the threshold.
+** If a party member defends an ally under the HP threshold with [[EO3/Hoplite/Skills#Bodyguard|Bodyguard]], the instant kill will be redirected to the Bodyguard user.
+* Ignores Instant Death resistances but not immunities.
+* Will not trigger on follow-up attacks.
+* Users cannot kill themselves, [[Yggdroid]]'s Bots, or [[Ninja]]'s Decoys with this skill.
+* Killing enemies or allies this way triggers Bloody Lance.
+* Killing enemies this way will not trigger the enemies' on-death abilities.
+* If an ally under the HP threshold is attacked but the attack gets blocked, Execution can still trigger.
+* The instant death effect still treats the target as being killed by an attack made by the user's primary weapon, potentially fulfilling conditional drops depending on the weapon's attributes.
+** If the user is wielding a weapon without elemental forges or imbues, this skill can be blocked by [[EO3/Hoplite/Skills#Parry|Parry]], [[EO3/Ninja/Skills#Ninpo: Flight|Sarutobi/Ninpo: Flight]], or [[Limit Skills#Aegis Defense|Aegis Defense]]. If the user is using an elementally-forged or imbued weapon, neither physical nor elemental negation skills can block this skill.
+|prereq=Morale Boost; Endure
+|prereq_level=1; 1
+|body_parts=Arm
+|max_level=5
+|param1=Activation Rate
+|param2=HP Threshold (% Of MAX HP)
+|param1_type=%
+|param2_type=%
+|param1_value=30; 35; 40; 50; 60
+|param2_value=10; 11; 12; 13; 15
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Retreat
+|skill_name_jp=逃げるが勝ち
+|skill_type=Escape Skill
+|skill_desc=Attempt to run with all you can muster for that turn.
+|body_parts=Leg
+|skill_stats=AGI, LUC
+|max_level=5
+|tp_cost=5; 5; 5; 5; 5
+|param1=Escape Rate
+|param2=Action Speed
+|param1_type=%
+|param2_type=
+|param1_value=40; 50; 60; 70; 80
+|param2_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

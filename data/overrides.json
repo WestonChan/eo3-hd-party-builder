@@ -1,7 +1,14 @@
 {
-  "white_flame": { "note": "Max level unconfirmed: the wiki notes no cap, so this page allows 10. Another EO3 HD skill sim lists 5. Check in game." },
-  "charge": { "note": "Max level unconfirmed: the wiki notes no cap, so this page allows 10. Another EO3 HD skill sim lists 5. Check in game." },
-  "overwatch": { "note": "Max level unconfirmed: the wiki notes no cap, so this page allows 10. Another EO3 HD skill sim lists 5. Check in game." },
-  "vigilance": { "note": "Max level unconfirmed: the wiki notes no cap, so this page allows 10. Another EO3 HD skill sim lists 5. Check in game." },
-  "tonsou_jutsu": { "note": "Max level unconfirmed: the wiki notes no cap, so this page allows 10. Another EO3 HD skill sim lists 5. Check in game." }
+  "rally_order": {
+    "pre": [["guard_order", 5]],
+    "why": "etrianodyssey.wiki lists Rally Order Lv5 (the skill itself). The Etrian Odyssey Wiki on Fandom gives Guard Order Lv5."
+  },
+  "eagle_eye": {
+    "pre": [],
+    "why": "etrianodyssey.wiki lists Limit Boost Lv3, but Limit Boost itself requires Eagle Eye Lv3, which would make both unlearnable. The Etrian Odyssey Wiki on Fandom gives no prerequisite."
+  },
+  "izuna": {
+    "pre": [["knife_mastery", 3], ["kagenui", 3]],
+    "why": "etrianodyssey.wiki lists Shadow Bind Lv5. The Etrian Odyssey Wiki on Fandom and another EO3 HD skill sim both give Shadow Bind Lv3."
+  }
 }

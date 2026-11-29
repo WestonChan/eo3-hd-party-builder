@@ -1,0 +1,484 @@
+This page details full data for the [[Buccaneer]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd buccaneer.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Trickster
+|skill_name_jp=トリックスター
+|skill_type=Class Skill
+|skill_desc=A buccaneer skill that recovers TP when using attack skills.
+|desc_notes=* Works with offensive [[Limit Skills]].
+* Does not work with regular attacks, [[EO3/Monk/Skills#Counter|Counter]], [[EO3/Monk/Skills#Retaliate|Retaliate]], [[EO3/Ninja/Skills#Ninpo:_Caltrops|Makibishi/Ninpo: Caltrops]] and skills that performs follow-up attacks.
+* ''Subclassing - Stacks with other skills that restore TP.''
+|max_level=10
+|param1=Fixed TP Recovery
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153744 Datamining and tips for Buccaneer by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/47.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Buccaneer Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Rapier Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Rapier Mastery
+|skill_name_jp=突剣マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for rapier skills that raises rapier damage dealt.
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for rapiers to be used.''
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Lights Out
+|skill_name_jp=インザダーク
+|skill_type=Rapier Skill
+|skill_desc=Rapier: A pierce attack that may blind the enemy.
+|prereq=Rapier Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR, LUC, TEC
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 8; 9; 10; 11; 12
+|param1=Damage
+|param2=Blind Infliction Rate
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=110; 114; 118; 122; 126; 130; 135; 145; 155; 165
+|param2_value=42; 44; 46; 48; 50; 54; 58; 62; 66; 70
+|param3_value=+1; +1; +2; +2; +3; +3; +4; +4; +5; +5
+|param4_value=-6; -6; -6; -6; -6; -6; -6; -6; -6; -6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Saber
+|skill_name_jp=チェイスセーバー
+|skill_type=Rapier Skill
+|skill_desc=Rapier: Perform a follow-up attack to an ally's slash attack.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Ninja skill [[EO3/Ninja/Skills#Hawk Strike|Takanoha<sup>EO2</sup>/Hawk Strike<sup>EO2HD</sup>]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit<ref name=manual-test-Izaki>Manually tested on {{EO3HD}} by [[User:Izaki|Izaki]]</ref>.
+** This skill has a maximum limit of 7 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Rapier Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=40; 37; 34; 31; 28; 25; 22; 19; 16; 13
+|param3_value=3; 3; 3; 4; 4; 4; 5; 6; 7; 7
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Blow
+|skill_name_jp=チェイスブロー
+|skill_type=Rapier Skill
+|skill_desc=Rapier: Perform a follow-up attack to an ally's strike attack.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Gladiator skill [[EO3/Gladiator/Skills#Nine Smashes|Nine Smashes]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit.<ref name=manual-test-Izaki/>.
+** This skill has a maximum limit of 7 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Rapier Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=40; 37; 34; 31; 28; 25; 22; 19; 16; 13
+|param3_value=3; 3; 3; 4; 4; 4; 5; 6; 7; 7
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Thrust
+|skill_name_jp=チェイススラスト
+|skill_type=Rapier Skill
+|skill_desc=Rapier: Perform a follow-up attack to an ally's pierce attack.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Arbalist skill [[EO3/Arbalist/Skills#Strafe|Strafe]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit.<ref name=manual-test-Izaki/>.
+** This skill has a maximum limit of 7 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Rapier Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=40; 37; 34; 31; 28; 25; 22; 19; 16; 13
+|param3_value=3; 3; 3; 4; 4; 4; 5; 6; 7; 7
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Hanging
+|skill_name_jp=ハンギング
+|skill_type=Rapier Skill
+|skill_desc=Rapier: A pierce attack that may bind the enemy's head.
+|prereq=Rapier Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR, LUC, TEC
+|max_level=10
+|tp_cost=8; 9; 10; 11; 12; 13; 14; 15; 16; 17
+|param1=Damage
+|param2=Head Bind Infliction Rate
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=160; 166; 172; 178; 184; 197; 210; 223; 236; 250
+|param2_value=42; 44; 46; 48; 50; 52; 54; 56; 58; 60
+|param3_value=+1; +1; +2; +2; +3; +3; +4; +4; +5; +5
+|param4_value=-6; -6; -6; -6; -6; -6; -6; -6; -6; -6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Gun Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Gun Mastery
+|skill_name_jp=銃マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for gun skills that raises gun damage dealt.
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for guns to be used.''
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Quick Draw
+|skill_name_jp=クイックドロー
+|skill_type=Gun Skill
+|skill_desc=Gun: Random pierce damage done to all enemies at the start of a turn.
+|desc_notes=* Can hit the same target more than once.
+* In addition to its usual -3 action speed modifier, this skill triggers at "start of turn", giving it a further +5000 action speed bonus for an effective +4997 action speed.<ref>[https://lpix.org/sslptest/index.php?id=153737 Etrian Odyssey III: The Drowned City Let's Play by Araxxor] - Action Speed explanation</ref>
+** Quick Draw still goes after anyone under the effects of [[EO3/Sovereign/Skills#Knighthood|Knighthood]] or [[EO3/Shogun/Skills#Fore Honor|Fore Honor]].
+|prereq=Gun Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=4; 5; 6; 7; 8; 9; 10; 11; 12; 14
+|param1=Damage Per Hit
+|param2=Number Of Hits
+|param3=Damage Range
+|param4=Average Damage
+|param5=Hit Rate Modifier
+|param6=Action Speed
+|param1_type=%
+|param3_type=%
+|param4_type=%
+|param1_value=70; 71; 71; 72; 74; 74; 76; 78; 80; 80
+|param2_value=2; 2; 2-3; 2-3; 2-3; 2-4; 2-4; 2-4; 2-4; 2-5
+|param3_value=140; 142; 142-213; 144-216; 148-222; 148-296; 152-304; 156-312; 160-320; 160-400
+|param4_value=140.0; 142.0; 177.5; 180.0; 185.0; 222.0; 228.0; 234.0; 240.0; 280.0
+|param5_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|param6_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Flame
+|skill_name_jp=チェイスフレイム
+|skill_type=Gun Skill
+|skill_desc=Gun: Follow-up an ally's fire-based attack with a gunshot.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Monk skill [[EO3/Monk/Skills#Breakfire Fist|Breakfire Fist]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit.<ref name=manual-test-Izaki/>.
+** This skill has a maximum limit of 8 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Gun Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=-40; -37; -34; -30; -26; -22; -18; -14; -10; -6
+|param3_value=3; 3; 3; 4; 4; 5; 6; 8; 8; 8
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Ice
+|skill_name_jp=チェイスアイス
+|skill_type=Gun Skill
+|skill_desc=Gun: Follow-up an ally's ice-based attack with a gunshot.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Limit Skill [[Limit Skills#Absolute Zero|Absolute Zero]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit.<ref name=manual-test-Izaki/>.
+** This skill has a maximum limit of 8 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Gun Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=-40; -37; -34; -30; -26; -22; -18; -14; -10; -6
+|param3_value=3; 3; 3; 4; 4; 5; 6; 8; 8; 8
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Chase Volt
+|skill_name_jp=チェイスサンダー
+|skill_type=Gun Skill
+|skill_desc=Gun: Follow-up an ally's volt-based attack with a gunshot.
+|desc_notes=* [[EO3/Gladiator/Skills#Charge|Charge]], [[EO3/Zodiac/Skills#Etheric Charge|Etheric Charge]] and [[EO3/Gladiator/Skills#Trickster|Trickster]] do not affect this skill.
+* Follow-up rate starts at 100% and takes a penalty after each time it triggers.
+* Multi-hit attacks can only activate one follow-up attack, but will inflict a number of follow-up rate decreases equal to the total number of hits. For instance, the Limit Skill [[Limit Skills#Typhoon Bolt|Typhoon Bolt]] hitting multiple times will only result in one follow-up attack from this skill however the follow-up rate will decrease for each hit.<ref name=manual-test-Izaki/>.
+** This skill has a maximum limit of 8 follow-ups attacks at all levels<ref name="skilldata"/>.
+* Follow-up attacks use all properties of the equipped weapon. Ailment/bind [[Forging|forges]] do not apply.
+* Follow-up attacks will not activate follow-up attacks for other skills.
+* ''Subclassing - [[EO3/Zodiac/Skills#Singularity|Singularity]] also affects follow-up attacks.''
+|prereq=Gun Mastery
+|prereq_level=3
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 9; 10; 11; 12; 13
+|param1=Damage
+|param2=Follow-Up Rate Decrease
+|param3=Maximum Follow-Up Attacks
+|param4=Hit Rate Modifier
+|param5=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=100; 107; 114; 122; 130; 138; 146; 154; 162; 170
+|param2_value=-40; -37; -34; -30; -26; -22; -18; -14; -10; -6
+|param3_value=3; 3; 3; 4; 4; 5; 6; 8; 8; 8
+|param4_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param5_value=+60; +60; +60; +60; +60; +60; +60; +60; +60; +60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rapid Fire
+|skill_name_jp=ラピッドファイア
+|skill_type=Gun Skill
+|skill_desc=Gun: A piercing attack that fires 3 bullets at once at one enemy.
+|prereq=Gun Mastery
+|prereq_level=5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=10; 10; 11; 11; 12; 12; 13; 14; 15; 16
+|param1=Damage Per Hit
+|param2=Total Damage
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=60; 63; 66; 69; 72; 75; 82; 90; 98; 105
+|param2_value=180; 189; 198; 207; 216; 225; 246; 270; 294; 315
+|param3_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param4_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Combined Mastery ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Swashbuckling
+|skill_name_jp=我流の剣術
+|skill_type=Passive Skill
+|skill_desc=Normal attacks may strike multiple times.
+|desc_notes=* Any passive skills that apply to normal attacks will apply for each hit.
+* Each additional normal attack counts as a separate action and will trigger additional follow-up attacks and provide extra Limit increments.
+* ''Subclassing - [[EO3/Gladiator/Skills#Charge|Charge]] only applies to the first hit.''
+* ''Subclassing - If the user knows Second Sword, the maximum number of hits is doubled plus one extra hit''
+** ''See [[EO3/Shogun/Skills#Second_Sword|Second Sword]] for more information'' 
+|prereq=Rapier Mastery; Gun Mastery
+|prereq_level=8; 8
+|max_level=10
+|param1=Activation Rate
+|param2=Number Of Hits
+|param3=Number of Hits (Second Sword)
+|param4=Average Number Of Hits
+|param5=Average Number Of Hits (Second Sword)
+|param1_type=%
+|param1_value=10; 13; 16; 19; 21; 24; 27; 30; 33; 36
+|param2_value=1-2; 1-2; 1-2; 1-2; 1-2; 1-2; 1-2; 1-3; 1-3; 1-4
+|param3_value=2-5; 2-5; 2-5; 2-5; 2-5; 2-5; 2-5; 2-7; 2-7; 2-9
+|param4_value=1.100; 1.130; 1.160; 1.190; 1.210; 1.240; 1.270; 1.390; 1.439; 1.536
+|param5_value=2.221; 2.297; 2.377; 2.462; 2.521; 2.613; 2.709; 2.852; 2.975; 3.122
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Pincushion
+|skill_name_jp=ミリオンスラスト
+|skill_type=Gun/Rapier Skill
+|skill_desc=Rapier/Gun: Random pierce attacks boosted by the user's agility.
+|desc_notes=* <math>Damage Per Hit=Base Damage + 3 \times AGI</math>
+** For example, a Level 10 Pincushion executed by a combatant with 60 AGI has base damage of (145 + 60 × 3)% = 325% per hit.
+** The result then becomes Damage% in [[EO3/Formulas#Damage|the damage formula]]; STR is still a factor in determining the power of this skill, but has a smaller impact than AGI on damage output.
+** This table will only display damage range without accounting the bonus AGI, for simplicity.
+* Can hit the same enemy more than once.
+|prereq=Rapier Mastery; Gun Mastery
+|prereq_level=10; 10
+|body_parts=Arms
+|skill_stats=STR, AGI
+|max_level=10
+|tp_cost=19; 20; 21; 26; 27; 28; 29; 30; 31; 32
+|param1=Base Damage
+|param2=Number Of Hits
+|param3=Damage Range
+|param4=Average Damage
+|param5=Hit Rate Modifier
+|param6=Action Speed
+|param1_type=%
+|param3_type=%
+|param4_type=%
+|param1_value=110; 113; 117; 121; 125; 129; 133; 137; 141; 145
+|param2_value=1-2; 1-2; 1-2; 1-3; 1-3; 1-3; 1-3; 1-3; 1-3; 1-3
+|param3_value=110-220; 113-229; 117-234; 121-363; 125-375; 129-387; 133-399; 137-411; 141-423; 145-435
+|param4_value=165; 169.5; 175.5; 242; 250; 258; 266; 274; 282; 290
+|param5_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param6_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Other skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Eagle Eye
+|skill_name_jp=イーグルアイ
+|skill_type=Special Skill
+|skill_desc=Lowers one enemy's physical defense for three turns.
+|prereq=Limit Boost
+|prereq_level=3
+|body_parts=Head
+|max_level=5
+|tp_cost=5; 6; 7; 8; 9
+|param1=Physical DEF Decrease
+|param1_type=%
+|param1_value=10; 15; 20; 25; 35
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Lady Luck
+|skill_name_jp=幸運の女神
+|skill_type=Passive Skill
+|skill_desc=Normal attacks have a higher probability of being critical.
+|desc_notes=* ''Subclassing - Stacks additively with [[EO3/Arbalist/Skills#Night Vision|Night Vision]] and [[EO3/Yggdroid/Skills#Data Mining|Data Mining]].''
+|max_level=10
+|param1=Critical Rate Increase
+|param1_type=%
+|param1_value=5; 6; 7; 8; 10; 12; 14; 16; 18; 20
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Limit Boost
+|skill_name_jp=リミットブースト
+|skill_type=Passive Skill
+|skill_desc=The limit gauge will increase faster.
+|desc_notes=* Does not increase the maximum amount of [[Limit Skills|Limit]] gained per action, only applies to the minimum amount.
+* The maximum Limit gained per action cannot exceed 15.
+|prereq=Lady Luck; Eagle Eye
+|prereq_level=3; 3
+|max_level=5
+|param1=Limit Gained Per Action
+|param1_value=2; 4; 6; 8; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Troublemaker
+|skill_name_jp=トラブルメイク
+|skill_type=Search Skill
+|skill_desc=Raises the encounter rate briefly.
+|desc_notes=* This value is multiplied with the [[Encounter data|tile danger values]].
+* Mutually exclusive with encounter-modifying skills like [[EO3/Farmer/Skills#Safe Stroll|Safe Stroll]] or [[EO3/Hoplite/Skills#Vigilance|Vigilance]]. Whichever is applied latest will override all others.
+|max_level=5
+|tp_cost=3; 3; 3; 3; 3
+|param1=Danger Value Multiplier
+|param2=Steps
+|param1_value= ×2.00; ×2.20; ×2.40; ×2.70; ×3.00
+|param2_value=30; 35; 40; 45; 50
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

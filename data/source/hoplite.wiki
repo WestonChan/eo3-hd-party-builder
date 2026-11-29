@@ -1,0 +1,359 @@
+This page details full data for the [[Hoplite]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+==Skill Tree==
+[[File:SkillTree eo3hd hoplite.png]]
+
+==Class Skill==
+{{#invoke:SkillTable|skill_table
+|skill_name=Guardian
+|skill_name_jp=ガーディアン
+|skill_type=Class Skill
+|skill_desc=A hoplite skill that reduces physical damage taken.
+|desc_notes=* Stacks with the defense bonus from Shield Mastery.
+|max_level=10
+|param1=Physical DEF Increase
+|param1_type=%
+|param1_value=10; 13; 16; 19; 22; 25; 28; 32; 36; 40
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153743 Datamining and tips for Hoplite by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/48.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Hoplite Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+==Shield Mastery branch==
+{{#invoke:SkillTable|skill_table
+|skill_name=Shield Mastery
+|skill_name_jp=盾マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for shield skills that raises defense when equipped.
+|desc_notes=* Stacks with the defense bonus from Guardian.
+* Only reduces physical damage.
+* ''Subclassing - Allows for shields to be used.''
+|max_level=10
+|param1=Physical DEF Increase
+|param1_type=%
+|param1_value=1; 2; 3; 4; 5; 6; 7; 8; 9; 10
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Line Guard
+|skill_name_jp=ラインガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Lower damage for one row, especially if you are in that row.
+|desc_notes=* Only reduces physical damage.
+* Stacks multiplicatively with other uses of Line Guard and physical defense buffs.
+** For example, if two party members in the different row use a level 10 Line Guard to protect the front row, physical damage taken by the front row is reduced to (50% × 75%) = 37.5% of its original value.
+|prereq=Shield Mastery
+|prereq_level=1
+|body_parts=Arms
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 5; 6; 6; 7; 9
+|param1=Physical Damage Decrease
+|param1_type=%
+|param1_value=10; 11; 12; 13; 14; 16; 18; 20; 22; 25
+|param2=Physical Damage Decrease (Same Row)<ref name="discrepancy">Raw skill data applies a second multiplier to the original damage modification, resulting in the final damage reduction that Araxxor and the Atwiki display. The final result does ''not'' match perfectly due to rounding.</ref>
+|param2_type=%
+|param2_value=23; 26; 29; 31; 34; 37; 40; 43; 46; 50
+|param3=Action Speed
+|param3_value=+30; +30; +30; +30; +30; +30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Bodyguard
+|skill_name_jp=ディバイドガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Take damage in one ally's place for one turn.
+|desc_notes=* Damage reduction only applies for redirected attack.
+* Stops working if the user is KO'd, incapacitated by an ailment, or affected by an arm bind.
+* Only reduces physical damage.
+|prereq=Shield Mastery
+|prereq_level=3
+|body_parts=Arms
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 8
+|param1=Physical Damage Decrease
+|param1_type=%
+|param1_value=30; 33; 36; 39; 42; 45; 48; 52; 56; 60
+|param2=Action Speed
+|param2_value=+30; +30; +30; +30; +30; +30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Fire Wall
+|skill_name_original=Antifire
+|skill_name_jp=ファイアガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Reduces fire damage sustained by all allies.
+|desc_notes=* At max level, prevents all damage and secondary effects done by fire attacks from enemies.
+|prereq=Shield Mastery
+|prereq_level=5
+|body_parts=Arms
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 12
+|param1=Fire Damage Decrease
+|param1_type=%
+|param1_value=10; 15; 20; 25; 30; 36; 42; 48; 55; 100
+|param2=Action Speed
+|param2_value=+30; +30; +30; +30; +30; +30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Ice Wall
+|skill_name_original=Anticold
+|skill_name_jp=フリーズガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Reduces ice damage sustained by all allies.
+|desc_notes=* At max level, prevents all damage and secondary effects done by ice attacks from enemies.
+|prereq=Shield Mastery
+|prereq_level=5
+|body_parts=Arms
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 12
+|param1=Ice Damage Decrease
+|param1_type=%
+|param1_value=10; 15; 20; 25; 30; 36; 42; 48; 55; 100
+|param2=Action Speed
+|param2_value=+30; +30; +30; +30; +30; +30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Volt Wall
+|skill_name_original=Antivolt
+|skill_name_jp=ショックガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Reduces volt damage sustained by all allies.
+|desc_notes=* At max level, prevents all damage and secondary effects done by volt attacks from enemies.
+|prereq=Shield Mastery
+|prereq_level=5
+|body_parts=Arms
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 12
+|param1=Volt Damage Decrease
+|param1_type=%
+|param1_value=10; 15; 20; 25; 30; 36; 42; 48; 55; 100
+|param2=Action Speed
+|param2_value=+30; +30; +30; +30; +30; +30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Selflessness
+|skill_name_jp=決死の防壁
+|skill_type=Support Skill
+|skill_desc=Sacrifice HP to lower physical damage received for three turns.
+|desc_notes=* HP cost is always half of the user's MAX HP.
+* If user is at 50% HP or lower, they will be brought down to 1 HP.
+|body_parts=Head
+|max_level=10
+|tp_cost=5; 5; 6; 6; 7; 7; 8; 8; 9; 10
+|param1=Physical Damage Decrease
+|param1_type=%
+|param1_value=40; 43; 46; 49; 52; 55; 58; 62; 66; 70
+|param2=Action Speed
+|param2_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Overwatch
+|skill_name_jp=オーバーガード
+|skill_type=Shield Skill
+|skill_desc=Shield: Attacks on an ally that exceed your HP are void for 1 turn.
+|desc_notes=* Cannot be used to defend the user.
+* Does not prevent attacks that deal damage lower than the user's current HP.
+|prereq=Shield Mastery; Selflessness
+|prereq_level=8; 3
+|body_parts=Arms
+|max_level=5
+|tp_cost=18; 15; 12; 9; 6
+|param1=Action Speed
+|param1_value=+30; +30; +30; +30; +30
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+==Spear Mastery branch==
+{{#invoke:SkillTable|skill_table
+|skill_name=Spear Mastery
+|skill_name_jp=槍マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for spear skills that raises spear damage dealt.
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for spears to be used.''
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value= 2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Switch Stab
+|skill_name_jp=チェンジステップ
+|skill_type=Spear Skill
+|skill_desc=Spear: Change rows to do a piercing attack on one enemy.
+|desc_notes=* Attack is performed before the user changes rows.
+* If the other row is fully occupied, the attack will be performed but the user will not switch rows.
+* If the attack misses the user will not switch rows.
+* While an arm bind will not prevent this attack from executing, it will reduce the damage this skill will inflict.
+|prereq=Spear Mastery
+|prereq_level=1
+|body_parts=Legs
+|skill_stats=STR
+|max_level=10
+|tp_cost=5; 5; 6; 6; 7; 7; 8; 8; 9; 9
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=110; 113; 116; 122; 128; 136; 142; 148; 154; 160
+|param2_value=-2; -2; -1; -1; ±0; ±0; +1; +1; +2; +2
+|param3_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Blitzritter
+|skill_name_jp=ブリッツリッター
+|skill_type=Spear Skill
+|skill_desc=Spear: A quick, volt-based pierce attack on one enemy.
+|prereq=Spear Mastery
+|prereq_level=4
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=7; 7; 8; 8; 9; 9; 10; 10; 11; 11
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=120; 127; 134; 141; 148; 155; 162; 169; 177; 185
+|param2_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param3_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Long Stride
+|skill_name_jp=ロングストライド
+|skill_type=Spear Skill
+|skill_desc=Spear: A thrust attack that pierces enemies. Best used from the back.
+|desc_notes=* Ranged pierce attack that hits all enemies.
+|prereq=Spear Mastery; Switch Stab
+|prereq_level=7; 3
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=12; 12; 13; 13; 14; 14; 15; 15; 16; 16
+|param1=Damage
+|param2=Damage (Back Row)
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=70; 74; 78; 82; 86; 90; 95; 100; 105; 110
+|param2_value=105; 113; 121; 130; 139; 148; 159; 172; 184; 198
+|param3_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param4_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+==Other skills==
+{{#invoke:SkillTable|skill_table
+|skill_name=Shrug Off
+|skill_name_jp=リバイブ
+|skill_type=Support Skill
+|skill_desc=Cure status effects and binds from yourself.
+|max_level=5
+|tp_cost=12; 10; 8; 6; 4
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Recuperate
+|skill_name_jp=ガードヒール
+|skill_type=Passive Skill
+|skill_desc=Recover HP while defending.
+|desc_notes=* Only applies when using the Defend command.
+|prereq=Shrug Off
+|prereq_level=3
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=10; 15; 20; 25; 30; 35; 40; 45; 50; 60
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Provoke
+|skill_name_jp=挑発
+|skill_type=Support Skill
+|skill_desc=Shield the party by drawing all enemy attacks to you for 3 turns.
+|desc_notes=* The default [[EO3/Formulas#Enemy Aggro|aggro value]] is between 0 and 4.
+* Mutually exclusive with other aggro-modifying skills like [[EO3/Ninja/Skills#Otori|Otori]], [[EO3/Shogun/Skills#Great Warrior|Great Warrior/Daifuhensha]] and [[EO3/Farmer/Skills#Play Possum|Play Possum]]. Whichever is applied latest will override all others.
+|body_parts=Head
+|max_level=10
+|tp_cost=3; 3; 4; 4; 5; 5; 6; 6; 7; 7
+|param1=Aggro Value Increase
+|param2=Action Speed
+|param1_value=3-5; 3-6; 3-7; 3-8; 3-9; 3-10; 3-11; 3-12; 3-13; 3-15
+|param2_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Parry
+|skill_name_jp=パリィ
+|skill_type=Passive Skill
+|skill_desc=A skill that may nullify physical damage received.
+|desc_notes=* Does not block almighty attacks.
+|prereq=Provoke
+|prereq_level=5
+|max_level=5
+|param1=Activation Rate
+|param1_type=%
+|param1_value=4; 7; 10; 14; 18
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Magic Parry
+|skill_name_jp=マテリアルパリィ
+|skill_type=Passive Skill
+|skill_desc=A skill that may nullify damage of an elemental affinity.
+|desc_notes=* Does not block almighty attacks.
+|prereq=Provoke
+|prereq_level=5
+|max_level=5
+|param1=Activation Rate
+|param1_type=%
+|param1_value=4; 7; 10; 14; 18
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Vigilance
+|skill_name_jp=警戒行進
+|skill_type=Search Skill
+|skill_desc=Heightened caution will lower the encounter rate for a short period.
+|desc_notes=* This value is multiplied with the [[Encounter data|tile danger values]] and rounded down.
+* Mutually exclusive with encounter-modifying skills like [[EO3/Buccaneer/Skills#Troublemaker|Troublemaker]] or [[EO3/Farmer/Skills#Safe Stroll|Safe Stroll]]. Whichever is applied latest will override all others.
+|max_level=5
+|tp_cost=6; 7; 8; 9; 10
+|param1=Encounter Rate Reduction
+|param2=Duration (Steps)
+|param1_type=%
+|param1_value=30; 40; 50; 60; 70
+|param2_value=30; 40; 50; 60; 80
+|data_sources=<ref name="araxxor-lp"></ref> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+== External links ==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]

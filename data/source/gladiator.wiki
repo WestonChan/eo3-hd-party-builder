@@ -1,0 +1,406 @@
+This page details full data for the [[Gladiator]]'s skills in {{EO3}}. In addition to these skills, every class also has access to [[EO3/Common Skills|Common Skills]].
+
+== Etrian Odyssey III HD Skill Tree ==
+[[File:SkillTree eo3hd gladiator.png]]
+
+== Class Skill ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Endless Battle
+|skill_name_jp=常在戦場
+|skill_type=Class Skill
+|skill_desc=A skill for gladiators that raises physical attack power.
+|max_level=10
+|param1=Physical Damage Increase
+|param1_type=%
+|param1_value=3; 5; 7; 9; 11; 13; 16; 19; 22; 25
+|data_sources=<ref name="araxxor-lp">[https://lpix.org/sslptest/index.php?id=153742 Datamining and tips for Gladiator by DrFetus/Araxxor]</ref> <ref name="atwiki">[https://w.atwiki.jp/sekaiju_maze3/pages/50.html Etrian Odyssey III: The Drowned City atwiki (Japanese) - Gladiator Page]</ref> <ref name="skilldata">[https://viocar.github.io/ Etrian Odyssey III: The Drowned City Skill Data Viewer by viocar]</ref>
+}}
+
+== Sword Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Sword Mastery
+|skill_name_jp=剣マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for sword skills that raises sword damage dealt.
+|skill_desc_original=Prerequisite for katana skills that raises katana damage dealt
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for swords to be used.''
+|desc_notes_original=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for swords to be used.''
+* Error: Despite the game saying that it increases katana damage, it increases sword damage.
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Break
+|skill_name_jp=ブレイク
+|skill_type=Sword Skill
+|skill_desc=Sword: A slashing attack brought down on a single enemy.
+|prereq=Sword Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 8
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=130; 132; 134; 136; 138; 143; 148; 153; 158; 165
+|param2_value=±0; ±0; ±0; ±0; ±0; +1; +1; +2; +2; +3
+|param3_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rush
+|skill_name_jp=ラッシュ
+|skill_type=Sword Skill
+|skill_desc=Sword: Flank the enemy and slash them apart at random.
+|desc_notes=* Each enemy can only be hit once.
+|prereq=Sword Mastery
+|prereq_level=3
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=7; 7; 8; 8; 9; 9; 10; 10; 11; 12
+|param1=Damage
+|param2=Number Of Hits
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param1_value=105; 108; 111; 114; 117; 120; 123; 127; 131; 135
+|param2_value=2-3; 2-3; 2-4; 2-4; 2-4; 2-5; 2-5; 2-5; 2-6; 3-6
+|param3_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param4_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Bind Cut
+|skill_name_jp=バインドカット
+|skill_type=Sword Skill
+|skill_desc=Sword: A strong slash at one enemy, made more effective if it is bound.
+|prereq=Sword Mastery; Break
+|prereq_level=3; 5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 10; 11; 11; 12; 12
+|param1=Damage
+|param2=Damage (Target With Bind)<ref>https://lpix.org/sslptest/index.php?id=153742 shows a "Bonus Multiplier" row used to multiply the "Base Damage" row numbers to form the resulting numbers shown with decimal parts<br>https://w.atwiki.jp/sekaiju_maze3/pages/50.html only shows the resulting numbers without decimal parts<br>Both sets of numbers match when truncated</ref><br><small><sub>Truncation match</sub></small>
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=140; 143; 146; 152; 155; 160; 165; 170; 175; 180
+|param2_value=280; 291; 303; 315; 328; 341; 360; 379; 399; 420
+|param3_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param4_value=±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0; ±0
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Rampage
+|skill_name_jp=ランページ
+|skill_type=Sword Skill
+|skill_desc=Sword: Swing violently behind enemy lines, slashing all enemies.
+|prereq=Sword Mastery
+|prereq_level=7
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=12; 12; 13; 13; 14; 14; 15; 16; 17; 18
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=110; 113; 116; 119; 122; 125; 128; 131; 135; 140
+|param2_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param3_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Blade Rave
+|skill_name_jp=ブレイドレイヴ
+|skill_type=Sword Skill
+|skill_desc=Sword: Rapid slashes at random enemies.
+|desc_notes=* Can hit the same target more than once.
+|prereq=Sword Mastery; Rush
+|prereq_level=10; 5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=13; 14; 15; 17; 18; 19; 22; 23; 24; 27
+|param1=Damage Per Hit
+|param2=Number Of Hits
+|param3=Damage Range
+|param4=Average Damage
+|param5=Hit Rate Modifier
+|param6=Action Speed
+|param1_type=%
+|param3_type=%
+|param4_type=%
+|param1_value=80; 82; 84; 84; 86; 88; 88; 90; 92; 95
+|param2_value=3; 3; 3; 3-4; 3-4; 3-4; 3-5; 3-5; 3-5; 4-5
+|param3_value=240; 246; 252; 252-336; 258-344; 264-352; 264-440; 270-450; 276-460; 380-475
+|param4_value=240; 246; 252; 294; 301; 308; 352; 360; 368; 427.5
+|param5_value=-10; -9; -8; -7; -6; -5; -4; -3; -2; -1
+|param6_value=+9; +9; +9; +9; +9; +9; +9; +9; +9; +9
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Club Mastery branch ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Club Mastery
+|skill_name_jp=鎚マスタリー
+|skill_type=Mastery Skill
+|skill_desc=Prerequisite for club skills that raises club damage dealt.
+|desc_notes=* This raises the damage of regular attacks only.
+*''Subclassing - Allows for clubs to be used.''
+|max_level=10
+|param1=Damage Increase
+|param1_type=%
+|param1_value=2; 3; 4; 5; 6; 7; 8; 9; 10; 11
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Crushing Blow
+|skill_name_jp=クラッシュブロー
+|skill_type=Club Skill
+|skill_desc=Club: A strike attack that smashes enemy brains. May inflict confusion.
+|prereq=Club Mastery
+|prereq_level=1
+|body_parts=Arms
+|skill_stats=STR, TEC, LUC
+|max_level=10
+|tp_cost=4; 4; 5; 5; 6; 6; 7; 7; 8; 8
+|param1=Damage
+|param2=Confusion Infliction Rate
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=135; 137; 139; 141; 143; 145; 147; 149; 152; 155
+|param2_value=25; 27; 29; 31; 34; 37; 40; 43; 46; 50
+|param3_value=-3; -3; -3; -3; -2; -2; -2; -2; -1; -1
+|param4_value=-6; -6; -6; -6; -6; -6; -6; -6; -6; -6
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Arm Breaker
+|skill_name_jp=アームブレイカー
+|skill_type=Club Skill
+|skill_desc=Club: A strike attack that smashes enemy arms. May inflict arm bind.
+|prereq=Club Mastery
+|prereq_level=3
+|body_parts=Arms
+|skill_stats=STR, TEC, LUC
+|max_level=10
+|tp_cost=6; 6; 7; 7; 8; 8; 9; 9; 10; 10
+|param1=Damage
+|param2=Arm Bind Infliction Rate
+|param3=Hit Rate Modifier
+|param4=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=150; 152; 154; 156; 158; 160; 166; 172; 178; 185
+|param2_value=40; 42; 44; 46; 48; 50; 52; 54; 56; 60
+|param3_value=-3; -3; -3; -3; -2; -2; -2; -2; -1; -1
+|param4_value=-3; -3; -3; -3; -3; -3; -3; -3; -3; -3
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Freezing Blow
+|skill_name_jp=フリーズンブロー
+|skill_type=Club Skill
+|skill_desc=Club: A strike attack that smashes enemies with an ice element.
+|prereq=Club Mastery; Crushing Blow
+|prereq_level=3; 5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=8; 8; 9; 9; 10; 10; 11; 11; 12; 12
+|param1=Damage
+|param2=Hit Rate Modifier
+|param3=Action Speed
+|param1_type=%
+|param1_value=150; 155; 160; 165; 170; 175; 180; 185; 190; 200
+|param2_value=-5; -5; -4; -4; -3; -3; -2; -2; -1; -1
+|param3_value=-9; -9; -9; -9; -9; -9; -9; -9; -9; -9
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Nine Smashes
+|skill_name_jp=ナインスマッシュ
+|skill_type=Club Skill
+|skill_desc=Club: A strike attack that wallops one enemy quickly and repeatedly.
+|prereq=Club Mastery; Arm Breaker
+|prereq_level=10; 5
+|body_parts=Arms
+|skill_stats=STR
+|max_level=10
+|tp_cost=10; 11; 12; 14; 15; 17; 18; 20; 22; 25
+|param1=Damage Per Hit
+|param2=Number Of Hits
+|param3=Damage Range
+|param4=Average Damage
+|param5=Hit Rate Modifier
+|param6=Action Speed
+|param1_type=%
+|param3_type=%
+|param4_type=%
+|param1_value=80; 82; 84; 84; 86; 86; 88; 88; 90; 90
+|param2_value=2-5; 2-5; 2-5; 2-6; 2-6; 2-7; 2-7; 2-8; 2-8; 2-9
+|param3_value=160-400; 164-410; 168-420; 168-504; 172-516; 172-602; 176-616; 176-704; 180-720; 180-810
+|param4_value=280; 287; 294; 336; 344; 387; 396; 440; 450; 495
+|param5_value=-30; -30; -30; -40; -40; -40; -40; -55; -55; -55
+|param6_value=-5; -5; -5; -5; -5; -5; -5; -5; -5; -5
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== Support skills ==
+{{#invoke:SkillTable|skill_table
+|skill_name=Wild Swings
+|skill_name_jp=ワイドエフェクト
+|skill_type=Passive Skill
+|skill_desc=Attack skills may cause splash damage to nearby enemies.
+|desc_notes=* Only affects single-target attack skills. Skills that hit multiple enemies or random targets do not benefit from this skill.
+* Only damages the enemies directly to the left and right of the original target. The game checks for the enemy on the left first.
+* In the case of single target multi-hit skills, Wild Swings will only hit once for each side.
+* Unlike normal instances of [[Game Mechanics#Damage Variations|splash damage]], adjacent targets take the same amount of damage as the primary target.
+* Each activation provides additional [[Limit Skills|Limit]].
+* ''Subclassing - If the user knows [[EO3/Arbalist/Skills#Double_Action|Double Action]], Double Action activates before Wild Swings does.''
+|prereq=Sword Mastery; Club Mastery
+|prereq_level=5; 5
+|max_level=10
+|param1=Activation Rate
+|param1_type=%
+|param1_value=30; 32; 34; 36; 38; 42; 46; 50; 55; 60
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Berserker Vow
+|skill_name_jp=狂戦士の誓い
+|skill_type=Support Skill
+|skill_desc=Sacrifice HP to raise physical attack power for three turns.
+|desc_notes=* The HP Cost cannot kill the user.
+|body_parts=Head
+|max_level=10
+|tp_cost=2; 2; 2; 2; 2; 2; 2; 2; 2; 2
+|param1=HP Cost (% Of Current HP)
+|param2=Physical ATK Increase
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=30; 35; 45; 50; 55; 60; 65; 70; 80; 90
+|param2_value=30; 36; 42; 48; 54; 60; 67; 74; 82; 90
+|param3_value=+6; +6; +6; +6; +6; +6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Avenger
+|skill_name_jp=アベンジャー
+|skill_type=Passive Skill
+|skill_desc=Recover HP whenever an ally is defeated.
+|desc_notes=* When this skill triggers, the user gains [[Limit Skills|Limit]] as if they took a normal action (in addition to Limit gained when an ally dies).
+* Cannot trigger if incapacitated by ailments like Stun, Petrify or Sleep.
+|prereq=Berserker Vow
+|prereq_level=1
+|max_level=10
+|param1=Fixed HP Recovery
+|param1_value=50; 60; 70; 80; 90; 100; 120; 140; 160; 200
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Wolf Howl
+|skill_name_jp=ウルフハウル
+|skill_type=Support Skill
+|skill_desc=Decrease enemy defense for four turns. Stacks with status ailments.
+|desc_notes=* The affected enemy takes increased damage from all damage types rather than its DEF being decreased.
+* If an enemy under this skill's effect receives an ailment, the defense reduction effect of this skill strengthens.
+* If an enemy under this skill's effect recovers from its ailment, the defense reduction effect of this skill returns to normal.
+|body_parts=Head
+|max_level=10
+|tp_cost=7; 7; 7; 8; 8; 8; 8; 9; 9; 10
+|param1=''Damage Increase''
+|param2=''Damage Increase (Target With Ailment)''<ref>https://lpix.org/sslptest/index.php?id=153742 shows a "Bonus Multiplier" row used to multiply the "Base Damage Multiplier" row numbers to form the resulting numbers shown with decimal parts<br>https://w.atwiki.jp/sekaiju_maze3/pages/50.html only shows the resulting numbers without decimal parts<br>Both sets of numbers do '''''not''''' match when truncated</ref><br><small><sub>Sources do not match</sub></small>
+|param3=Action Speed
+|param1_type=%
+|param2_type=%
+|param1_value=110; 111; 111; 112; 112; 113; 113; 114; 114; 115
+|param2_value=126; 129; 132; 135; 138; 141; 144; 147; 151; 155
+|param3_value=+3; +3; +3; +3; +3; +3; +3; +3; +3; +3
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Charge
+|skill_name_jp=チャージ
+|skill_type=Special Skill
+|skill_desc=Use one turn to increase damage on the following turn's attack.
+|desc_notes=* Only affects physical damage.
+|prereq=Avenger; Wolf Howl
+|prereq_level=3; 3
+|body_parts=Arm
+|max_level=5
+|tp_cost=2; 3; 4; 5; 6
+|param1=Damage Multiplier
+|param2=Action Speed
+|param1_value= ×2.10; ×2.20; ×2.30; ×2.40; ×2.60
+|param2_value=-100; -100; -100; -100; -100
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=White Flame
+|skill_name_jp=無我の境地
+|skill_type=Support Skill
+|skill_desc=Through meditation, nullify status ailments for 3 turns.
+|prereq=Berserker Vow
+|prereq_level=5
+|body_parts=Head
+|max_level=5
+|tp_cost=12; 10; 8; 6; 3
+|param1=Action Speed
+|param1_value=+6; +6; +6; +6; +6
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+{{#invoke:SkillTable|skill_table
+|skill_name=Stun Attack
+|skill_name_jp=スタンアタック
+|skill_type=Passive Skill
+|skill_desc=May inflict stun damage with a normal attack.
+|desc_notes=* Does not affect skills.
+|prereq=White Flame
+|prereq_level=3
+|skill_stats=TEC, LUC
+|max_level=10
+|param1=Stun Infliction Rate
+|param1_type=%
+|param1_value=20; 23; 27; 31; 35; 39; 43; 47; 51; 55
+|data_sources=<ref name="araxxor-lp"/> <ref name="atwiki"></ref> <ref name="skilldata"></ref>
+}}
+
+== References ==
+<references/>
+
+==External links==
+* [https://www.intothelabyrinth.net/etrianodyssey3/skillsim/ DS Skill simulator]
+
+{{NavClassSkills}}
+
+[[Category:Etrian Odyssey III: The Drowned City Class Skills]]
