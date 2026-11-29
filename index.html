@@ -595,7 +595,7 @@ function cur() { return state.members[state.sel]; }
 function skillTip(s, o) {
   const m = o.m;
   const sub = [];
-  if (m && o.w) sub.push(esc(memberTitle(m)) + ' · ' + esc(treeLabel(m, o.w)));
+  if (m && o.w) sub.push((m.name.trim() ? esc(m.name.trim()) + ' · ' : '') + esc(treeLabel(m, o.w)));
   sub.push('Lv ' + (o.lv || 0) + ' of ' + s.m);
   if (s.t) sub.push(esc(s.t));
   let reqs = '';
