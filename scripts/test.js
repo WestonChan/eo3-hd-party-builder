@@ -136,6 +136,10 @@ check('every view and hover card renders', () => {
   assert.ok(els.overview.innerHTML.length > 1000 && els['ed-body'].innerHTML.length > 1000 && els.formation.innerHTML.length > 200);
   assert.ok(els.formation.innerHTML.includes('data-tip="slot"') && els.formation.innerHTML.includes('data-act="slot"'), 'party cards show buff slots with pickers');
   assert.ok(els.formation.innerHTML.includes('data-n="2"'), 'a row of two is marked for the staggered layout');
+  assert.strictEqual(els.formation.innerHTML.match(/class="slot /g).length, 15, 'every card has 3 slots');
+  const blank = run('(() => { const keep = state.members; state.members = ["F", "F", "F", "B", "B"].map(r => blankMember(r)); renderFormation(); const h = document.getElementById("formation").innerHTML; state.members = keep; renderFormation(); return h; })()');
+  assert.strictEqual(blank.match(/class="slot empty"/g).length, 15, 'an empty party still shows 3 empty slots per card');
+  assert.strictEqual(blank.match(/ disabled>/g).length, 15, 'with no buffs learned the slots are disabled');
   assert.ok(!els.formation.innerHTML.includes('Open spot'), 'no empty third card in a row of two');
   run('CL.forEach(c => c.skills.forEach(s => skillTip(s, { lv: 1 })))');
   const html = run('tipContent({ dataset: { tip: "slot", to: "1", src: "3:attack_order" } })');

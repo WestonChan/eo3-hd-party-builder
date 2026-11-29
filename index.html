@@ -522,6 +522,7 @@ function received(mi) {
 }
 // Learned buffs that could go in this member's slots. The same buff can't be on someone twice.
 function slotOptions(to) {
+  if (state.members[to].c < 0) return [];
   const have = new Set(received(to).map(e => e.s.id));
   return entries().filter(e => e.s.slot && (e.s.tgt !== 'self' || e.mi === to) && !have.has(e.s.id)).sort(sortEnt);
 }
@@ -770,7 +771,6 @@ function optLabel(e) { const fx = fxText(e.s, e.lv); return e.s.n + (fx ? ': ' +
 function reach(e, to) { return e.s.tgt === 'row' ? (state.members[to].row === 'F' ? 'the front row' : 'the back row') : e.s.tgt === 'party' ? 'the whole party' : memberTitle(state.members[to]); }
 function slotsHtml(m, i) {
   const got = received(i), opts = slotOptions(i);
-  if (!got.length && !opts.length) return '';
   const name = esc(memberTitle(m));
   const options = cur => '<option value="">' + (cur ? 'Remove from slot' : 'Empty slot') + '</option>' +
     (cur ? '<option value="' + assignKey(cur.mi, cur.s.id) + '" selected>' + esc(optLabel(cur)) + '</option>' : '') +
@@ -806,7 +806,7 @@ function renderFormation() {
       return '<div class="mem' + (i === state.sel ? ' sel' : '') + '" style="--h:' + hueOf(m) + '">' +
         '<button type="button" class="mem-sel" id="mem-' + i + '" data-act="sel" data-i="' + i + '" aria-pressed="' + (i === state.sel) + '">' +
         badge(m) + '<span class="mem-name">' + esc(memberTitle(m)) + '</span><span class="mem-meta">' + meta + '</span></button>' +
-        (m.c < 0 ? '' : slotsHtml(m, i)) + '</div>';
+        slotsHtml(m, i) + '</div>';
     });
     return '<div class="lane" data-n="' + idx.length + '"><span class="lane-label">' + (row === 'F' ? 'Front' : 'Back') + '</span>' + cards.join('') + '</div>';
   }).join('');
