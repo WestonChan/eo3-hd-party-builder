@@ -111,14 +111,13 @@ h1 { font: 400 clamp(26px, 4vw, 34px)/1.1 var(--font-display); margin: 0; letter
 .mem-sel:hover { background: var(--paper-2); }
 .mem-sel .badge { grid-row: span 2; }
 .mem-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mem-meta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mem-meta { font-size: 13px; line-height: 1.3; color: var(--muted); }
 .mem-meta .over { color: var(--danger); font-weight: 500; }
 .mem-buffs { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 6px 4px; min-height: 8px; }
 .rb {
-  border: 0; border-radius: 4px; padding: 1px 6px; font: 500 11px/1.5 var(--font-body); white-space: nowrap;
+  border-radius: 4px; padding: 1px 7px; font: 500 12px/1.5 var(--font-body); white-space: nowrap; cursor: help;
   background: oklch(var(--chip-bg-l) var(--chip-c) 172); color: oklch(var(--chip-fg-l) calc(var(--chip-c) * 2) 172);
 }
-.rb .ab { font: 500 9px var(--font-data); opacity: .75; margin-left: 4px; letter-spacing: .04em; }
 .slot-open { border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; padding: 8px; }
 .slot-open:hover:not(:disabled) { border-color: var(--sea); color: var(--ink); }
 .slot-open:disabled { cursor: default; opacity: .7; }
@@ -630,14 +629,18 @@ function tipContent(el) {
     const m = cur(), s = BYID[d.id].s;
     return skillTip(s, { m, w: d.w, lv: mapOf(m, d.w)[d.id] || 0, lock: lockReason(m, d.w, s) });
   }
-  if (d.tip === 'ov' || d.tip === 'recv') {
+  if (d.tip === 'ov') {
     const mi = +d.i, m = state.members[mi], s = BYID[d.id].s;
     if (!m || m.c < 0) return '';
     const lv = mapOf(m, d.w)[d.id] || 0;
-    const lines = [];
-    if (d.tip === 'recv') lines.push(['From', esc(memberTitle(m))]);
-    if (isAssignable(s)) lines.push(['On', esc(targetLabel({ mi, s }))]);
+    const lines = isAssignable(s) ? [['On', esc(targetLabel({ mi, s }))]] : [];
     return skillTip(s, { m, w: d.w, lv, lines });
+  }
+  if (d.tip === 'buffs') {
+    const to = +d.to, list = received(to);
+    return '<div class="tip-h"><b>Buffs on ' + esc(memberTitle(state.members[to])) + '</b></div>' +
+      '<div class="tip-lines">' + list.map(e => '<span>' + esc(e.s.n) + ' <span class="tip-sub">Lv ' + e.lv + ' · from ' + esc(e.mi === to ? 'self' : memberTitle(e.m)) + '</span></span>').join('') + '</div>' +
+      '<p class="tip-sub">Choose targets under "Buffs and who gets them" in the overview.</p>';
   }
   if (d.tip === 'cov') {
     const list = entries().filter(e => covers(e, d.t, d.k));
@@ -675,9 +678,8 @@ function renderFormation() {
       const meta = m.c < 0 ? 'Choose a class' :
         (m.s >= 0 ? CL[m.c].name + ' / ' + CL[m.s].name : CL[m.c].name) + ' · Lv ' + m.lv + ' · ' +
         (left < 0 ? '<span class="over">' + -left + ' SP over</span>' : left + ' SP left');
-      const buffs = m.c < 0 ? '' : received(i).map(e =>
-        '<button type="button" class="rb" id="rb-' + i + '-' + e.mi + '-' + e.s.id + '" data-act="goto" data-tip="recv" data-i="' + e.mi + '" data-w="' + e.w + '" data-id="' + e.s.id + '">' +
-        esc(e.s.n) + '<span class="ab">' + abbrOf(e.m) + '</span></button>').join('');
+      const n = m.c < 0 ? 0 : received(i).length;
+      const buffs = n ? '<span class="rb" tabindex="0" id="rb-' + i + '" data-tip="buffs" data-to="' + i + '">' + n + (n === 1 ? ' buff' : ' buffs') + ' on them</span>' : '';
       return '<div class="mem' + (i === state.sel ? ' sel' : '') + '" style="--h:' + hueOf(m) + '">' +
         '<button type="button" class="mem-sel" id="mem-' + i + '" data-act="sel" data-i="' + i + '" aria-pressed="' + (i === state.sel) + '">' +
         badge(m) + '<span class="mem-name">' + esc(memberTitle(m)) + '</span><span class="mem-meta">' + meta + '</span></button>' +

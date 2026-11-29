@@ -84,11 +84,12 @@ check('buff targets: ally, row, self and party', () => {
 check('every view and hover card renders', () => {
   run('renderAll(); state.view = "member"; renderOverview(); state.cov = { t: "el", k: "fire" }; renderOverview(); state.cov = null; state.view = "type"; renderOverview();');
   assert.ok(els.overview.innerHTML.length > 1000 && els['ed-body'].innerHTML.length > 1000 && els.formation.innerHTML.length > 200);
-  assert.ok(els.formation.innerHTML.includes('data-tip="recv"'), 'party cards show received buffs');
+  assert.ok(els.formation.innerHTML.includes('data-tip="buffs"'), 'party cards show a buff count');
   assert.ok(els.overview.innerHTML.includes('data-act="assign"'), 'overview has buff target pickers');
   run('CL.forEach(c => c.skills.forEach(s => skillTip(s, { lv: 1 })))');
-  const html = run('tipContent({ dataset: { tip: "recv", i: "3", w: "main", id: "fire_arms" } })');
-  assert.ok(html.includes('Fire Arms') && html.includes('Gladiator'), 'received-buff card names the skill and target');
+  const html = run('tipContent({ dataset: { tip: "buffs", to: "1" } })');
+  assert.ok(html.includes('Fire Arms') && html.includes('Sovereign'), 'buff card lists each buff and who gives it');
+  assert.ok(run('tipContent({ dataset: { tip: "ov", i: "3", w: "main", id: "fire_arms" } })').includes('Gladiator'), 'skill card names the buff target');
   assert.ok(run('tipContent({ dataset: { tip: "cov", t: "el", k: "fire" } })').includes('Fire damage'));
 });
 console.log(passed + ' checks passed');
