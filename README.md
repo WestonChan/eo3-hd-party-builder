@@ -7,10 +7,12 @@ An unofficial party planner for *Etrian Odyssey III HD*. Plan five explorers wit
 ## Features
 
 - Formation with front and back rows, up to three per row
-- Skill trees for all 12 classes plus the common skills. Raising a skill raises its prerequisites; lowering one drops skills that no longer qualify
+- Skill trees for all 12 classes plus the common skills. Click a pip to set a level; raising a skill raises its prerequisites, and lowering one drops skills that no longer qualify
+- Hover (or tap) any skill for a card with its description, notes, requirements, target and damage types
 - SP counter that shows the level you need when a build goes over budget
-- Party overview grouped by type (buffs, debuffs, healing, attacks, ailments, guards, summons, utility, field, passives) or by member
-- Coverage chips for damage types, binds, ailments and support roles. Click one to see only the skills behind it
+- Party overview as compact skill chips, grouped by type (debuffs, healing, attacks, ailments, guards, summons, utility, field, passives) or by member
+- Buff targets: pick which ally or row each buff goes to, and each party card shows the buffs landing on that member
+- Coverage chips for damage types, binds, ailments and support roles. Hover one to see who provides it, click it to filter
 - Build codes for sharing a party, a plain-text export, and your party is remembered in your browser
 
 ## Rules used

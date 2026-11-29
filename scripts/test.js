@@ -19,6 +19,7 @@ const ctx = {
   btoa: s => Buffer.from(s, 'binary').toString('base64'),
   atob: s => Buffer.from(s, 'base64').toString('binary'),
   escape, unescape, navigator: {}, console, setTimeout, clearTimeout,
+  addEventListener() {}, innerWidth: 1280, innerHeight: 800,
 };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -64,13 +65,30 @@ check('HD names shown where the wiki gives them', () => {
   assert.strictEqual(run('BYID.kagenui.s.n'), 'Shadow Bind');
   assert.strictEqual(run('BYID.kaishaku.s.n'), 'Execution');
 });
-check('build code round-trips', () => {
-  assert.ok(run('JSON.stringify(decode(encode())) === JSON.stringify(state.members)'));
+check('build code round-trips, buff targets included', () => {
+  assert.ok(run('(() => { const d = decode(encode()); return JSON.stringify(d.members) === JSON.stringify(state.members) && JSON.stringify(d.assign) === JSON.stringify(state.assign); })()'));
   assert.strictEqual(run('decode("EO3HD-not-a-code")'), null);
 });
-check('every view renders', () => {
-  run('renderAll(); state.view = "member"; renderOverview(); state.cov = { t: "el", k: "fire" }; renderOverview(); state.cov = null; state.view = "type";');
+check('buff targets: ally, row, self and party', () => {
+  // example: Sovereign (3) gives Fire Arms to the Gladiator (1), Attack Order to the front row (0, 1, 2)
+  assert.deepStrictEqual(JSON.parse(run('JSON.stringify(targetsOf({ mi: 3, s: BYID.fire_arms.s }))')), [1]);
+  assert.deepStrictEqual(JSON.parse(run('JSON.stringify(targetsOf({ mi: 3, s: BYID.attack_order.s }))')), [0, 1, 2]);
+  assert.deepStrictEqual(JSON.parse(run('JSON.stringify(targetsOf({ mi: 1, s: BYID.berserker_vow.s }))')), [1]);
+  assert.deepStrictEqual(JSON.parse(run('JSON.stringify(targetsOf({ mi: 4, s: BYID.pop_flares.s }))')), [0, 1, 2, 3, 4]);
+  const glad = JSON.parse(run('JSON.stringify(received(1).map(e => e.s.id))'));
+  for (const id of ['attack_order', 'guard_order', 'fire_arms', 'berserker_vow', 'pop_flares']) assert.ok(glad.includes(id), 'Gladiator should receive ' + id);
+  assert.ok(!glad.includes('freeze_arms'));
+  // moving the target to the back row moves the row buff with it
+  assert.deepStrictEqual(JSON.parse(run('(() => { state.members[1].row = "B"; const t = targetsOf({ mi: 3, s: BYID.attack_order.s }); state.members[1].row = "F"; return JSON.stringify(t); })()')), [0, 2]);
+});
+check('every view and hover card renders', () => {
+  run('renderAll(); state.view = "member"; renderOverview(); state.cov = { t: "el", k: "fire" }; renderOverview(); state.cov = null; state.view = "type"; renderOverview();');
   assert.ok(els.overview.innerHTML.length > 1000 && els['ed-body'].innerHTML.length > 1000 && els.formation.innerHTML.length > 200);
-  run('CL.forEach(c => c.skills.forEach(s => detail(s, 1, s.m)))');
+  assert.ok(els.formation.innerHTML.includes('data-tip="recv"'), 'party cards show received buffs');
+  assert.ok(els.overview.innerHTML.includes('data-act="assign"'), 'overview has buff target pickers');
+  run('CL.forEach(c => c.skills.forEach(s => skillTip(s, { lv: 1 })))');
+  const html = run('tipContent({ dataset: { tip: "recv", i: "3", w: "main", id: "fire_arms" } })');
+  assert.ok(html.includes('Fire Arms') && html.includes('Gladiator'), 'received-buff card names the skill and target');
+  assert.ok(run('tipContent({ dataset: { tip: "cov", t: "el", k: "fire" } })').includes('Fire damage'));
 });
 console.log(passed + ' checks passed');
